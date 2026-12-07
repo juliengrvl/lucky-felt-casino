@@ -252,6 +252,8 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <div class="sec">Jeu responsable</div>
    <div class="set"><span>Limite de mise<small>Par partie, 0 = aucune</small></span><input id="sLim" type="number" min="0" aria-label="Limite de mise"></div>
    <div class="set"><span>Rappel de pause<small>Message après un temps de jeu</small></span><select id="sBreak" aria-label="Rappel de pause"><option value="0">Jamais</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 h</option></select></div>
+   <div class="sec">Administration</div>
+   <div class="set" id="admSet"></div>
    <div class="sec">Compte</div>
    <button class="danger" id="sReset">Réinitialiser mon compte</button>
    <div class="msg" id="sMsg"></div>
@@ -491,7 +493,16 @@ function tabs(box,cb){$(box).onclick=e=>{const b=e.target.closest('button');if(!
 function msg(id,t,ok){const m=$(id);m.textContent=t;m.className='msg '+(ok?'ok':'ko')}
 function renderAuth(){const b=$('#authBox');b.hidden=!FB;if(!FB)return;b.innerHTML=user?`<span>Connecté${isAdmin?' · admin':''}<small>${esc(user.email||'Compte Google')}</small><small>ID : ${esc(user.uid)}</small></span><span style="display:grid;gap:4px"><button class="ghost" id="aOut">Se déconnecter</button><button class="ghost" id="aCopy">Copier l'ID</button></span>`:`<span>Invité<small>Progression gardée sur cet appareil seulement</small></span><button class="gold" id="aIn">Se connecter</button>`}
 $('#authBox').onclick=e=>{if(e.target.id==='aIn'){$('#accOv').classList.remove('on');openLogin()}if(e.target.id==='aOut')logout();if(e.target.id==='aCopy'&&user){navigator.clipboard.writeText(user.uid).then(()=>toast('ID copié'),()=>toast('Copie impossible'))}};
-function renderMe(){renderAuth();const a=$('#accBtn');a.textContent=pname[0].toUpperCase();a.style.setProperty('--avc',pcol);const v=$('#accAv');v.textContent=pname[0].toUpperCase();v.style.setProperty('--avc',pcol);
+let adminSet=null;
+function renderAdmSet(){const b=$('#admSet');b.hidden=!FB;if(!FB)return;
+ b.innerHTML=!user?`<span>Administrateur<small>Connecte-toi pour accéder à l'administration</small></span>`
+ :isAdmin?`<span>Tu es administrateur ✓<small>Pouvoirs sur les joueurs et les codes</small></span><button class="gold" id="admOpen">Ouvrir</button>`
+ :adminSet===false?`<span>Devenir administrateur<small>Seul le premier compte peut le faire, ensuite c'est verrouillé</small></span><button class="gold" id="admClaim">Devenir admin</button>`
+ :`<span>Administrateur<small>Un administrateur existe déjà : demande-lui de te nommer</small></span>`}
+$('#admSet').onclick=async e=>{if(e.target.id==='admOpen'){$('#accOv').classList.remove('on');$('#admBtn').click()}
+ if(e.target.id==='admClaim'&&user&&fb){e.target.disabled=true;try{await fb.db.ref().update({['admins/'+user.uid]:true,adminSet:true});isAdmin=true;adminSet=true;$('#admBtn').hidden=false;toast('Tu es maintenant administrateur 🛡️','w');sWin();renderMe()}
+  catch(x){console.warn(x);adminSet=true;msg('#sMsg','Refusé : un admin existe déjà, ou les règles Firebase ne sont pas à jour');renderMe()}}};
+function renderMe(){renderAuth();renderAdmSet();const a=$('#accBtn');a.textContent=pname[0].toUpperCase();a.style.setProperty('--avc',pcol);const v=$('#accAv');v.textContent=pname[0].toUpperCase();v.style.setProperty('--avc',pcol);
  $('#accName').textContent=pname;$('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';$('#pName').value=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
  $('#pStats').innerHTML=[['Solde',fmt(bal)],['Niveau',L_(xp)],['Parties jouées',stats.n],['Plus gros gain','+'+fmt(stats.best)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
@@ -572,6 +583,7 @@ async function onUser(u){const first=firstAuth;firstAuth=false;
 let isAdmin=false,banned=false;
 function listenAdmin(uid){
  fb.db.ref('admins/'+uid).get().then(s=>{isAdmin=s.val()===true;$('#admBtn').hidden=!isAdmin;renderMe()}).catch(()=>{});
+ fb.db.ref('adminSet').get().then(s=>{adminSet=s.exists();renderMe()}).catch(()=>{adminSet=true;renderMe()});
  fb.db.ref('bans/'+uid).on('value',s=>{banned=s.exists();$('#banOv').classList.toggle('on',banned)},()=>{});
  fb.db.ref('grants/'+uid).on('child_added',s=>{const g=s.val()||{};
   if(g.k==='add'){const v=Number(g.v)||0;setBal(Math.max(-bal,v));toast((v>=0?'Un admin t\'a donné +':'Un admin t\'a retiré ')+fmt(Math.abs(v))+' jetons',v>=0?'w':'')}

@@ -4,7 +4,8 @@
       ".read": "auth != null && root.child('admins').child(auth.uid).val() == true",
       ".write": "auth != null && root.child('admins').child(auth.uid).val() == true",
       "$uid": {
-        ".read": "auth != null && auth.uid == $uid"
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && !root.child('adminSet').exists() && newData.val() == true && newData.parent().parent().child('adminSet').val() == true"
       }
     },
     "bans": {
@@ -47,25 +48,53 @@
         ".read": "auth != null && auth.uid == $uid",
         ".write": "auth != null && ((auth.uid == $uid && !root.child('bans').child(auth.uid).exists()) || root.child('admins').child(auth.uid).val() == true)",
         ".validate": "newData.hasChildren(['n', 'bal', 'xp'])",
-        "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
-        "bal": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000" },
-        "xp": { ".validate": "newData.isNumber() && newData.val() >= 0" }
+        "n": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+        },
+        "bal": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
+        },
+        "xp": {
+          ".validate": "newData.isNumber() && newData.val() >= 0"
+        }
       }
     },
     "scores": {
       ".read": true,
-      ".indexOn": ["b", "g", "l"],
+      ".indexOn": [
+        "b",
+        "g",
+        "l"
+      ],
       "$uid": {
         ".write": "auth != null && ((auth.uid == $uid && !root.child('bans').child(auth.uid).exists()) || root.child('admins').child(auth.uid).val() == true)",
         ".validate": "newData.hasChildren(['n', 'b', 'g', 'l', 'c', 't'])",
-        "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
-        "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000" },
-        "g": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000" },
-        "l": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000" },
-        "c": { ".validate": "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)" },
-        "t": { ".validate": "newData.val() == now" },
-        "$other": { ".validate": false }
+        "n": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
+        },
+        "b": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
+        },
+        "g": {
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
+        },
+        "l": {
+          ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000"
+        },
+        "c": {
+          ".validate": "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)"
+        },
+        "t": {
+          ".validate": "newData.val() == now"
+        },
+        "$other": {
+          ".validate": false
+        }
       }
+    },
+    "adminSet": {
+      ".read": true,
+      ".write": "auth != null && !data.exists() && newData.val() == true && newData.parent().child('admins').child(auth.uid).val() == true"
     }
   }
 }
