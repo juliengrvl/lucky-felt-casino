@@ -56,6 +56,9 @@
         },
         "xp": {
           ".validate": "newData.isNumber() && newData.val() >= 0"
+        },
+        "p": {
+          ".validate": "newData.isString() && newData.val().length < 20000 && newData.val().beginsWith('data:image/')"
         }
       }
     },
@@ -89,6 +92,9 @@
         },
         "$other": {
           ".validate": false
+        },
+        "p": {
+          ".validate": "newData.isString() && newData.val().length < 20000 && newData.val().beginsWith('data:image/')"
         }
       }
     },

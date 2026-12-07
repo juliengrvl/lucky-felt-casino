@@ -123,6 +123,18 @@ input[type=range]{height:28px;padding:0;accent-color:var(--gold);background:none
 .slwin.w{color:var(--gold);font-size:18px}
 .pay{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:12px;color:#ffffffcc;max-width:560px}
 .pay span{display:inline-flex;align-items:center;gap:3px}.pay svg{width:18px;height:18px}
+/* plinko */
+#g-plinko{justify-content:flex-start;padding:6px}
+/* des */
+#g-dice{gap:8px}
+.dres{font:800 clamp(48px,16cqh,120px) Sora;text-shadow:0 6px 30px #000a;transition:color .2s}
+.dres.w{color:var(--grn)}.dres.l{color:var(--red)}
+.dtrack{position:relative;width:min(92%,720px);padding:22px 0 26px}
+.dbar{height:16px;border-radius:99px;box-shadow:inset 0 2px 4px #0008}
+.dmark{position:absolute;top:6px;width:6px;height:48px;margin-left:-3px;border-radius:4px;background:#fff;box-shadow:0 0 12px #fff;transition:left .5s cubic-bezier(.2,.9,.3,1.2);left:50%}
+.dticks{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);margin-top:8px}
+.dstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:min(92%,720px)}
+.dstats div{background:#0007;border-radius:12px;padding:8px 10px;text-align:center}.dstats small{display:block;color:var(--mut);font-size:12px}.dstats b{font-size:clamp(15px,3cqw,22px)}
 /* poker */
 .board{display:flex;gap:4px}.board .card{margin-left:0}
 .wheel{position:absolute;inset:0;background:#000b;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5;backdrop-filter:blur(3px)}
@@ -139,7 +151,7 @@ input[type=range]{height:28px;padding:0;accent-color:var(--gold);background:none
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 footer{font-size:11px;color:var(--mut);text-align:center;padding:4px 8px 6px}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.av{display:inline-grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:50%;background:var(--avc,#c8932b);color:#1a1100;font-weight:800;font-size:16px;box-shadow:0 0 0 2px #0a1712,0 0 0 3px var(--gold2)}
+.av{background-size:cover!important;background-position:center!important;display:inline-grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:50%;background:var(--avc,#c8932b);color:#1a1100;font-weight:800;font-size:16px;box-shadow:0 0 0 2px #0a1712,0 0 0 3px var(--gold2)}
 .ov{position:fixed;inset:0;background:#000b;display:none;z-index:40}.ov.on{display:flex}
 .drawer{margin-left:auto;width:min(400px,100%);height:100%;background:var(--pan);border-left:1px solid var(--line);display:flex;flex-direction:column;animation:slide .25s}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
@@ -204,7 +216,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 <header>
  <div class="logo">Lucky <span>Felt</span></div>
  <nav id="nav">
-  <button data-g="blackjack">♠ Blackjack</button><button data-g="roulette">◎ Roulette</button><button data-g="slots">7 Machine à sous</button><button data-g="crash">↗ Crash</button><button data-g="mines">◆ Mines</button><button data-g="poker">♣ Poker</button>
+  <button data-g="blackjack">♠ Blackjack</button><button data-g="roulette">◎ Roulette</button><button data-g="slots">7 Machine à sous</button><button data-g="plinko">▾ Plinko</button><button data-g="dice">⚄ Dés</button><button data-g="crash">↗ Crash</button><button data-g="mines">◆ Mines</button><button data-g="poker">♣ Poker</button>
  </nav>
  <div class="wal">
   <div class="lvl"><span id="lvlt">Niveau 1</span><i><b id="lvlb"></b></i></div>
@@ -249,6 +261,18 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <button id="slAuto">Auto ×10</button>
    <div class="lab hidem"><span>5 lignes · mise répartie sur les lignes</span></div>
   </div>
+  <div class="act" data-g="plinko">
+   <div class="lab"><span>Risque</span></div>
+   <div class="scope" id="plRisk" style="margin:0"><button data-r="low">Bas</button><button data-r="mid" class="on">Moyen</button><button data-r="high">Élevé</button></div>
+   <button class="gold big" id="plDrop">Lâcher une bille <kbd>Espace</kbd></button>
+   <button id="plTen">Lâcher 10 billes</button>
+  </div>
+  <div class="act" data-g="dice">
+   <div class="lab"><span>Objectif</span><b id="dTgtL">50</b></div>
+   <input id="dTgt" type="range" min="2" max="98" value="50" aria-label="Objectif">
+   <div class="scope" id="dDir" style="margin:0"><button data-d="under" class="on">Moins de</button><button data-d="over">Plus de</button></div>
+   <button class="gold big" id="dRoll">Lancer les dés <kbd>Espace</kbd></button>
+  </div>
   <div class="act" data-g="poker">
    <button class="gold big" id="pkDeal">Distribuer (ante) <kbd>Espace</kbd></button>
    <div class="row"><button id="pkCall">Suivre ×2 <kbd>C</kbd></button><button id="pkFold">Se coucher <kbd>F</kbd></button></div>
@@ -279,6 +303,16 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <div class="slot"><div class="sltop">Lucky Sevens</div><div class="reels" id="reels"></div><div class="slwin" id="slWin">Aligne 3 symboles sur une des 5 lignes</div></div>
    <div class="pay" id="slPay"></div>
   </div>
+  <div class="game" id="g-plinko">
+   <div class="chist" id="plHist" style="justify-content:center"></div>
+   <div class="cbox"><canvas id="pc"></canvas></div>
+  </div>
+  <div class="game" id="g-dice">
+   <div class="dres" id="dRes">50.00</div>
+   <div class="dmsg tag" id="dMsg">Choisis ton objectif et lance</div>
+   <div class="dtrack"><div class="dbar" id="dBar"></div><div class="dmark" id="dMark"></div><div class="dticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
+   <div class="dstats"><div><small>Multiplicateur</small><b id="dMul">×1.98</b></div><div><small>Chance de gagner</small><b id="dChance">50%</b></div><div><small>Gain si victoire</small><b id="dWin">19.80</b></div></div>
+  </div>
   <div class="game" id="g-poker">
    <div class="zone"><div class="hand" id="pkD"></div><div id="pkDv"></div></div>
    <div class="zone"><div class="board" id="pkB"></div><div class="rules" style="margin-top:6px">Casino Hold'em · Gagne et fais tourner la roue</div></div>
@@ -296,6 +330,8 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <div class="set" id="authBox" hidden></div>
    <div class="sec">Pseudo</div>
    <div class="row"><input id="pName" maxlength="30" aria-label="Pseudo"><button class="gold" id="pSave" style="flex:.5">Enregistrer</button></div>
+   <div class="sec">Photo de profil</div>
+   <div class="row" style="align-items:center"><span class="av" id="phPrev" style="width:60px;height:60px;flex:none;font-size:24px"></span><button class="gold" id="phPick">Choisir une photo</button><button class="ghost" id="phDel" style="flex:.6">Retirer</button><input type="file" id="phIn" accept="image/*" hidden></div>
    <div class="sec">Couleur de l'avatar</div><div class="cols" id="pCols"></div>
    <div class="sec">Statistiques</div><div class="ulist" id="pStats"></div>
    <div class="sec">Changer de joueur sur cet appareil</div>
@@ -390,9 +426,15 @@ const $=s=>document.querySelector(s);
 const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let bal=st.get('lf_bal',1000),xp=st.get('lf_xp',0),stats=st.get('lf_stats',{best:0,n:0}),hist=st.get('lf_hist',[]),muted=st.get('lf_mute',false);
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('fr-FR',{maximumFractionDigits:2});
-const busy={blackjack:false,roulette:false,slots:false,crash:false,mines:false,poker:false};
+const busy={blackjack:false,roulette:false,slots:false,plinko:false,dice:false,crash:false,mines:false,poker:false};
 let game='blackjack';
 let pname=st.get('lf_name','Joueur'),pcol=st.get('lf_color','#c8932b'),prefs=Object.assign({fast:false,limit:0,def:10,brk:0},st.get('lf_prefs',{})),profiles=st.get('lf_profiles',{}),usedCodes=st.get('lf_codes',[]);
+const PHRE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
+const okPh=p=>typeof p==='string'&&p.length<20000&&PHRE.test(p);
+const okCol=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#c8932b';
+const avH=(n,c,ph)=>`<span class="av" style="--avc:${okCol(c)}${okPh(ph)?';background-image:url('+ph+')':''}">${okPh(ph)?'':esc(String(n||'?')[0].toUpperCase())}</span>`;
+function setAv(el,n,c,ph){el.style.setProperty('--avc',okCol(c));el.style.backgroundImage=okPh(ph)?'url('+ph+')':'';el.textContent=okPh(ph)?'':String(n||'?')[0].toUpperCase()}
+let pphoto=st.get('lf_photo','');if(!okPh(pphoto))pphoto='';
 const COLS=['#c8932b','#e5484d','#2f6fd6','#1e9e57','#6b3fa0','#e07a2f','#2bb3b1','#d6d6d6'];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sp=()=>prefs.fast?.4:1;
@@ -402,10 +444,10 @@ const CFG=window.LF_FIREBASE&&window.LF_FIREBASE.apiKey&&window.LF_FIREBASE.data
 let fb=null,user=null,pendingName=null,firstAuth=true;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 let pid=(profiles[pname]&&profiles[pname].id)||newId(),pushT=0;
-function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,t:Date.now()};st.set('lf_profiles',profiles);if(user){clearTimeout(pushT);pushT=setTimeout(pushNow,2000)}}
+function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,photo:pphoto,t:Date.now()};st.set('lf_profiles',profiles);if(user){clearTimeout(pushT);pushT=setTimeout(pushNow,2000)}}
 async function pushNow(){if(!user||!fb)return;clearTimeout(pushT);const now=firebase.database.ServerValue.TIMESTAMP,u=user.uid;
- try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,t:now}),
-  fb.db.ref('scores/'+u).set({n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,t:now})])}catch(e){console.warn(e)}}
+ try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,p:pphoto||null,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,t:now}),
+  fb.db.ref('scores/'+u).set({n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,...(pphoto?{p:pphoto}:{}),t:now})])}catch(e){console.warn(e)}}
 addEventListener('pagehide',()=>{pushNow()});
 function savePrefs(){st.set('lf_prefs',prefs);document.body.classList.toggle('fast',prefs.fast)}
 // audio
@@ -421,7 +463,7 @@ function lvl(){const L=Math.floor(Math.sqrt(xp/200))+1,a=200*(L-1)**2,b=200*L**2
 function addXp(n){const before=lvl();xp+=n;st.set('lf_xp',xp);const L=lvl();if(L>before){toast('Niveau '+L+' ! +'+L*50+' jetons','w');setBal(L*50);confetti()}}
 function log(name,stake,pay){hist.unshift([name,Math.round((pay-stake)*100)/100]);hist=hist.slice(0,7);st.set('lf_hist',hist);stats.n++;if(pay-stake>stats.best)stats.best=Math.round((pay-stake)*100)/100;st.set('lf_stats',stats);saveProf();renderHist()}
 function renderHist(){$('#hist').innerHTML='<div class="lab" style="background:none;padding:0"><span>Dernières parties</span></div>'+hist.map(h=>`<div><span>${h[0]}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join('');$('#stat').textContent=`· ${stats.n} parties · meilleur gain +${fmt(stats.best)}`}
-function settle(name,stake,pay){if(pay>0)setBal(pay);log(name,stake,pay);if(pay>stake){sWin();toast('+'+fmt(pay-stake)+' jetons','w');if(pay>=stake*5)confetti()}else if(pay<stake)sLose()}
+function settle(name,stake,pay,quiet){if(pay>0)setBal(pay);log(name,stake,pay);if(quiet&&pay<stake*4)return;if(pay>stake){sWin();toast('+'+fmt(pay-stake)+' jetons','w');if(pay>=stake*5)confetti()}else if(pay<stake)sLose()}
 function getBet(){const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0)){bad('Mise invalide');return 0}if(prefs.limit>0&&b>prefs.limit){bad('Limite de mise : '+fmt(prefs.limit)+' (Paramètres)');return 0}if(b>bal){bad(bal<1?'Solde vide — prends ton bonus 🎁':'Solde insuffisant');return 0}return b}
 function bad(t){toast(t);const e=$('#bet');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
 function lockBet(){const l=Object.values(busy).some(Boolean);['#bet','#half','#dbl','#max'].forEach(s=>$(s).disabled=l);document.querySelectorAll('.chips button').forEach(b=>b.disabled=l)}
@@ -436,7 +478,7 @@ $('#bonus').onclick=()=>{if(!bonusReady())return;const g=bal<1?1000:250;st.set('
 setInterval(checkBonus,30000);
 
 // navigation
-function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'})}
+function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'})}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.g));
 // cards
 const SU=['♠','♥','♦','♣'],RK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -605,9 +647,49 @@ function sEnd(b){const lb=b/LINES.length;let pay=0,win=[],best='';
  if(SL.auto>0){SL.auto--;slAutoBtn();if(SL.auto>0)setTimeout(()=>{if(SL.auto>0&&game==='slots')slSpin();else{SL.auto=0;slAutoBtn()}},pay>0?1400:600)}}
 function slAutoBtn(){$('#slAuto').textContent=SL.auto>0?'Arrêter l\'auto ('+SL.auto+')':'Auto ×10'}
 $('#slSpin').onclick=slSpin;$('#slAuto').onclick=()=>{if(SL.auto>0){SL.auto=0;slAutoBtn();return}SL.auto=10;slAutoBtn();if(!SL.spin)slSpin()};
+// ---------- PLINKO ----------
+const PROWS=12,PM={low:[10,3,1.6,1.4,1.1,1,.5,1,1.1,1.4,1.6,3,10],mid:[33,11,4,2,1.1,.6,.3,.6,1.1,2,4,11,33],high:[170,24,8.1,2,.7,.2,.2,.2,.7,2,8.1,24,170]};
+const PL={risk:'mid',balls:[],flash:{},hist:[],raf:0};
+const pc=$('#pc'),px=pc.getContext('2d');
+function plGeo(){const W=pc.clientWidth,H=pc.clientHeight,sp=Math.min(W/(PROWS+2.2),(H-20)/(PROWS+2.4)),cx=W/2,y0=Math.max(14,(H-sp*(PROWS+1.6))/2)+sp*.4;return{W,H,sp,cx,y0}}
+function plSize(){const r=pc.getBoundingClientRect(),d=devicePixelRatio||1;if(!r.width)return;pc.width=r.width*d;pc.height=r.height*d;px.setTransform(d,0,0,d,0,0);plDraw()}
+const mCol=m=>m>=10?'#e5484d':m>=3?'#f07a3a':m>=1.5?'#f2a93b':m>=1?'#e9c84a':'#d8d36a';
+function plDraw(){const g=plGeo();if(!g.W)return;px.clearRect(0,0,g.W,g.H);const pr=Math.max(2.5,g.sp*.09);
+ px.fillStyle='#ffffffdd';for(let r=0;r<PROWS;r++)for(let j=0;j<r+3;j++){px.beginPath();px.arc(g.cx+(j-(r+2)/2)*g.sp,g.y0+r*g.sp,pr,0,7);px.fill()}
+ const M=PM[PL.risk],sy=g.y0+PROWS*g.sp-g.sp*.25,bw=g.sp*.92,bh=Math.max(18,g.sp*.75);
+ M.forEach((m,i)=>{const x=g.cx+(i-PROWS/2)*g.sp,f=PL.flash[i]&&performance.now()-PL.flash[i]<350?6:0;px.fillStyle=mCol(m);px.beginPath();px.roundRect(x-bw/2,sy+f,bw,bh,5);px.fill();
+  px.fillStyle='#2a1a00';px.font=`800 ${Math.max(8,Math.min(13,g.sp*.3))}px Sora`;px.textAlign='center';px.textBaseline='middle';px.fillText(m+'×',x,sy+f+bh/2)});
+ for(const b of PL.balls){px.beginPath();px.arc(b.x,b.y,Math.max(4,g.sp*.2),0,7);px.fillStyle='#f2c14e';px.shadowColor='#f2c14e';px.shadowBlur=10;px.fill();px.shadowBlur=0}}
+function plTick(now){const g=plGeo(),seg=150*sp();
+ PL.balls=PL.balls.filter(b=>{const t=(now-b.t0)/seg,i=Math.floor(t),f=t-i;
+  if(i>=PROWS){const M=PM[b.risk];PL.flash[b.k]=now;const m=M[b.k],pay=Math.round(b.bet*m*100)/100;settle('Plinko ×'+m,b.bet,pay,true);tone(m>=1?600+m*20:200,.12,'triangle',.05);
+   PL.hist.unshift(m);PL.hist=PL.hist.slice(0,12);$('#plHist').innerHTML=PL.hist.map(v=>`<span class="${v>=1?'hi':'lo'}">${v}×</span>`).join('');return false}
+  const ox=(b.path.slice(0,i).reduce((a,c)=>a+c,0)-i/2)*g.sp,nx=(b.path.slice(0,i+1).reduce((a,c)=>a+c,0)-(i+1)/2)*g.sp;
+  b.x=g.cx+ox+(nx-ox)*f;b.y=g.y0+(i-.55)*g.sp+g.sp*f-Math.sin(f*Math.PI)*g.sp*.35;if(i!==b.last){b.last=i;tone(900+i*30,.015,'sine',.015)}return true});
+ plDraw();busy.plinko=PL.balls.length>0;lockBet();if(PL.balls.length||Object.values(PL.flash).some(v=>now-v<350))PL.raf=requestAnimationFrame(plTick);else PL.raf=0}
+function plDrop(){const b=getBet();if(!b)return false;setBal(-b);addXp(b);const path=Array.from({length:PROWS},()=>Math.random()<.5?0:1);
+ PL.balls.push({path,k:path.reduce((a,c)=>a+c,0),bet:b,risk:PL.risk,t0:performance.now(),x:0,y:0,last:-1});busy.plinko=true;lockBet();if(!PL.raf)PL.raf=requestAnimationFrame(plTick);return true}
+$('#plDrop').onclick=plDrop;
+$('#plTen').onclick=()=>{let n=0;const go=()=>{if(n++<10&&plDrop())setTimeout(go,220)};go()};
+$('#plRisk').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(PL.balls.length)return toast('Attends que les billes soient tombées');PL.risk=b.dataset.r;$('#plRisk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));plDraw()};
+const plRO=new ResizeObserver(plSize);plRO.observe(pc);
+// ---------- DES ----------
+const DC={dir:'under',rolling:false};
+function dUpd(){const t=+$('#dTgt').value,ch=DC.dir==='under'?t:100-t,m=Math.floor(99/ch*100)/100;$('#dTgtL').textContent=(DC.dir==='under'?'< ':'> ')+t;
+ $('#dMul').textContent='×'+m.toFixed(2);$('#dChance').textContent=ch+'%';$('#dWin').textContent=fmt((+$('#bet').value||0)*m);
+ $('#dBar').style.background=DC.dir==='under'?`linear-gradient(90deg,var(--grn) ${t}%,var(--red) ${t}%)`:`linear-gradient(90deg,var(--red) ${t}%,var(--grn) ${t}%)`;return{t,m}}
+$('#dTgt').oninput=dUpd;$('#bet').addEventListener('input',dUpd);
+$('#dDir').onclick=e=>{const b=e.target.closest('button');if(!b||DC.rolling)return;DC.dir=b.dataset.d;$('#dDir').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));dUpd()};
+function dRoll(){if(DC.rolling)return;const b=getBet();if(!b)return;const {t,m}=dUpd();setBal(-b);addXp(b);DC.rolling=true;busy.dice=true;lockBet();$('#dRoll').disabled=true;
+ const r=Math.floor(Math.random()*10000)/100,win=DC.dir==='under'?r<t:r>t,el=$('#dRes');el.className='dres';let k=0;
+ const iv=setInterval(()=>{el.textContent=(Math.random()*100).toFixed(2);tone(500+Math.random()*400,.02,'square',.01);if(++k>=12*sp()){clearInterval(iv);
+  el.textContent=r.toFixed(2);el.className='dres '+(win?'w':'l');$('#dMark').style.left=r+'%';
+  $('#dMsg').textContent=win?'Gagné ! +'+fmt(b*m-b):'Perdu — '+r.toFixed(2)+(DC.dir==='under'?' n\'est pas sous ':' n\'est pas au-dessus de ')+t;
+  settle('Dés '+r.toFixed(2),b,win?Math.round(b*m*100)/100:0);DC.rolling=false;busy.dice=false;lockBet();$('#dRoll').disabled=false}},55)}
+$('#dRoll').onclick=dRoll;
 // keyboard
 addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;const k=e.key.toLowerCase();
- if(k===' '||k==='enter'){e.preventDefault();({blackjack:bjDeal,roulette:rlSpin,slots:slSpin,crash:crGo,mines:mnGo,poker:()=>PK.ph==='wheel'?$('#spin').click():pkDeal()})[game]()}
+ if(k===' '||k==='enter'){e.preventDefault();({blackjack:bjDeal,roulette:rlSpin,slots:slSpin,plinko:plDrop,dice:dRoll,crash:crGo,mines:mnGo,poker:()=>PK.ph==='wheel'?$('#spin').click():pkDeal()})[game]()}
  if(game==='blackjack'){if(k==='h')bjHit();if(k==='s')bjStand();if(k==='d')bjDouble();if(k==='p')bjSplit()}
  if(game==='poker'){if(k==='c')pkCall();if(k==='f')pkFold()}});
 // init
@@ -628,7 +710,7 @@ $('#admSet').onclick=async e=>{if(e.target.id==='admOpen'){$('#accOv').classList
  if(e.target.id==='admClaim'&&user&&fb){const pw=$('#admPw').value.trim().toUpperCase();if(!pw)return msg('#sMsg','Entre le mot de passe');e.target.disabled=true;try{await fb.db.ref().update({['adminClaims/'+user.uid]:pw,['admins/'+user.uid]:true});isAdmin=true;$('#admBtn').hidden=false;toast('Tu es maintenant administrateur 🛡️','w');sWin();renderMe()}
   catch(x){console.warn(x);e.target.disabled=false;msg('#sMsg','Mot de passe incorrect');toast('Mot de passe administrateur incorrect');sLose()}}};
 $('#admSet').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='admPw')$('#admClaim').click()};
-function renderMe(){renderAuth();renderAdmSet();const a=$('#accBtn');a.textContent=pname[0].toUpperCase();a.style.setProperty('--avc',pcol);const v=$('#accAv');v.textContent=pname[0].toUpperCase();v.style.setProperty('--avc',pcol);
+function renderMe(){renderAuth();renderAdmSet();['#accBtn','#accAv','#phPrev'].forEach(s=>setAv($(s),pname,pcol,pphoto));$('#phDel').disabled=!pphoto;
  $('#accName').textContent=pname;$('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';$('#pName').value=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
  $('#pStats').innerHTML=[['Solde',fmt(bal)],['Niveau',L_(xp)],['Parties jouées',stats.n],['Plus gros gain','+'+fmt(stats.best)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
@@ -636,10 +718,17 @@ function renderMe(){renderAuth();renderAdmSet();const a=$('#accBtn');a.textConte
  $('#cList').innerHTML=usedCodes.length?usedCodes.map(u=>`<div><span>${esc(u.c)}</span><b style="color:var(--grn)">+${fmt(u.v)}</b></div>`).join(''):'<div><span>Aucun code utilisé</span></div>'}
 $('#accBtn').onclick=()=>{renderMe();openOv('#accOv')};
 tabs('#accTabs',t=>document.querySelectorAll('#accOv .pane').forEach(p=>p.classList.toggle('on',p.id==='t-'+t)));
+$('#phPick').onclick=()=>$('#phIn').click();
+$('#phDel').onclick=()=>{pphoto='';st.set('lf_photo','');saveProf();renderMe();msg('#pMsg','Photo retirée',1)};
+$('#phIn').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(!/^image\//.test(f.type))return msg('#pMsg','Choisis une image');
+ const url=URL.createObjectURL(f),im=new Image();im.onload=()=>{const c=document.createElement('canvas'),S=96;c.width=c.height=S;const x=c.getContext('2d'),m=Math.min(im.width,im.height);
+  x.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,S,S);URL.revokeObjectURL(url);let d='',q=.85;do{d=c.toDataURL('image/jpeg',q);q-=.15}while(d.length>18000&&q>.2);
+  if(!okPh(d))return msg('#pMsg','Image impossible à utiliser');pphoto=d;st.set('lf_photo',d);saveProf();renderMe();msg('#pMsg','Photo de profil mise à jour',1);toast('Nouvelle photo de profil','w')};
+ im.onerror=()=>{URL.revokeObjectURL(url);msg('#pMsg','Image illisible (essaie un JPG ou PNG)')};im.src=url};
 $('#pCols').onclick=e=>{const b=e.target.closest('button');if(!b)return;pcol=b.dataset.c;st.set('lf_color',pcol);saveProf();renderMe()};
 $('#pSave').onclick=()=>{const n=$('#pName').value.trim();if(n.length<2)return msg('#pMsg','2 caractères minimum');if(n!==pname&&profiles[n])return msg('#pMsg','Ce pseudo existe déjà sur cet appareil');delete profiles[pname];pname=n;st.set('lf_name',n);saveProf();renderMe();msg('#pMsg','Pseudo enregistré',1)};
 $('#pGo').onclick=()=>{if(user)return msg('#pMsg','Déconnecte-toi pour changer de joueur');const n=$('#pSwitch').value.trim();if(n.length<2)return msg('#pMsg','2 caractères minimum');if(anyBusy())return msg('#pMsg','Termine la partie en cours');if(n===pname)return msg('#pMsg','Tu joues déjà avec ce pseudo');
- saveProf();const p=profiles[n]||{bal:1000,xp:0,stats:{best:0,n:0},hist:[],color:COLS[Object.keys(profiles).length%COLS.length]};pname=n;pid=p.id||newId();bal=p.bal;xp=p.xp;stats=p.stats;hist=p.hist;pcol=p.color;
+ saveProf();const p=profiles[n]||{bal:1000,xp:0,stats:{best:0,n:0},hist:[],color:COLS[Object.keys(profiles).length%COLS.length]};pname=n;pid=p.id||newId();bal=p.bal;xp=p.xp;stats=p.stats;hist=p.hist;pcol=p.color;pphoto=okPh(p.photo)?p.photo:'';st.set('lf_photo',pphoto);
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);saveProf();renderBal();lvl();renderHist();renderMe();$('#pSwitch').value='';msg('#pMsg','Bienvenue '+n+' !',1)};
 $('#sSound').onclick=()=>{muted=!muted;st.set('lf_mute',muted);renderMe()};
 $('#sFast').onclick=()=>{prefs.fast=!prefs.fast;savePrefs();renderMe()};
@@ -666,16 +755,16 @@ let lbKey='bal',lbScope=FB?'net':'dev',lbReq=0;
 const KF={bal:'b',best:'g',lvl:'l'};
 const safeCol=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#c8932b';
 const lbLab=v=>lbKey==='lvl'?'Niv. '+v:(lbKey==='best'?'+':'')+fmt(v);
-function lbDraw(rows,note){const av=r=>`<span class="av" style="--avc:${safeCol(r.c)}">${esc((r.n[0]||'?').toUpperCase())}</span>`;
+function lbDraw(rows,note){const av=r=>avH(r.n,r.c,r.p);
  const pod=[rows[1],rows[0],rows[2]];$('#lbPod').innerHTML=rows.length?pod.map((r,i)=>r?`<div style="min-height:${[100,124,92][i]}px">${av(r)}<strong>${esc(r.n)}</strong><span>${lbLab(r.v)}</span></div>`:'<div style="opacity:.3;min-height:60px">—</div>').join(''):'';
  $('#lbList').innerHTML=rows.map((r,i)=>`<div class="lbr ${r.me?'me':''}"><span class="rk">${i+1}</span>${av(r)}<span>${esc(r.n)}${r.me?' (toi)':''}</span><b>${lbLab(r.v)}</b></div>`).join('')+(note?`<div class="sec">${note}</div>`:'')}
 async function renderLb(){saveProf();$('#lbScope').hidden=!FB;document.querySelectorAll('#lbScope button').forEach(b=>b.classList.toggle('on',b.dataset.s===lbScope));
  if(lbScope==='dev'){$('#lbSub').textContent='Joueurs enregistrés sur cet appareil';const v=p=>lbKey==='bal'?p.bal:lbKey==='best'?p.stats.best:L_(p.xp);
-  const rows=Object.entries(profiles).map(([n,p])=>({n,v:v(p),c:p.color,x:p.xp,me:n===pname})).sort((a,b)=>b.v-a.v||b.x-a.x);
+  const rows=Object.entries(profiles).map(([n,p])=>({n,v:v(p),c:p.color,p:p.photo,x:p.xp,me:n===pname})).sort((a,b)=>b.v-a.v||b.x-a.x);
   return lbDraw(rows,rows.length<2?'Ajoute d\'autres joueurs depuis Mon compte → Profil → Changer de joueur.':'')}
  $('#lbSub').textContent='Tous les joueurs du site, en direct';const req=++lbReq;$('#lbPod').innerHTML='';$('#lbList').innerHTML='<div class="sec">Chargement du classement…</div>';
  try{if(!fb)throw 0;await pushNow();const k=KF[lbKey],d=(await fb.db.ref('scores').orderByChild(k).limitToLast(50).get()).val()||{};if(req!==lbReq)return;
-  const rows=Object.entries(d).filter(([,e])=>e&&typeof e.n==='string').map(([id,e])=>({n:e.n,v:Number(e[k])||0,c:e.c,me:!!user&&id===user.uid})).sort((a,b)=>b.v-a.v);
+  const rows=Object.entries(d).filter(([,e])=>e&&typeof e.n==='string').map(([id,e])=>({n:e.n,v:Number(e[k])||0,c:e.c,p:e.p,me:!!user&&id===user.uid})).sort((a,b)=>b.v-a.v);
   lbDraw(rows,(!user?'Connecte-toi pour apparaître dans le classement en ligne. ':'')+(pname==='Joueur'?'Astuce : choisis ton pseudo dans Mon compte → Profil pour qu\'on te reconnaisse. ':'')+(rows.length?'Top 50 · mis à jour pendant que tu joues':'Personne encore — joue une partie pour apparaître !'))}
  catch(e){if(req===lbReq)lbDraw([],'Classement en ligne indisponible pour le moment. Vérifie ta connexion.')}}
 $('#lbScope').onclick=e=>{const b=e.target.closest('button');if(b){lbScope=b.dataset.s;renderLb()}};
@@ -693,15 +782,15 @@ $('#logF').onsubmit=async e=>{e.preventDefault();if(!fb)return;if(anyBusy())retu
 $('#lGoogle').onclick=async()=>{if(!fb)return;if(anyBusy())return msg('#lMsg','Termine la partie en cours');pendingName=null;try{await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){aerr(x)}};
 $('#lForgot').onclick=async()=>{const m=$('#lMail').value.trim();if(!m)return msg('#lMsg','Écris ton adresse e-mail au-dessus');try{await fb.auth.sendPasswordResetEmail(m);msg('#lMsg','E-mail de réinitialisation envoyé à '+m,1)}catch(x){aerr(x)}};
 $('#lGuest').onclick=()=>{st.set('lf_guestok',true);$('#logOv').classList.remove('on')};
-function applyState(d){pname=String(d.n||'Joueur').slice(0,30);if(pname.length<1)pname='Joueur';pcol=/^#[0-9a-f]{6}$/i.test(d.c)?d.c:pcol;bal=typeof d.bal==='number'?d.bal:1000;xp=Number(d.xp)||0;
+function applyState(d){pname=String(d.n||'Joueur').slice(0,30);if(pname.length<1)pname='Joueur';pcol=/^#[0-9a-f]{6}$/i.test(d.c)?d.c:pcol;pphoto=okPh(d.p)?d.p:'';st.set('lf_photo',pphoto);bal=typeof d.bal==='number'?d.bal:1000;xp=Number(d.xp)||0;
  stats=Object.assign({best:0,n:0},d.stats||{});hist=Array.isArray(d.hist)?d.hist:[];
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);renderBal();lvl();renderHist();renderMe();checkBonus()}
 function restoreGuest(){const g=st.get('lf_guest',null);if(g)applyState(g);st.set('lf_guest',null);st.set('lf_uid',null)}
 async function onUser(u){const first=firstAuth;firstAuth=false;
  if(!u){if(st.get('lf_uid',null)){restoreGuest();location.reload();return}user=null;renderMe();if(first&&!st.get('lf_guestok',false))openLogin();return}
- if(st.get('lf_uid',null)!==u.uid&&!st.get('lf_guest',null))st.set('lf_guest',{n:pname,c:pcol,bal,xp,stats,hist});
+ if(st.get('lf_uid',null)!==u.uid&&!st.get('lf_guest',null))st.set('lf_guest',{n:pname,c:pcol,p:pphoto,bal,xp,stats,hist});
  let d=null;try{d=(await fb.db.ref('users/'+u.uid).get()).val()}catch(e){toast('Impossible de charger ton compte');console.warn(e)}
- const isNew=!d;if(isNew)d={n:pendingName||u.displayName||pname,c:pcol,bal,xp,stats,hist};
+ const isNew=!d;if(isNew)d={n:pendingName||u.displayName||pname,c:pcol,p:pphoto,bal,xp,stats,hist};
  const cloudCodes=Array.isArray(d.codes)?d.codes:[];usedCodes=[...cloudCodes,...usedCodes.filter(x=>!cloudCodes.some(y=>y.h===x.h))];st.set('lf_codes',usedCodes);
  user=u;pid=u.uid;pendingName=null;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);
  $('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
@@ -729,7 +818,7 @@ $('#aSort').onclick=e=>{const b=e.target.closest('button');if(!b)return;aSort=b.
 function admList(){const q=$('#aSearch').value.trim().toLowerCase(),all=Object.values(aUsers);
  $('#aSum').textContent=`${all.length} comptes · ${fmt(all.reduce((t,u)=>t+(Number(u.bal)||0),0))} jetons en circulation · ${Object.keys(aBans).length} banni(s)`;
  const rows=Object.entries(aUsers).sort((a,b)=>aVal(b[1],aSort)-aVal(a[1],aSort)).map((r,i)=>[...r,i+1]).filter(([id,u])=>!q||String(u.n).toLowerCase().includes(q)||String(u.e||'').toLowerCase().includes(q));
- $('#aList').innerHTML=rows.map(([id,u,rk])=>`<button class="arow ${id===aSel?'sel':''}" data-id="${esc(id)}" style="grid-template-columns:26px 36px 1fr auto"><span class="rk">${rk}</span><span class="av" style="--avc:${safeCol(u.c)}">${esc(String(u.n||'?')[0].toUpperCase())}</span><span>${esc(u.n)}${aAdmins[id]?' 🛡️':''}${aBans[id]?' <span class="bad">· banni</span>':''}<small>${esc(u.e||'')} · Niv. ${L_(Number(u.xp)||0)}</small></span><b>${aLab(u,aSort)}</b></button>`).join('')||'<div class="sec">Aucun joueur</div>';admDetail()}
+ $('#aList').innerHTML=rows.map(([id,u,rk])=>`<button class="arow ${id===aSel?'sel':''}" data-id="${esc(id)}" style="grid-template-columns:26px 36px 1fr auto"><span class="rk">${rk}</span>${avH(u.n,u.c,u.p)}<span>${esc(u.n)}${aAdmins[id]?' 🛡️':''}${aBans[id]?' <span class="bad">· banni</span>':''}<small>${esc(u.e||'')} · Niv. ${L_(Number(u.xp)||0)}</small></span><b>${aLab(u,aSort)}</b></button>`).join('')||'<div class="sec">Aucun joueur</div>';admDetail()}
 function admDetail(){const u=aUsers[aSel];if(!u){$('#aDetail').innerHTML='';return}const me=aSel===(user&&user.uid);
  $('#aDetail').innerHTML=`<div class="adet"><b style="font-size:17px">${esc(u.n)}</b><span class="sec" style="margin:0">Solde <b style="color:var(--gold)">${fmt(Number(u.bal)||0)}</b> · Niv. ${L_(Number(u.xp)||0)} · ${Number(u.stats&&u.stats.n)||0} parties · meilleur gain +${fmt(Number(u.stats&&u.stats.best)||0)}<br>${esc(u.e||'')}</span>
  <div class="qchips"><button data-a="q" data-v="100">+100</button><button data-a="q" data-v="1000">+1 000</button><button data-a="q" data-v="10000">+10 000</button><button data-a="q" data-v="100000">+100 000</button><button data-a="q" data-v="-1000">-1 000</button><button data-a="zero">Mettre à 0</button></div>
@@ -771,7 +860,7 @@ const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.s
 async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
  firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser)}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();saveProf();renderMe();initFb();
-renderBal();lvl();renderHist();checkBonus();rBoard();rHist();rDraw();sRender();bjR();crHist();mnR();pkR();wDraw();
+renderBal();lvl();renderHist();checkBonus();rBoard();rHist();rDraw();sRender();dUpd();bjR();crHist();mnR();pkR();wDraw();
 const start=()=>{const h=location.hash.slice(1);show(busy[h]!==undefined?h:'blackjack')};addEventListener('hashchange',start);start();
 }
 </script>
