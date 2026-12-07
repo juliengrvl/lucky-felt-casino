@@ -229,6 +229,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
  <div class="tabs" id="accTabs"><button data-t="prof" class="on">Profil</button><button data-t="pref">Paramètres</button><button data-t="code">Codes promo</button></div>
  <div class="mb">
   <div class="pane on" id="t-prof">
+   <div class="set" id="authBox" hidden></div>
    <div class="sec">Pseudo</div>
    <div class="row"><input id="pName" maxlength="30" aria-label="Pseudo"><button class="gold" id="pSave" style="flex:.5">Enregistrer</button></div>
    <div class="sec">Couleur de l'avatar</div><div class="cols" id="pCols"></div>
@@ -257,6 +258,19 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
   </div>
  </div>
 </div></div>
+<div class="ov" id="logOv"><div class="mod" role="dialog" aria-label="Connexion">
+ <div class="mh"><h3>Lucky Felt<small>Connecte-toi pour garder tes jetons sur tous tes appareils</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
+ <div class="tabs" id="logTabs"><button data-t="in" class="on">Se connecter</button><button data-t="up">Créer un compte</button></div>
+ <form class="mb" id="logF" novalidate>
+  <input id="lName" placeholder="Pseudo" maxlength="30" autocomplete="nickname" hidden aria-label="Pseudo">
+  <input id="lMail" type="email" placeholder="Adresse e-mail" autocomplete="email" aria-label="Adresse e-mail">
+  <input id="lPass" type="password" placeholder="Mot de passe (6 caractères minimum)" autocomplete="current-password" aria-label="Mot de passe">
+  <button class="gold big" id="lGo" type="submit">Se connecter</button>
+  <button type="button" id="lGoogle">Continuer avec Google</button>
+  <div class="msg" id="lMsg"></div>
+  <div class="row"><button type="button" class="ghost" id="lForgot">Mot de passe oublié</button><button type="button" class="ghost" id="lGuest">Jouer en invité</button></div>
+ </form>
+</div></div>
 <div class="ov" id="lbOv"><div class="mod" role="dialog" aria-label="Classement">
  <div class="mh"><h3>Classement<small id="lbSub">Joueurs enregistrés sur cet appareil</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
  <div class="scope" id="lbScope" hidden><button data-s="net">🌍 En ligne</button><button data-s="dev">📱 Cet appareil</button></div>
@@ -265,8 +279,9 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 </div></div>
 <div id="toasts"></div>
 <script>
-// >>> Colle l'URL de ta base Firebase entre les guillemets, ex. https://mon-casino-default-rtdb.europe-west1.firebasedatabase.app
-window.LF_FB='';
+// >>> FIREBASE : remplace null par l'objet firebaseConfig de ta console Firebase
+// (Paramètres du projet → Vos applications → Application Web → Configuration du SDK)
+window.LF_FIREBASE = null;
 </script>
 <script>
 {
@@ -282,11 +297,15 @@ const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sp=()=>prefs.fast?.4:1;
 const L_=x=>Math.floor(Math.sqrt(x/200))+1;
 // Classement en ligne : URL de la Realtime Database Firebase (vide = classement local seulement)
-const FB=(window.LF_FB||'').trim().replace(/\/+$/,'');
+const CFG=window.LF_FIREBASE&&window.LF_FIREBASE.apiKey&&window.LF_FIREBASE.databaseURL?window.LF_FIREBASE:null,FB=!!CFG;
+let fb=null,user=null,pendingName=null,firstAuth=true;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 let pid=(profiles[pname]&&profiles[pname].id)||newId(),pushT=0;
-function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,t:Date.now()};st.set('lf_profiles',profiles);if(FB){clearTimeout(pushT);pushT=setTimeout(pushNow,2500)}}
-async function pushNow(){if(!FB)return;clearTimeout(pushT);try{await fetch(`${FB}/scores/${pid}.json`,{method:'PUT',body:JSON.stringify({n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,t:{'.sv':'timestamp'}})})}catch(e){}}
+function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,t:Date.now()};st.set('lf_profiles',profiles);if(user){clearTimeout(pushT);pushT=setTimeout(pushNow,2000)}}
+async function pushNow(){if(!user||!fb)return;clearTimeout(pushT);const now=firebase.database.ServerValue.TIMESTAMP,u=user.uid;
+ try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),c:pcol,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,t:now}),
+  fb.db.ref('scores/'+u).set({n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,t:now})])}catch(e){console.warn(e)}}
+addEventListener('pagehide',()=>{pushNow()});
 function savePrefs(){st.set('lf_prefs',prefs);document.body.classList.toggle('fast',prefs.fast)}
 // audio
 let ac;function tone(f,d=.09,t='sine',v=.05,delay=0){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const s=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
@@ -433,7 +452,9 @@ document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))});
 function tabs(box,cb){$(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(box).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.t)}}
 function msg(id,t,ok){const m=$(id);m.textContent=t;m.className='msg '+(ok?'ok':'ko')}
-function renderMe(){const a=$('#accBtn');a.textContent=pname[0].toUpperCase();a.style.setProperty('--avc',pcol);const v=$('#accAv');v.textContent=pname[0].toUpperCase();v.style.setProperty('--avc',pcol);
+function renderAuth(){const b=$('#authBox');b.hidden=!FB;if(!FB)return;b.innerHTML=user?`<span>Connecté<small>${esc(user.email||'Compte Google')}</small></span><button class="ghost" id="aOut">Se déconnecter</button>`:`<span>Invité<small>Progression gardée sur cet appareil seulement</small></span><button class="gold" id="aIn">Se connecter</button>`}
+$('#authBox').onclick=e=>{if(e.target.id==='aIn'){$('#accOv').classList.remove('on');openLogin()}if(e.target.id==='aOut')logout()};
+function renderMe(){renderAuth();const a=$('#accBtn');a.textContent=pname[0].toUpperCase();a.style.setProperty('--avc',pcol);const v=$('#accAv');v.textContent=pname[0].toUpperCase();v.style.setProperty('--avc',pcol);
  $('#accName').textContent=pname;$('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';$('#pName').value=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
  $('#pStats').innerHTML=[['Solde',fmt(bal)],['Niveau',L_(xp)],['Parties jouées',stats.n],['Plus gros gain','+'+fmt(stats.best)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
@@ -443,7 +464,7 @@ $('#accBtn').onclick=()=>{renderMe();openOv('#accOv')};
 tabs('#accTabs',t=>document.querySelectorAll('#accOv .pane').forEach(p=>p.classList.toggle('on',p.id==='t-'+t)));
 $('#pCols').onclick=e=>{const b=e.target.closest('button');if(!b)return;pcol=b.dataset.c;st.set('lf_color',pcol);saveProf();renderMe()};
 $('#pSave').onclick=()=>{const n=$('#pName').value.trim();if(n.length<2)return msg('#pMsg','2 caractères minimum');if(n!==pname&&profiles[n])return msg('#pMsg','Ce pseudo existe déjà sur cet appareil');delete profiles[pname];pname=n;st.set('lf_name',n);saveProf();renderMe();msg('#pMsg','Pseudo enregistré',1)};
-$('#pGo').onclick=()=>{const n=$('#pSwitch').value.trim();if(n.length<2)return msg('#pMsg','2 caractères minimum');if(anyBusy())return msg('#pMsg','Termine la partie en cours');if(n===pname)return msg('#pMsg','Tu joues déjà avec ce pseudo');
+$('#pGo').onclick=()=>{if(user)return msg('#pMsg','Déconnecte-toi pour changer de joueur');const n=$('#pSwitch').value.trim();if(n.length<2)return msg('#pMsg','2 caractères minimum');if(anyBusy())return msg('#pMsg','Termine la partie en cours');if(n===pname)return msg('#pMsg','Tu joues déjà avec ce pseudo');
  saveProf();const p=profiles[n]||{bal:1000,xp:0,stats:{best:0,n:0},hist:[],color:COLS[Object.keys(profiles).length%COLS.length]};pname=n;pid=p.id||newId();bal=p.bal;xp=p.xp;stats=p.stats;hist=p.hist;pcol=p.color;
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);saveProf();renderBal();lvl();renderHist();renderMe();$('#pSwitch').value='';msg('#pMsg','Bienvenue '+n+' !',1)};
 $('#sSound').onclick=()=>{muted=!muted;st.set('lf_mute',muted);renderMe()};
@@ -474,14 +495,42 @@ async function renderLb(){saveProf();$('#lbScope').hidden=!FB;document.querySele
   const rows=Object.entries(profiles).map(([n,p])=>({n,v:v(p),c:p.color,x:p.xp,me:n===pname})).sort((a,b)=>b.v-a.v||b.x-a.x);
   return lbDraw(rows,rows.length<2?'Ajoute d\'autres joueurs depuis Mon compte → Profil → Changer de joueur.':'')}
  $('#lbSub').textContent='Tous les joueurs du site, en direct';const req=++lbReq;$('#lbPod').innerHTML='';$('#lbList').innerHTML='<div class="sec">Chargement du classement…</div>';
- try{await pushNow();const k=KF[lbKey],r=await fetch(`${FB}/scores.json?orderBy=${encodeURIComponent('"'+k+'"')}&limitToLast=50`);if(!r.ok)throw 0;const d=await r.json()||{};if(req!==lbReq)return;
-  const rows=Object.entries(d).filter(([,e])=>e&&typeof e.n==='string').map(([id,e])=>({n:e.n,v:Number(e[k])||0,c:e.c,me:id===pid})).sort((a,b)=>b.v-a.v);
-  lbDraw(rows,(pname==='Joueur'?'Astuce : choisis ton pseudo dans Mon compte → Profil pour qu\'on te reconnaisse. ':'')+(rows.length?'Top 50 · mis à jour pendant que tu joues':'Personne encore — joue une partie pour apparaître !'))}
+ try{if(!fb)throw 0;await pushNow();const k=KF[lbKey],d=(await fb.db.ref('scores').orderByChild(k).limitToLast(50).get()).val()||{};if(req!==lbReq)return;
+  const rows=Object.entries(d).filter(([,e])=>e&&typeof e.n==='string').map(([id,e])=>({n:e.n,v:Number(e[k])||0,c:e.c,me:!!user&&id===user.uid})).sort((a,b)=>b.v-a.v);
+  lbDraw(rows,(!user?'Connecte-toi pour apparaître dans le classement en ligne. ':'')+(pname==='Joueur'?'Astuce : choisis ton pseudo dans Mon compte → Profil pour qu\'on te reconnaisse. ':'')+(rows.length?'Top 50 · mis à jour pendant que tu joues':'Personne encore — joue une partie pour apparaître !'))}
  catch(e){if(req===lbReq)lbDraw([],'Classement en ligne indisponible pour le moment. Vérifie ta connexion.')}}
 $('#lbScope').onclick=e=>{const b=e.target.closest('button');if(b){lbScope=b.dataset.s;renderLb()}};
 $('#lbBtn').onclick=()=>{openOv('#lbOv');renderLb()};
 tabs('#lbTabs',t=>{lbKey=t;renderLb()});
-$('#bet').value=prefs.def;savePrefs();saveProf();renderMe();
+// ---------- CONNEXION ----------
+let logMode='in';
+const AERR={'auth/email-already-in-use':'Cette adresse a déjà un compte — connecte-toi.','auth/invalid-email':'Adresse e-mail invalide.','auth/weak-password':'Mot de passe trop court (6 caractères minimum).','auth/invalid-credential':'E-mail ou mot de passe incorrect.','auth/wrong-password':'E-mail ou mot de passe incorrect.','auth/user-not-found':'Aucun compte avec cette adresse.','auth/too-many-requests':'Trop d\'essais — réessaie dans quelques minutes.','auth/popup-closed-by-user':'Fenêtre Google fermée.','auth/popup-blocked':'Fenêtre Google bloquée par le navigateur.','auth/unauthorized-domain':'Ce site n\'est pas autorisé dans Firebase (Authentication → Paramètres → Domaines autorisés).','auth/operation-not-allowed':'Cette méthode de connexion n\'est pas activée dans Firebase.','auth/network-request-failed':'Pas de connexion internet.'};
+const aerr=e=>msg('#lMsg',AERR[e&&e.code]||'Erreur : '+((e&&e.message)||'inconnue'));
+function openLogin(){if(!fb)return toast('Connexion indisponible pour le moment');msg('#lMsg','',1);openOv('#logOv')}
+tabs('#logTabs',t=>{logMode=t;$('#lName').hidden=t!=='up';$('#lGo').textContent=t==='up'?'Créer mon compte':'Se connecter';$('#lPass').autocomplete=t==='up'?'new-password':'current-password';msg('#lMsg','',1)});
+$('#logF').onsubmit=async e=>{e.preventDefault();if(!fb)return;if(anyBusy())return msg('#lMsg','Termine la partie en cours');const m=$('#lMail').value.trim(),pw=$('#lPass').value;
+ if(logMode==='up'){const n=$('#lName').value.trim();if(n.length<2)return msg('#lMsg','Choisis un pseudo (2 caractères minimum)');pendingName=n}
+ $('#lGo').disabled=true;msg('#lMsg','Patiente…',1);try{logMode==='up'?await fb.auth.createUserWithEmailAndPassword(m,pw):await fb.auth.signInWithEmailAndPassword(m,pw)}catch(x){pendingName=null;aerr(x)}$('#lGo').disabled=false};
+$('#lGoogle').onclick=async()=>{if(!fb)return;if(anyBusy())return msg('#lMsg','Termine la partie en cours');pendingName=null;try{await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){aerr(x)}};
+$('#lForgot').onclick=async()=>{const m=$('#lMail').value.trim();if(!m)return msg('#lMsg','Écris ton adresse e-mail au-dessus');try{await fb.auth.sendPasswordResetEmail(m);msg('#lMsg','E-mail de réinitialisation envoyé à '+m,1)}catch(x){aerr(x)}};
+$('#lGuest').onclick=()=>{st.set('lf_guestok',true);$('#logOv').classList.remove('on')};
+function applyState(d){pname=String(d.n||'Joueur').slice(0,30);if(pname.length<1)pname='Joueur';pcol=/^#[0-9a-f]{6}$/i.test(d.c)?d.c:pcol;bal=typeof d.bal==='number'?d.bal:1000;xp=Number(d.xp)||0;
+ stats=Object.assign({best:0,n:0},d.stats||{});hist=Array.isArray(d.hist)?d.hist:[];
+ st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);renderBal();lvl();renderHist();renderMe();checkBonus()}
+function restoreGuest(){const g=st.get('lf_guest',null);if(g)applyState(g);st.set('lf_guest',null);st.set('lf_uid',null)}
+async function onUser(u){const first=firstAuth;firstAuth=false;
+ if(!u){if(st.get('lf_uid',null)){restoreGuest();location.reload();return}user=null;renderMe();if(first&&!st.get('lf_guestok',false))openLogin();return}
+ if(st.get('lf_uid',null)!==u.uid&&!st.get('lf_guest',null))st.set('lf_guest',{n:pname,c:pcol,bal,xp,stats,hist});
+ let d=null;try{d=(await fb.db.ref('users/'+u.uid).get()).val()}catch(e){toast('Impossible de charger ton compte');console.warn(e)}
+ const isNew=!d;if(isNew)d={n:pendingName||u.displayName||pname,c:pcol,bal,xp,stats,hist};
+ const cloudCodes=Array.isArray(d.codes)?d.codes:[];usedCodes=[...cloudCodes,...usedCodes.filter(x=>!cloudCodes.some(y=>y.h===x.h))];st.set('lf_codes',usedCodes);
+ user=u;pid=u.uid;pendingName=null;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();
+ $('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
+async function logout(){if(anyBusy())return msg('#pMsg','Termine la partie en cours');await pushNow();try{await fb.auth.signOut()}catch(e){}}
+const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.append(t)});
+async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
+ firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser)}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
+$('#bet').value=prefs.def;savePrefs();saveProf();renderMe();initFb();
 renderBal();lvl();renderHist();checkBonus();bjR();crHist();mnR();pkR();wDraw();
 const start=()=>{const h=location.hash.slice(1);show(busy[h]!==undefined?h:'blackjack')};addEventListener('hashchange',start);start();
 }

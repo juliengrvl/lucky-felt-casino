@@ -1,12 +1,22 @@
 {
   "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid",
+        ".validate": "newData.hasChildren(['n', 'bal', 'xp'])",
+        "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
+        "bal": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000" },
+        "xp": { ".validate": "newData.isNumber() && newData.val() >= 0" }
+      }
+    },
     "scores": {
       ".read": true,
       ".indexOn": ["b", "g", "l"],
-      "$id": {
-        ".write": "$id.length >= 8 && $id.length <= 32",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid",
         ".validate": "newData.hasChildren(['n', 'b', 'g', 'l', 'c', 't'])",
-        "n": { ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 30" },
+        "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
         "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000" },
         "g": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000" },
         "l": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000" },
@@ -14,7 +24,6 @@
         "t": { ".validate": "newData.val() == now" },
         "$other": { ".validate": false }
       }
-    },
-    "$other": { ".read": false, ".write": false }
+    }
   }
 }
