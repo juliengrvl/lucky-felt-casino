@@ -146,6 +146,10 @@ select{font:inherit;font-size:16px;color:var(--ink);background:#08140f;border:1p
 .bad{color:var(--red);font-weight:700}
 .adet{display:grid;gap:8px;padding:12px;border-radius:14px;background:#0b1913;border:1px solid var(--gold2)}
 .adet .row button{min-height:40px;font-size:13px}
+.krow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#08140f;border-radius:12px}.krow>span{flex:1 1 170px}.krow small{display:block;color:var(--mut);font-size:12px}.krow button{min-height:36px;font-size:13px}
+.scope button{white-space:nowrap}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}.qchips button{min-height:34px;padding:0 10px;font-size:13px;font-weight:700;background:#1d3a2c}
+.arow .rk{font-weight:800;color:var(--mut);text-align:center}
 .ulist{display:grid;gap:4px;font-size:13px}.ulist div{display:flex;justify-content:space-between;padding:6px 10px;background:#08140f;border-radius:8px}
 body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 @media(max-width:760px){
@@ -285,12 +289,16 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
  <div class="mb">
   <div class="pane on" id="a-pl">
    <div class="row"><input id="aSearch" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur"><button id="aRefresh" style="flex:.4">Actualiser</button></div>
+   <div class="scope" id="aSort" style="margin:0"><button data-s="bal" class="on">Solde</button><button data-s="lvl">Niveau</button><button data-s="best">Gain max</button><button data-s="n">Parties</button></div>
+   <div class="sec" id="aSum" style="margin:0"></div>
    <div id="aDetail"></div>
    <div style="display:grid;gap:6px" id="aList"></div>
   </div>
   <div class="pane" id="a-cd">
    <div class="sec">Créer un code</div>
-   <input id="kName" placeholder="NOM DU CODE (lettres, chiffres, - _)" maxlength="20" style="text-transform:uppercase" aria-label="Nom du code">
+   <div class="row"><input id="kName" placeholder="NOM DU CODE (lettres, chiffres, - _)" maxlength="20" style="text-transform:uppercase" aria-label="Nom du code"><button id="kRand" style="flex:.45">🎲 Générer</button></div>
+   <div class="lab"><span>Montant du code</span><span>Utilisations max (0 = illimité)</span></div>
+   <div class="qchips" id="kPre"><button data-v="100">100</button><button data-v="500">500</button><button data-v="1000">1 000</button><button data-v="5000">5 000</button><button data-v="10000">10 000</button><button data-v="100000">100 000</button></div>
    <div class="row"><input id="kVal" type="number" min="1" placeholder="Jetons" aria-label="Jetons"><input id="kMax" type="number" min="0" placeholder="Utilisations max (0 = illimité)" aria-label="Utilisations max"></div>
    <button class="gold" id="kGo">Créer le code</button>
    <div class="msg" id="kMsg"></div>
@@ -595,12 +603,18 @@ let aUsers={},aBans={},aAdmins={},aSel=null;
 async function admLoad(){$('#aList').innerHTML='<div class="sec">Chargement…</div>';
  try{const [u,b,a]=await Promise.all(['users','bans','admins'].map(k=>fb.db.ref(k).get()));aUsers=u.val()||{};aBans=b.val()||{};aAdmins=a.val()||{};admList()}
  catch(e){$('#aList').innerHTML='<div class="sec bad">Accès refusé — vérifie que les règles Firebase sont à jour.</div>'}}
-function admList(){const q=$('#aSearch').value.trim().toLowerCase();
- const rows=Object.entries(aUsers).filter(([id,u])=>!q||String(u.n).toLowerCase().includes(q)||String(u.e||'').toLowerCase().includes(q)).sort((a,b)=>(b[1].bal||0)-(a[1].bal||0));
- $('#aList').innerHTML=rows.map(([id,u])=>`<button class="arow ${id===aSel?'sel':''}" data-id="${esc(id)}"><span class="av" style="--avc:${safeCol(u.c)}">${esc(String(u.n||'?')[0].toUpperCase())}</span><span>${esc(u.n)}${aAdmins[id]?' 🛡️':''}${aBans[id]?' <span class="bad">· banni</span>':''}<small>${esc(u.e||'')} · Niv. ${L_(Number(u.xp)||0)}</small></span><b>${fmt(Number(u.bal)||0)}</b></button>`).join('')||'<div class="sec">Aucun joueur</div>';admDetail()}
+let aSort='bal';
+const aVal=(u,k)=>k==='bal'?Number(u.bal)||0:k==='lvl'?Number(u.xp)||0:k==='best'?Number(u.stats&&u.stats.best)||0:Number(u.stats&&u.stats.n)||0;
+const aLab=(u,k)=>k==='bal'?fmt(aVal(u,k)):k==='lvl'?'Niv. '+L_(aVal(u,k)):k==='best'?'+'+fmt(aVal(u,k)):aVal(u,k)+' parties';
+$('#aSort').onclick=e=>{const b=e.target.closest('button');if(!b)return;aSort=b.dataset.s;$('#aSort').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));admList()};
+function admList(){const q=$('#aSearch').value.trim().toLowerCase(),all=Object.values(aUsers);
+ $('#aSum').textContent=`${all.length} comptes · ${fmt(all.reduce((t,u)=>t+(Number(u.bal)||0),0))} jetons en circulation · ${Object.keys(aBans).length} banni(s)`;
+ const rows=Object.entries(aUsers).sort((a,b)=>aVal(b[1],aSort)-aVal(a[1],aSort)).map((r,i)=>[...r,i+1]).filter(([id,u])=>!q||String(u.n).toLowerCase().includes(q)||String(u.e||'').toLowerCase().includes(q));
+ $('#aList').innerHTML=rows.map(([id,u,rk])=>`<button class="arow ${id===aSel?'sel':''}" data-id="${esc(id)}" style="grid-template-columns:26px 36px 1fr auto"><span class="rk">${rk}</span><span class="av" style="--avc:${safeCol(u.c)}">${esc(String(u.n||'?')[0].toUpperCase())}</span><span>${esc(u.n)}${aAdmins[id]?' 🛡️':''}${aBans[id]?' <span class="bad">· banni</span>':''}<small>${esc(u.e||'')} · Niv. ${L_(Number(u.xp)||0)}</small></span><b>${aLab(u,aSort)}</b></button>`).join('')||'<div class="sec">Aucun joueur</div>';admDetail()}
 function admDetail(){const u=aUsers[aSel];if(!u){$('#aDetail').innerHTML='';return}const me=aSel===(user&&user.uid);
- $('#aDetail').innerHTML=`<div class="adet"><b style="font-size:17px">${esc(u.n)}</b><span class="sec" style="margin:0">Solde ${fmt(Number(u.bal)||0)} · ${esc(u.e||'')}</span>
- <div class="row"><input id="dAmt" type="number" placeholder="Montant" aria-label="Montant"><button data-a="add">Donner</button><button data-a="sub">Retirer</button><button data-a="set">Fixer</button></div>
+ $('#aDetail').innerHTML=`<div class="adet"><b style="font-size:17px">${esc(u.n)}</b><span class="sec" style="margin:0">Solde <b style="color:var(--gold)">${fmt(Number(u.bal)||0)}</b> · Niv. ${L_(Number(u.xp)||0)} · ${Number(u.stats&&u.stats.n)||0} parties · meilleur gain +${fmt(Number(u.stats&&u.stats.best)||0)}<br>${esc(u.e||'')}</span>
+ <div class="qchips"><button data-a="q" data-v="100">+100</button><button data-a="q" data-v="1000">+1 000</button><button data-a="q" data-v="10000">+10 000</button><button data-a="q" data-v="100000">+100 000</button><button data-a="q" data-v="-1000">-1 000</button><button data-a="zero">Mettre à 0</button></div>
+ <div class="row"><input id="dAmt" type="number" placeholder="Montant" style="flex:1.6" aria-label="Montant"><button data-a="add">Donner</button><button data-a="sub">Retirer</button><button data-a="set">Fixer</button></div>
  <div class="row"><input id="dName" placeholder="Nouveau pseudo" maxlength="30" aria-label="Nouveau pseudo"><button data-a="name" style="flex:.5">Renommer</button></div>
  <div class="row"><button data-a="reset">Réinitialiser</button><button data-a="unrank">Retirer du classement</button></div>
  <div class="row">${me?'':`<button data-a="ban" class="${aBans[aSel]?'':'danger'}">${aBans[aSel]?'Débannir':'Bannir'}</button><button data-a="admin">${aAdmins[aSel]?'Retirer admin':'Rendre admin'}</button>`}</div>
@@ -608,8 +622,11 @@ function admDetail(){const u=aUsers[aSel];if(!u){$('#aDetail').innerHTML='';retu
 $('#aList').onclick=e=>{const r=e.target.closest('.arow');if(r){aSel=r.dataset.id;admList()}};
 $('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!aSel)return;const id=aSel,G=(k,v)=>fb.db.ref('grants/'+id).push({k,v:v===undefined?null:v,t:now_()});
  const amt=Math.round(Number($('#dAmt')?.value)||0);
- try{if(a==='add'||a==='sub'){if(amt<=0)return msg('#dMsg','Entre un montant');await G('add',a==='add'?amt:-amt);msg('#dMsg',(a==='add'?'+':'-')+fmt(amt)+' envoyé (immédiat s\'il est en ligne, sinon à sa prochaine connexion)',1)}
-  else if(a==='set'){if(amt<0||$('#dAmt').value==='')return msg('#dMsg','Entre un montant');await G('set',amt);msg('#dMsg','Solde fixé à '+fmt(amt),1)}
+ const opt=(f)=>{if(aUsers[id]){aUsers[id].bal=Math.max(0,f(Number(aUsers[id].bal)||0));admList()}};
+ try{if(a==='q'){const v=Number(e.target.closest('button').dataset.v);await G('add',v);opt(b=>b+v);msg('#dMsg',(v>0?'+':'')+fmt(v)+' envoyé',1);return}
+  if(a==='zero'){await G('set',0);opt(()=>0);msg('#dMsg','Solde mis à 0',1);return}
+  if(a==='add'||a==='sub'){opt(b=>b+(a==='add'?amt:-amt));if(amt<=0)return msg('#dMsg','Entre un montant');await G('add',a==='add'?amt:-amt);msg('#dMsg',(a==='add'?'+':'-')+fmt(amt)+' envoyé (immédiat s\'il est en ligne, sinon à sa prochaine connexion)',1)}
+  else if(a==='set'){if(amt<0||$('#dAmt').value==='')return msg('#dMsg','Entre un montant');await G('set',amt);opt(()=>amt);msg('#dMsg','Solde fixé à '+fmt(amt),1)}
   else if(a==='name'){const n=$('#dName').value.trim();if(n.length<2)return msg('#dMsg','2 caractères minimum');await G('name',n);msg('#dMsg','Renommé en '+n,1)}
   else if(a==='reset'){await G('reset',true);msg('#dMsg','Réinitialisation envoyée',1)}
   else if(a==='unrank'){await fb.db.ref('scores/'+id).remove();msg('#dMsg','Retiré du classement',1)}
@@ -618,13 +635,15 @@ $('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if
  catch(x){console.warn(x);msg('#dMsg','Refusé par Firebase — vérifie les règles')}};
 $('#aSearch').oninput=admList;$('#aRefresh').onclick=admLoad;
 async function kLoad(){try{const d=(await fb.db.ref('codes').get()).val()||{};
- $('#kList').innerHTML=Object.entries(d).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([c,k])=>`<div class="arow" style="cursor:default;grid-template-columns:1fr auto auto"><span><b>${esc(c)}</b> ${k.on?'':'<span class="bad">· désactivé</span>'}<small>+${fmt(Number(k.v)||0)} jetons · ${k.uses||0}${k.max>0?' / '+k.max:''} utilisations</small></span><button data-k="${esc(c)}" data-o="tog">${k.on?'Désactiver':'Activer'}</button><button data-k="${esc(c)}" data-o="del" class="danger">Suppr.</button></div>`).join('')||'<div class="sec">Aucun code pour l\'instant</div>'}
+ $('#kList').innerHTML=Object.entries(d).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([c,k])=>`<div class="krow"><span><b>${esc(c)}</b> ${k.on?'':'<span class="bad">· désactivé</span>'}<small>+${fmt(Number(k.v)||0)} jetons · ${k.uses||0}${k.max>0?' / '+k.max:''} utilisations</small></span><button data-k="${esc(c)}" data-o="copy">Copier</button><button data-k="${esc(c)}" data-o="tog">${k.on?'Désactiver':'Activer'}</button><button data-k="${esc(c)}" data-o="del" class="danger">Suppr.</button></div>`).join('')||'<div class="sec">Aucun code pour l\'instant</div>'}
  catch(e){$('#kList').innerHTML='<div class="sec bad">Accès refusé — vérifie les règles Firebase.</div>'}}
 $('#kGo').onclick=async()=>{const c=$('#kName').value.trim().toUpperCase(),v=Math.round(Number($('#kVal').value)),m=Math.max(0,Math.round(Number($('#kMax').value)||0));
  if(!/^[A-Z0-9_-]{3,20}$/.test(c))return msg('#kMsg','Nom : 3 à 20 lettres, chiffres, - ou _');if(!(v>0))return msg('#kMsg','Indique un nombre de jetons');
  try{if((await fb.db.ref('codes/'+c).get()).exists())return msg('#kMsg','Ce code existe déjà');await fb.db.ref('codes/'+c).set({v,max:m,uses:0,on:true,t:now_()});msg('#kMsg','Code '+c+' créé : +'+fmt(v)+' jetons'+(m?' · '+m+' utilisations':' · illimité'),1);$('#kName').value='';kLoad()}
  catch(e){console.warn(e);msg('#kMsg','Refusé par Firebase — vérifie les règles')}};
-$('#kList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=fb.db.ref('codes/'+b.dataset.k);
+$('#kRand').onclick=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';$('#kName').value='LF-'+Array.from({length:6},()=>A[Math.random()*A.length|0]).join('')};
+$('#kPre').onclick=e=>{const b=e.target.closest('button');if(b)$('#kVal').value=b.dataset.v};
+$('#kList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o==='copy'){navigator.clipboard.writeText(b.dataset.k).then(()=>toast('Code '+b.dataset.k+' copié'),()=>toast('Copie impossible'));return}const r=fb.db.ref('codes/'+b.dataset.k);
  try{if(b.dataset.o==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer';return}await r.remove()}else{const on=(await r.child('on').get()).val();await r.child('on').set(!on)}kLoad()}catch(x){msg('#kMsg','Refusé par Firebase')}};
 tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else admLoad()});
 $('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad()};
