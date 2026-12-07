@@ -141,6 +141,11 @@ select{font:inherit;font-size:16px;color:var(--ink);background:#08140f;border:1p
 .podium div{background:linear-gradient(180deg,#1d3a2c,#0f1f18);border-radius:12px 12px 4px 4px;padding:8px 4px;display:grid;justify-items:center;gap:4px;font-size:12px;overflow:hidden}
 .podium .av{width:44px;height:44px;font-size:18px;cursor:default}.podium strong{font-size:17px;line-height:1.15;overflow-wrap:anywhere;max-width:100%}
 .scope{display:flex;gap:4px;margin:10px 12px 0;padding:4px;background:#08140f;border-radius:12px}.scope[hidden]{display:none}.scope button{flex:1;min-height:36px;background:none;color:var(--mut);font-weight:600}.scope button.on{background:var(--pan2);color:var(--gold)}
+.arow{display:grid;grid-template-columns:36px 1fr auto;gap:10px;align-items:center;padding:8px 10px;background:#08140f;border-radius:12px;cursor:pointer;text-align:left;min-height:52px;width:100%}
+.arow .av{width:36px;height:36px;font-size:15px}.arow small{display:block;color:var(--mut);font-size:12px}.arow.sel{box-shadow:inset 0 0 0 1px var(--gold)}
+.bad{color:var(--red);font-weight:700}
+.adet{display:grid;gap:8px;padding:12px;border-radius:14px;background:#0b1913;border:1px solid var(--gold2)}
+.adet .row button{min-height:40px;font-size:13px}
 .ulist{display:grid;gap:4px;font-size:13px}.ulist div{display:flex;justify-content:space-between;padding:6px 10px;background:#08140f;border-radius:8px}
 body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 @media(max-width:760px){
@@ -167,6 +172,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
   <div class="lvl"><span id="lvlt">Niveau 1</span><i><b id="lvlb"></b></i></div>
   <div class="balb" id="balb"><span class="chipi"></span><span id="bal">0</span></div>
   <button class="gold" id="bonus" title="Bonus gratuit">🎁</button>
+  <button class="ghost" id="admBtn" title="Administration" aria-label="Administration" hidden>🛡️</button>
   <button class="ghost" id="lbBtn" title="Classement" aria-label="Classement">🏆</button>
   <button class="av" id="accBtn" title="Mon compte" aria-label="Mon compte"></button>
  </div>
@@ -271,6 +277,29 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
   <div class="row"><button type="button" class="ghost" id="lForgot">Mot de passe oublié</button><button type="button" class="ghost" id="lGuest">Jouer en invité</button></div>
  </form>
 </div></div>
+<div class="ov" id="admOv"><div class="mod" role="dialog" aria-label="Administration" style="width:min(640px,96vw)">
+ <div class="mh"><h3>Administration<small>Pouvoirs sur les joueurs et les codes</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
+ <div class="tabs" id="admTabs"><button data-t="pl" class="on">Joueurs</button><button data-t="cd">Codes</button></div>
+ <div class="mb">
+  <div class="pane on" id="a-pl">
+   <div class="row"><input id="aSearch" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur"><button id="aRefresh" style="flex:.4">Actualiser</button></div>
+   <div id="aDetail"></div>
+   <div style="display:grid;gap:6px" id="aList"></div>
+  </div>
+  <div class="pane" id="a-cd">
+   <div class="sec">Créer un code</div>
+   <input id="kName" placeholder="NOM DU CODE (lettres, chiffres, - _)" maxlength="20" style="text-transform:uppercase" aria-label="Nom du code">
+   <div class="row"><input id="kVal" type="number" min="1" placeholder="Jetons" aria-label="Jetons"><input id="kMax" type="number" min="0" placeholder="Utilisations max (0 = illimité)" aria-label="Utilisations max"></div>
+   <button class="gold" id="kGo">Créer le code</button>
+   <div class="msg" id="kMsg"></div>
+   <div class="sec">Codes existants</div>
+   <div style="display:grid;gap:6px" id="kList"></div>
+  </div>
+ </div>
+</div></div>
+<div class="ov" id="banOv" style="z-index:60"><div class="mod" style="text-align:center"><div class="mb" style="justify-items:center;padding:30px">
+ <h3 style="font:800 24px Cinzel,serif;color:var(--red);margin:0">Compte suspendu</h3><p style="margin:0;color:var(--mut)">Un administrateur a suspendu ton compte. Tu ne peux plus jouer avec.</p><button class="gold" id="banOut">Se déconnecter</button>
+</div></div></div>
 <div class="ov" id="lbOv"><div class="mod" role="dialog" aria-label="Classement">
  <div class="mh"><h3>Classement<small id="lbSub">Joueurs enregistrés sur cet appareil</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
  <div class="scope" id="lbScope" hidden><button data-s="net">🌍 En ligne</button><button data-s="dev">📱 Cet appareil</button></div>
@@ -311,7 +340,7 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 let pid=(profiles[pname]&&profiles[pname].id)||newId(),pushT=0;
 function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,t:Date.now()};st.set('lf_profiles',profiles);if(user){clearTimeout(pushT);pushT=setTimeout(pushNow,2000)}}
 async function pushNow(){if(!user||!fb)return;clearTimeout(pushT);const now=firebase.database.ServerValue.TIMESTAMP,u=user.uid;
- try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),c:pcol,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,t:now}),
+ try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,t:now}),
   fb.db.ref('scores/'+u).set({n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,t:now})])}catch(e){console.warn(e)}}
 addEventListener('pagehide',()=>{pushNow()});
 function savePrefs(){st.set('lf_prefs',prefs);document.body.classList.toggle('fast',prefs.fast)}
@@ -456,12 +485,12 @@ addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.t
 // ---------- COMPTE ----------
 const anyBusy=()=>Object.values(busy).some(Boolean);
 function openOv(id){$(id).classList.add('on')}
-document.querySelectorAll('.ov').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.classList.remove('on')}));
-addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.on').forEach(o=>o.classList.remove('on'))});
+document.querySelectorAll('.ov:not(#banOv)').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.classList.remove('on')}));
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.on:not(#banOv)').forEach(o=>o.classList.remove('on'))});
 function tabs(box,cb){$(box).onclick=e=>{const b=e.target.closest('button');if(!b)return;$(box).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));cb(b.dataset.t)}}
 function msg(id,t,ok){const m=$(id);m.textContent=t;m.className='msg '+(ok?'ok':'ko')}
-function renderAuth(){const b=$('#authBox');b.hidden=!FB;if(!FB)return;b.innerHTML=user?`<span>Connecté<small>${esc(user.email||'Compte Google')}</small></span><button class="ghost" id="aOut">Se déconnecter</button>`:`<span>Invité<small>Progression gardée sur cet appareil seulement</small></span><button class="gold" id="aIn">Se connecter</button>`}
-$('#authBox').onclick=e=>{if(e.target.id==='aIn'){$('#accOv').classList.remove('on');openLogin()}if(e.target.id==='aOut')logout()};
+function renderAuth(){const b=$('#authBox');b.hidden=!FB;if(!FB)return;b.innerHTML=user?`<span>Connecté${isAdmin?' · admin':''}<small>${esc(user.email||'Compte Google')}</small><small>ID : ${esc(user.uid)}</small></span><span style="display:grid;gap:4px"><button class="ghost" id="aOut">Se déconnecter</button><button class="ghost" id="aCopy">Copier l'ID</button></span>`:`<span>Invité<small>Progression gardée sur cet appareil seulement</small></span><button class="gold" id="aIn">Se connecter</button>`}
+$('#authBox').onclick=e=>{if(e.target.id==='aIn'){$('#accOv').classList.remove('on');openLogin()}if(e.target.id==='aOut')logout();if(e.target.id==='aCopy'&&user){navigator.clipboard.writeText(user.uid).then(()=>toast('ID copié'),()=>toast('Copie impossible'))}};
 function renderMe(){renderAuth();const a=$('#accBtn');a.textContent=pname[0].toUpperCase();a.style.setProperty('--avc',pcol);const v=$('#accAv');v.textContent=pname[0].toUpperCase();v.style.setProperty('--avc',pcol);
  $('#accName').textContent=pname;$('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';$('#pName').value=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
@@ -486,7 +515,12 @@ let played=0;setInterval(()=>{played++;if(prefs.brk&&played%prefs.brk===0)toast(
 // codes promo (hachés pour ne pas être lisibles dans le code)
 const CODES={dx6u4i:1000,'1krbrn2':500,cxrbk1:2000,'7cf7yt':5000,sx0cs6:10000};
 const hc=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
-function redeem(){const c=$('#cIn').value.trim().toUpperCase();if(!c)return;const h=hc(c),v=CODES[h];
+async function redeem(){const c=$('#cIn').value.trim().toUpperCase();if(!c)return;
+ if(user&&fb&&/^[A-Z0-9_-]{3,20}$/.test(c)){try{const k=(await fb.db.ref('codes/'+c).get()).val();
+  if(k){if(!k.on)return msg('#cMsg','Ce code est désactivé');if(k.claims&&k.claims[user.uid])return msg('#cMsg','Tu as déjà utilisé ce code');const uses=k.uses||0;if(k.max>0&&uses>=k.max)return msg('#cMsg','Ce code a atteint sa limite d\'utilisations');
+   await fb.db.ref('codes/'+c).update({uses:uses+1,['claims/'+user.uid]:true});const v=Number(k.v)||0;usedCodes.unshift({h:'db:'+c,c,v});st.set('lf_codes',usedCodes);setBal(v);sWin();confetti();toast('Code '+c+' : +'+fmt(v)+' jetons','w');msg('#cMsg','+'+fmt(v)+' jetons ajoutés !',1);$('#cIn').value='';renderMe();return}}
+  catch(e){console.warn(e);return msg('#cMsg','Code refusé (déjà utilisé ou limite atteinte)')}}
+ const h=hc(c),v=CODES[h];
  if(!v){msg('#cMsg','Code invalide');sLose();return}if(usedCodes.some(u=>u.h===h)){msg('#cMsg','Code déjà utilisé sur cet appareil');return}
  usedCodes.unshift({h,c,v});st.set('lf_codes',usedCodes);setBal(v);sWin();confetti();toast('Code '+c+' : +'+fmt(v)+' jetons','w');msg('#cMsg','+'+fmt(v)+' jetons ajoutés !',1);$('#cIn').value='';renderMe()}
 $('#cGo').onclick=redeem;$('#cIn').onkeydown=e=>{if(e.key==='Enter')redeem()};
@@ -532,9 +566,59 @@ async function onUser(u){const first=firstAuth;firstAuth=false;
  let d=null;try{d=(await fb.db.ref('users/'+u.uid).get()).val()}catch(e){toast('Impossible de charger ton compte');console.warn(e)}
  const isNew=!d;if(isNew)d={n:pendingName||u.displayName||pname,c:pcol,bal,xp,stats,hist};
  const cloudCodes=Array.isArray(d.codes)?d.codes:[];usedCodes=[...cloudCodes,...usedCodes.filter(x=>!cloudCodes.some(y=>y.h===x.h))];st.set('lf_codes',usedCodes);
- user=u;pid=u.uid;pendingName=null;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();
+ user=u;pid=u.uid;pendingName=null;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);
  $('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
-async function logout(){if(anyBusy())return msg('#pMsg','Termine la partie en cours');await pushNow();try{await fb.auth.signOut()}catch(e){}}
+// ---------- POUVOIRS ADMIN ----------
+let isAdmin=false,banned=false;
+function listenAdmin(uid){
+ fb.db.ref('admins/'+uid).get().then(s=>{isAdmin=s.val()===true;$('#admBtn').hidden=!isAdmin;renderMe()}).catch(()=>{});
+ fb.db.ref('bans/'+uid).on('value',s=>{banned=s.exists();$('#banOv').classList.toggle('on',banned)},()=>{});
+ fb.db.ref('grants/'+uid).on('child_added',s=>{const g=s.val()||{};
+  if(g.k==='add'){const v=Number(g.v)||0;setBal(Math.max(-bal,v));toast((v>=0?'Un admin t\'a donné +':'Un admin t\'a retiré ')+fmt(Math.abs(v))+' jetons',v>=0?'w':'')}
+  else if(g.k==='set'){const v=Math.max(0,Number(g.v)||0);setBal(v-bal);toast('Un admin a fixé ton solde à '+fmt(v))}
+  else if(g.k==='reset'){xp=0;stats={best:0,n:0};hist=[];st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);setBal(1000-bal);lvl();renderHist();toast('Un admin a réinitialisé ton compte')}
+  else if(g.k==='name'&&typeof g.v==='string'&&g.v.trim().length>=2){delete profiles[pname];pname=g.v.trim().slice(0,30);st.set('lf_name',pname);saveProf();toast('Un admin t\'a renommé en '+pname)}
+  renderMe();s.ref.remove().catch(()=>{});pushNow()},()=>{})}
+$('#banOut').onclick=()=>logout(true);
+const now_=()=>firebase.database.ServerValue.TIMESTAMP;
+let aUsers={},aBans={},aAdmins={},aSel=null;
+async function admLoad(){$('#aList').innerHTML='<div class="sec">Chargement…</div>';
+ try{const [u,b,a]=await Promise.all(['users','bans','admins'].map(k=>fb.db.ref(k).get()));aUsers=u.val()||{};aBans=b.val()||{};aAdmins=a.val()||{};admList()}
+ catch(e){$('#aList').innerHTML='<div class="sec bad">Accès refusé — vérifie que les règles Firebase sont à jour.</div>'}}
+function admList(){const q=$('#aSearch').value.trim().toLowerCase();
+ const rows=Object.entries(aUsers).filter(([id,u])=>!q||String(u.n).toLowerCase().includes(q)||String(u.e||'').toLowerCase().includes(q)).sort((a,b)=>(b[1].bal||0)-(a[1].bal||0));
+ $('#aList').innerHTML=rows.map(([id,u])=>`<button class="arow ${id===aSel?'sel':''}" data-id="${esc(id)}"><span class="av" style="--avc:${safeCol(u.c)}">${esc(String(u.n||'?')[0].toUpperCase())}</span><span>${esc(u.n)}${aAdmins[id]?' 🛡️':''}${aBans[id]?' <span class="bad">· banni</span>':''}<small>${esc(u.e||'')} · Niv. ${L_(Number(u.xp)||0)}</small></span><b>${fmt(Number(u.bal)||0)}</b></button>`).join('')||'<div class="sec">Aucun joueur</div>';admDetail()}
+function admDetail(){const u=aUsers[aSel];if(!u){$('#aDetail').innerHTML='';return}const me=aSel===(user&&user.uid);
+ $('#aDetail').innerHTML=`<div class="adet"><b style="font-size:17px">${esc(u.n)}</b><span class="sec" style="margin:0">Solde ${fmt(Number(u.bal)||0)} · ${esc(u.e||'')}</span>
+ <div class="row"><input id="dAmt" type="number" placeholder="Montant" aria-label="Montant"><button data-a="add">Donner</button><button data-a="sub">Retirer</button><button data-a="set">Fixer</button></div>
+ <div class="row"><input id="dName" placeholder="Nouveau pseudo" maxlength="30" aria-label="Nouveau pseudo"><button data-a="name" style="flex:.5">Renommer</button></div>
+ <div class="row"><button data-a="reset">Réinitialiser</button><button data-a="unrank">Retirer du classement</button></div>
+ <div class="row">${me?'':`<button data-a="ban" class="${aBans[aSel]?'':'danger'}">${aBans[aSel]?'Débannir':'Bannir'}</button><button data-a="admin">${aAdmins[aSel]?'Retirer admin':'Rendre admin'}</button>`}</div>
+ <div class="msg" id="dMsg"></div></div>`}
+$('#aList').onclick=e=>{const r=e.target.closest('.arow');if(r){aSel=r.dataset.id;admList()}};
+$('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!aSel)return;const id=aSel,G=(k,v)=>fb.db.ref('grants/'+id).push({k,v:v===undefined?null:v,t:now_()});
+ const amt=Math.round(Number($('#dAmt')?.value)||0);
+ try{if(a==='add'||a==='sub'){if(amt<=0)return msg('#dMsg','Entre un montant');await G('add',a==='add'?amt:-amt);msg('#dMsg',(a==='add'?'+':'-')+fmt(amt)+' envoyé (immédiat s\'il est en ligne, sinon à sa prochaine connexion)',1)}
+  else if(a==='set'){if(amt<0||$('#dAmt').value==='')return msg('#dMsg','Entre un montant');await G('set',amt);msg('#dMsg','Solde fixé à '+fmt(amt),1)}
+  else if(a==='name'){const n=$('#dName').value.trim();if(n.length<2)return msg('#dMsg','2 caractères minimum');await G('name',n);msg('#dMsg','Renommé en '+n,1)}
+  else if(a==='reset'){await G('reset',true);msg('#dMsg','Réinitialisation envoyée',1)}
+  else if(a==='unrank'){await fb.db.ref('scores/'+id).remove();msg('#dMsg','Retiré du classement',1)}
+  else if(a==='ban'){if(aBans[id]){await fb.db.ref('bans/'+id).remove();delete aBans[id]}else{await fb.db.ref('bans/'+id).set({t:now_()});await fb.db.ref('scores/'+id).remove();aBans[id]=1}admList();msg('#dMsg',aBans[id]?'Joueur banni':'Joueur débanni',1)}
+  else if(a==='admin'){if(aAdmins[id]){await fb.db.ref('admins/'+id).remove();delete aAdmins[id]}else{await fb.db.ref('admins/'+id).set(true);aAdmins[id]=true}admList()}}
+ catch(x){console.warn(x);msg('#dMsg','Refusé par Firebase — vérifie les règles')}};
+$('#aSearch').oninput=admList;$('#aRefresh').onclick=admLoad;
+async function kLoad(){try{const d=(await fb.db.ref('codes').get()).val()||{};
+ $('#kList').innerHTML=Object.entries(d).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([c,k])=>`<div class="arow" style="cursor:default;grid-template-columns:1fr auto auto"><span><b>${esc(c)}</b> ${k.on?'':'<span class="bad">· désactivé</span>'}<small>+${fmt(Number(k.v)||0)} jetons · ${k.uses||0}${k.max>0?' / '+k.max:''} utilisations</small></span><button data-k="${esc(c)}" data-o="tog">${k.on?'Désactiver':'Activer'}</button><button data-k="${esc(c)}" data-o="del" class="danger">Suppr.</button></div>`).join('')||'<div class="sec">Aucun code pour l\'instant</div>'}
+ catch(e){$('#kList').innerHTML='<div class="sec bad">Accès refusé — vérifie les règles Firebase.</div>'}}
+$('#kGo').onclick=async()=>{const c=$('#kName').value.trim().toUpperCase(),v=Math.round(Number($('#kVal').value)),m=Math.max(0,Math.round(Number($('#kMax').value)||0));
+ if(!/^[A-Z0-9_-]{3,20}$/.test(c))return msg('#kMsg','Nom : 3 à 20 lettres, chiffres, - ou _');if(!(v>0))return msg('#kMsg','Indique un nombre de jetons');
+ try{if((await fb.db.ref('codes/'+c).get()).exists())return msg('#kMsg','Ce code existe déjà');await fb.db.ref('codes/'+c).set({v,max:m,uses:0,on:true,t:now_()});msg('#kMsg','Code '+c+' créé : +'+fmt(v)+' jetons'+(m?' · '+m+' utilisations':' · illimité'),1);$('#kName').value='';kLoad()}
+ catch(e){console.warn(e);msg('#kMsg','Refusé par Firebase — vérifie les règles')}};
+$('#kList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const r=fb.db.ref('codes/'+b.dataset.k);
+ try{if(b.dataset.o==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer';return}await r.remove()}else{const on=(await r.child('on').get()).val();await r.child('on').set(!on)}kLoad()}catch(x){msg('#kMsg','Refusé par Firebase')}};
+tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else admLoad()});
+$('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad()};
+async function logout(force){if(anyBusy()&&!force)return msg('#pMsg','Termine la partie en cours');if(!banned)await pushNow();try{await fb.auth.signOut()}catch(e){}}
 const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.append(t)});
 async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
  firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser)}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}

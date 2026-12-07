@@ -1,9 +1,51 @@
 {
   "rules": {
-    "users": {
+    "admins": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid"
+      }
+    },
+    "bans": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid"
+      }
+    },
+    "grants": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() == true",
       "$uid": {
         ".read": "auth != null && auth.uid == $uid",
-        ".write": "auth != null && auth.uid == $uid",
+        "$gid": {
+          ".write": "auth != null && auth.uid == $uid && !newData.exists()"
+        }
+      }
+    },
+    "codes": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      "$code": {
+        ".read": "auth != null",
+        "uses": {
+          ".write": "auth != null && data.exists()",
+          ".validate": "newData.isNumber() && (root.child('admins').child(auth.uid).val() == true || (newData.val() == data.val() + 1 && !data.parent().child('claims').child(auth.uid).exists() && newData.parent().child('claims').child(auth.uid).val() == true && data.parent().child('on').val() == true && (data.parent().child('max').val() == 0 || newData.val() <= data.parent().child('max').val())))"
+        },
+        "claims": {
+          "$cuid": {
+            ".write": "auth != null && auth.uid == $cuid && !data.exists()",
+            ".validate": "newData.val() == true && newData.parent().parent().child('uses').val() == data.parent().parent().child('uses').val() + 1"
+          }
+        }
+      }
+    },
+    "users": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && ((auth.uid == $uid && !root.child('bans').child(auth.uid).exists()) || root.child('admins').child(auth.uid).val() == true)",
         ".validate": "newData.hasChildren(['n', 'bal', 'xp'])",
         "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
         "bal": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000" },
@@ -14,7 +56,7 @@
       ".read": true,
       ".indexOn": ["b", "g", "l"],
       "$uid": {
-        ".write": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && ((auth.uid == $uid && !root.child('bans').child(auth.uid).exists()) || root.child('admins').child(auth.uid).val() == true)",
         ".validate": "newData.hasChildren(['n', 'b', 'g', 'l', 'c', 't'])",
         "n": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
         "b": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000" },
