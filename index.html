@@ -140,6 +140,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:#08140f;border:1p
 .podium{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;gap:8px;text-align:center;padding-top:6px}
 .podium div{background:linear-gradient(180deg,#1d3a2c,#0f1f18);border-radius:12px 12px 4px 4px;padding:8px 4px;display:grid;justify-items:center;gap:4px;font-size:12px;overflow:hidden}
 .podium .av{width:44px;height:44px;font-size:18px;cursor:default}.podium strong{font-size:17px;line-height:1.15;overflow-wrap:anywhere;max-width:100%}
+.scope{display:flex;gap:4px;margin:10px 12px 0;padding:4px;background:#08140f;border-radius:12px}.scope[hidden]{display:none}.scope button{flex:1;min-height:36px;background:none;color:var(--mut);font-weight:600}.scope button.on{background:var(--pan2);color:var(--gold)}
 .ulist{display:grid;gap:4px;font-size:13px}.ulist div{display:flex;justify-content:space-between;padding:6px 10px;background:#08140f;border-radius:8px}
 body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 @media(max-width:760px){
@@ -257,11 +258,16 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
  </div>
 </div></div>
 <div class="ov" id="lbOv"><div class="mod" role="dialog" aria-label="Classement">
- <div class="mh"><h3>Classement<small>Joueurs enregistrés sur cet appareil</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
+ <div class="mh"><h3>Classement<small id="lbSub">Joueurs enregistrés sur cet appareil</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
+ <div class="scope" id="lbScope" hidden><button data-s="net">🌍 En ligne</button><button data-s="dev">📱 Cet appareil</button></div>
  <div class="tabs" id="lbTabs"><button data-t="bal" class="on">Solde</button><button data-t="best">Plus gros gain</button><button data-t="lvl">Niveau</button></div>
  <div class="mb"><div class="podium" id="lbPod"></div><div style="display:grid;gap:6px" id="lbList"></div></div>
 </div></div>
 <div id="toasts"></div>
+<script>
+// >>> Colle l'URL de ta base Firebase entre les guillemets, ex. https://mon-casino-default-rtdb.europe-west1.firebasedatabase.app
+window.LF_FB='';
+</script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -275,7 +281,12 @@ const COLS=['#c8932b','#e5484d','#2f6fd6','#1e9e57','#6b3fa0','#e07a2f','#2bb3b1
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const sp=()=>prefs.fast?.4:1;
 const L_=x=>Math.floor(Math.sqrt(x/200))+1;
-function saveProf(){profiles[pname]={bal,xp,stats,hist,color:pcol,t:Date.now()};st.set('lf_profiles',profiles)}
+// Classement en ligne : URL de la Realtime Database Firebase (vide = classement local seulement)
+const FB=(window.LF_FB||'').trim().replace(/\/+$/,'');
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+let pid=(profiles[pname]&&profiles[pname].id)||newId(),pushT=0;
+function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,t:Date.now()};st.set('lf_profiles',profiles);if(FB){clearTimeout(pushT);pushT=setTimeout(pushNow,2500)}}
+async function pushNow(){if(!FB)return;clearTimeout(pushT);try{await fetch(`${FB}/scores/${pid}.json`,{method:'PUT',body:JSON.stringify({n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,t:{'.sv':'timestamp'}})})}catch(e){}}
 function savePrefs(){st.set('lf_prefs',prefs);document.body.classList.toggle('fast',prefs.fast)}
 // audio
 let ac;function tone(f,d=.09,t='sine',v=.05,delay=0){if(muted)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const s=ac.currentTime+delay,o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.setValueAtTime(f,s);g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d)}catch(e){}}
@@ -433,7 +444,7 @@ tabs('#accTabs',t=>document.querySelectorAll('#accOv .pane').forEach(p=>p.classL
 $('#pCols').onclick=e=>{const b=e.target.closest('button');if(!b)return;pcol=b.dataset.c;st.set('lf_color',pcol);saveProf();renderMe()};
 $('#pSave').onclick=()=>{const n=$('#pName').value.trim();if(n.length<2)return msg('#pMsg','2 caractères minimum');if(n!==pname&&profiles[n])return msg('#pMsg','Ce pseudo existe déjà sur cet appareil');delete profiles[pname];pname=n;st.set('lf_name',n);saveProf();renderMe();msg('#pMsg','Pseudo enregistré',1)};
 $('#pGo').onclick=()=>{const n=$('#pSwitch').value.trim();if(n.length<2)return msg('#pMsg','2 caractères minimum');if(anyBusy())return msg('#pMsg','Termine la partie en cours');if(n===pname)return msg('#pMsg','Tu joues déjà avec ce pseudo');
- saveProf();const p=profiles[n]||{bal:1000,xp:0,stats:{best:0,n:0},hist:[],color:COLS[Object.keys(profiles).length%COLS.length]};pname=n;bal=p.bal;xp=p.xp;stats=p.stats;hist=p.hist;pcol=p.color;
+ saveProf();const p=profiles[n]||{bal:1000,xp:0,stats:{best:0,n:0},hist:[],color:COLS[Object.keys(profiles).length%COLS.length]};pname=n;pid=p.id||newId();bal=p.bal;xp=p.xp;stats=p.stats;hist=p.hist;pcol=p.color;
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);saveProf();renderBal();lvl();renderHist();renderMe();$('#pSwitch').value='';msg('#pMsg','Bienvenue '+n+' !',1)};
 $('#sSound').onclick=()=>{muted=!muted;st.set('lf_mute',muted);renderMe()};
 $('#sFast').onclick=()=>{prefs.fast=!prefs.fast;savePrefs();renderMe()};
@@ -451,13 +462,24 @@ function redeem(){const c=$('#cIn').value.trim().toUpperCase();if(!c)return;cons
  usedCodes.unshift({h,c,v});st.set('lf_codes',usedCodes);setBal(v);sWin();confetti();toast('Code '+c+' : +'+fmt(v)+' jetons','w');msg('#cMsg','+'+fmt(v)+' jetons ajoutés !',1);$('#cIn').value='';renderMe()}
 $('#cGo').onclick=redeem;$('#cIn').onkeydown=e=>{if(e.key==='Enter')redeem()};
 // ---------- CLASSEMENT ----------
-let lbKey='bal';
-function renderLb(){saveProf();const val=p=>lbKey==='bal'?p.bal:lbKey==='best'?p.stats.best:L_(p.xp),lab=p=>lbKey==='lvl'?'Niv. '+L_(p.xp):(lbKey==='best'?'+':'')+fmt(val(p));
- const rows=Object.entries(profiles).sort((a,b)=>val(b[1])-val(a[1])||b[1].xp-a[1].xp);
- const av=(n,p)=>`<span class="av" style="--avc:${esc(p.color||'#c8932b')}">${esc(n[0].toUpperCase())}</span>`;
- const pod=[rows[1],rows[0],rows[2]];$('#lbPod').innerHTML=pod.map((r,i)=>r?`<div style="min-height:${[100,124,92][i]}px">${av(r[0],r[1])}<strong>${esc(r[0])}</strong><span>${lab(r[1])}</span></div>`:'<div style="opacity:.3;height:60px">—</div>').join('');
- $('#lbList').innerHTML=rows.map((r,i)=>`<div class="lbr ${r[0]===pname?'me':''}"><span class="rk">${i+1}</span>${av(r[0],r[1])}<span>${esc(r[0])}${r[0]===pname?' (toi)':''}</span><b>${lab(r[1])}</b></div>`).join('')+(rows.length<2?'<div class="sec">Ajoute d\'autres joueurs depuis Mon compte → Profil → Changer de joueur.</div>':'')}
-$('#lbBtn').onclick=()=>{renderLb();openOv('#lbOv')};
+let lbKey='bal',lbScope=FB?'net':'dev',lbReq=0;
+const KF={bal:'b',best:'g',lvl:'l'};
+const safeCol=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#c8932b';
+const lbLab=v=>lbKey==='lvl'?'Niv. '+v:(lbKey==='best'?'+':'')+fmt(v);
+function lbDraw(rows,note){const av=r=>`<span class="av" style="--avc:${safeCol(r.c)}">${esc((r.n[0]||'?').toUpperCase())}</span>`;
+ const pod=[rows[1],rows[0],rows[2]];$('#lbPod').innerHTML=rows.length?pod.map((r,i)=>r?`<div style="min-height:${[100,124,92][i]}px">${av(r)}<strong>${esc(r.n)}</strong><span>${lbLab(r.v)}</span></div>`:'<div style="opacity:.3;min-height:60px">—</div>').join(''):'';
+ $('#lbList').innerHTML=rows.map((r,i)=>`<div class="lbr ${r.me?'me':''}"><span class="rk">${i+1}</span>${av(r)}<span>${esc(r.n)}${r.me?' (toi)':''}</span><b>${lbLab(r.v)}</b></div>`).join('')+(note?`<div class="sec">${note}</div>`:'')}
+async function renderLb(){saveProf();$('#lbScope').hidden=!FB;document.querySelectorAll('#lbScope button').forEach(b=>b.classList.toggle('on',b.dataset.s===lbScope));
+ if(lbScope==='dev'){$('#lbSub').textContent='Joueurs enregistrés sur cet appareil';const v=p=>lbKey==='bal'?p.bal:lbKey==='best'?p.stats.best:L_(p.xp);
+  const rows=Object.entries(profiles).map(([n,p])=>({n,v:v(p),c:p.color,x:p.xp,me:n===pname})).sort((a,b)=>b.v-a.v||b.x-a.x);
+  return lbDraw(rows,rows.length<2?'Ajoute d\'autres joueurs depuis Mon compte → Profil → Changer de joueur.':'')}
+ $('#lbSub').textContent='Tous les joueurs du site, en direct';const req=++lbReq;$('#lbPod').innerHTML='';$('#lbList').innerHTML='<div class="sec">Chargement du classement…</div>';
+ try{await pushNow();const k=KF[lbKey],r=await fetch(`${FB}/scores.json?orderBy=${encodeURIComponent('"'+k+'"')}&limitToLast=50`);if(!r.ok)throw 0;const d=await r.json()||{};if(req!==lbReq)return;
+  const rows=Object.entries(d).filter(([,e])=>e&&typeof e.n==='string').map(([id,e])=>({n:e.n,v:Number(e[k])||0,c:e.c,me:id===pid})).sort((a,b)=>b.v-a.v);
+  lbDraw(rows,(pname==='Joueur'?'Astuce : choisis ton pseudo dans Mon compte → Profil pour qu\'on te reconnaisse. ':'')+(rows.length?'Top 50 · mis à jour pendant que tu joues':'Personne encore — joue une partie pour apparaître !'))}
+ catch(e){if(req===lbReq)lbDraw([],'Classement en ligne indisponible pour le moment. Vérifie ta connexion.')}}
+$('#lbScope').onclick=e=>{const b=e.target.closest('button');if(b){lbScope=b.dataset.s;renderLb()}};
+$('#lbBtn').onclick=()=>{openOv('#lbOv');renderLb()};
 tabs('#lbTabs',t=>{lbKey=t;renderLb()});
 $('#bet').value=prefs.def;savePrefs();saveProf();renderMe();
 renderBal();lvl();renderHist();checkBonus();bjR();crHist();mnR();pkR();wDraw();
