@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261208132304">
+<meta name="lf-version" content="20261208135934">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -198,6 +198,29 @@ a.btn{display:grid;place-items:center;border-radius:10px;text-decoration:none;fo
 #bonus{position:relative}#bonus .bcd{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);font-size:9px;font-weight:800;line-height:1;padding:2px 4px;border-radius:99px;background:#0b1a14;color:var(--mut);border:1px solid var(--line);white-space:nowrap}#bonus:disabled{opacity:.55}#bonus.ready{animation:bpulse 1.4s ease-in-out infinite}@keyframes bpulse{50%{box-shadow:0 0 0 4px #f2c14e55,0 0 16px #f2c14e}}
 #updBar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10000;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:16px;background:#0b1a14f5;border:1px solid var(--gold);box-shadow:0 8px 30px #000b;font-size:13px;max-width:96vw}#updBar small{display:block;opacity:.7;font-size:11px}#updBar button{min-height:34px;padding:0 12px;flex:none}#updBar button.gold{background:linear-gradient(180deg,#ffd970,#c8932b);color:#2a1a00;font-weight:800}
 .ptag{font-size:11px;font-weight:800;color:#2a1a00;background:var(--gold);border-radius:99px;padding:1px 8px}
+/* tables multijoueurs */
+#tsel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:4px}#tsel[hidden]{display:none}
+#tsel button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 4px;min-height:46px;font-size:12px;font-weight:800;line-height:1.1}
+#tsel button small{font-size:10px;font-weight:600;color:var(--mut)}#tsel button.on{border-color:var(--gold);color:var(--gold);background:#f2c14e14}
+aside.nobet>#tsel+.lab,aside.nobet>#tsel+.lab+.row,aside.nobet>.chips{display:none!important}.act [hidden]{display:none!important}.mtinfo{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut);line-height:1.35}.mtinfo span{flex:1}.mtinfo small{font-size:11px;opacity:.8}#mtLeave{flex:none;min-height:32px;padding:0 10px;font-size:12px}.mtrow button{flex:1;padding:0 4px;font-size:13px;line-height:1.15}.mtrow kbd{display:none}@media(min-width:761px){.mtrow kbd{display:inline-block}}
+#g-multi{--cw:clamp(22px,min(6.6cqw,9cqh),54px);padding:0;display:none}#g-multi.on{display:block}
+.mtt{position:absolute;left:14px;top:10px;font-size:11px;color:var(--mut);font-weight:700}
+.mtc{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px}
+.mtmid{position:absolute;left:50%;top:39%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:7px;--cw:clamp(28px,min(8.5cqw,12cqh),64px)}
+.mtmid .board{gap:clamp(3px,1cqw,8px)}
+.mtmsg{font-size:clamp(11px,2.2cqw,14px);font-weight:700;background:#000a;border:1px solid #ffffff1f;border-radius:99px;padding:4px 14px;white-space:nowrap;max-width:92cqw;overflow:hidden;text-overflow:ellipsis}
+.seat{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:2px;width:clamp(62px,18cqw,130px);text-align:center;transition:opacity .4s}
+.seat .hand .card{margin-left:calc(var(--cw)*-.42)}.seat .hand .card:first-child{margin-left:0}
+.sav{width:clamp(26px,5.6cqw,42px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:clamp(12px,2.4cqw,17px);box-shadow:0 0 0 2px #0007,0 3px 8px #0008;position:relative;flex:none}
+.seat.me .sav{box-shadow:0 0 0 2px var(--gold),0 3px 8px #0008}.seat.cur .sav{animation:bpulse 1.2s ease-in-out infinite}.seat.win .sav{box-shadow:0 0 0 2px var(--grn),0 0 18px var(--grn)}
+.seat.fold{opacity:.55}
+.sn{font-size:clamp(10px,1.9cqw,13px);font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.seat.me .sn{color:var(--gold)}
+.sbal{font-size:10px;color:var(--mut);line-height:1}
+.sst{font-size:10px;font-weight:800;padding:1px 7px;border-radius:99px;background:#000a;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sst.w{color:var(--grn)}.sst.l{color:#ff8a8a}
+.mtchip{position:absolute;left:100%;top:50%;transform:translate(4px,-50%);font-size:10px;font-weight:800;color:#2a1a00;background:var(--gold);border-radius:99px;padding:1px 6px;white-space:nowrap;box-shadow:0 2px 5px #0008}
+.dbtn{position:absolute;left:-7px;top:-5px;width:16px;height:16px;border-radius:50%;background:#fff;color:#111;font-size:9px;display:grid;place-items:center;box-shadow:0 1px 3px #0009}
+.tm{display:block;height:3px;width:80%;background:#ffffff22;border-radius:2px;overflow:hidden}.tm:after{content:"";display:block;height:100%;width:calc(var(--k,1)*100%);background:var(--gold);transition:width .5s linear}
+.seat.empty button{font-size:11px;padding:8px 10px;border-style:dashed;background:#0005;min-height:38px}
 /* poker */
 .board{display:flex;gap:4px}.board .card{margin-left:0}
 #g-poker{justify-content:space-evenly}
@@ -275,6 +298,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:#08140f;border:1p
 .ulist{display:grid;gap:4px;font-size:13px}.ulist div{display:flex;justify-content:space-between;padding:6px 10px;background:#08140f;border-radius:8px}
 body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 @media(max-width:760px){
+ #tsel button{min-height:40px;padding:4px}.mtinfo small{display:none}.sbal,.mtt{display:none}
  header{flex-wrap:wrap;gap:6px;padding:6px 8px}.logo{font-size:16px}nav{order:3;flex-basis:100%}nav button{flex:1 0 auto;min-height:36px;padding:0 9px;font-size:13px}.lvl{display:none}
  main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:6px;gap:6px}
  aside{order:2;padding:8px;gap:6px;overflow:visible}
@@ -312,6 +336,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 </header>
 <main>
  <aside>
+  <div id="tsel" hidden></div>
   <div class="lab"><span>Mise</span><span id="maxl"></span></div>
   <div class="row"><input id="bet" type="number" min="1" step="1" value="10" inputmode="decimal" aria-label="Mise"><button id="half" style="flex:.5">½</button><button id="dbl" style="flex:.5">×2</button><button id="max" style="flex:.6">Max</button></div>
   <div class="chips">
@@ -368,9 +393,16 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <button id="pkFold">Se coucher <kbd>F</kbd></button>
    <div class="lab hidem"><span>Mise à chaque tour · gagne le pot + la roue bonus</span></div>
   </div>
+  <div class="act" data-g="multi">
+   <div class="mtinfo"><span id="mtInfo"></span><button id="mtLeave" hidden>Quitter ma place</button></div>
+   <button class="gold big" id="mtBet" hidden>Miser <kbd>Espace</kbd></button>
+   <div class="row mtrow" id="mtBjR" hidden><button id="mtHit">Tirer <kbd>H</kbd></button><button id="mtStand">Rester <kbd>S</kbd></button><button id="mtDbl">Doubler <kbd>D</kbd></button></div>
+   <div class="row mtrow" id="mtPkR" hidden><button id="mtFold">Se coucher <kbd>F</kbd></button><button id="mtCall">Checker <kbd>C</kbd></button><button id="mtRaise">Miser <kbd>R</kbd></button></div>
+  </div>
   <div class="hist" id="hist"></div>
  </aside>
  <section class="stage" id="stage">
+  <div class="game" id="g-multi"></div>
   <div class="game" id="g-blackjack">
    <div class="zone"><div class="hand" id="bjD"></div><div id="bjDv"></div></div>
    <div class="rules">Blackjack paie 3 pour 2 · Le croupier reste sur 17</div>
@@ -668,7 +700,7 @@ $('#bonus').onclick=()=>{if(!bonusReady())return toast('Prochain cadeau dans '+M
 setInterval(checkBonus,15000);
 
 // navigation
-function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'})}
+function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'});if(typeof mtView==='function')mtView()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.g));
 // cards
 const SU=['♠','♥','♦','♣'],RK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -989,8 +1021,165 @@ $('#shGrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.buy){const i=SHI[b.dataset.buy];if(!i||owns(i.id))return;if(anyBusy())return toast('Termine la partie en cours');if(bal<i.c)return toast('Pas assez de jetons');
   setBal(-i.c);inv.push(i.id);st.set('lf_inv',inv);eq[i.cat]=i.id;applyEq();saveProf();sWin();toast(i.n+' acheté et équipé !','w');renderMe();shR();return}
  if(b.dataset.eq!==undefined){const id=b.dataset.eq;if(id&&!owns(id))return;eq[shCat]=id;applyEq();saveProf();pushNow();tone(800,.06,'triangle',.04);renderMe();shR()}};
+// ---------- TABLES MULTIJOUEURS ----------
+const TBL={pk1:{g:'poker',n:'Table Émeraude',sb:5,bb:10},pk2:{g:'poker',n:'Table Royale',sb:50,bb:100},bj1:{g:'blackjack',n:'Table Émeraude',min:10,max:500},bj2:{g:'blackjack',n:'Table Royale',min:100,max:5000}};
+const TURN=20000,STALE=30000,SPOS=[[12,54],[29,79],[50,84],[71,79],[88,54]];
+const MT={tid:null,seats:{},g:null,hole:null,off:0,lob:{},me:-1,host:false,G:null,deck:[],shoe:[],hc:null,holes:{},done:{},acts:{},refs:[],seen:new Set(),hb:null,tk:null,sitting:false,turn:false};
+let tsel=Object.assign({poker:'solo',blackjack:'solo'},st.get('lf_tsel',{}));
+const sNow=()=>Date.now()+MT.off,cl=o=>JSON.parse(JSON.stringify(o)),pkMin=t=>TBL[t].bb*24,fresh=s=>!!s&&sNow()-(s.t||0)<STALE;
+const seatList=v=>{const o={};if(v)Object.entries(v).forEach(([k,s])=>{if(s&&/^[0-4]$/.test(k))o[k]=s});return o};
+const mtG=()=>MT.tid?TBL[MT.tid].g:null,mtOn=()=>!!MT.tid&&(game==='poker'||game==='blackjack')&&tsel[game]===MT.tid;
+let led=st.get('lf_led',{});const ledSave=()=>{const ks=Object.keys(led);if(ks.length>40)ks.slice(0,ks.length-40).forEach(k=>delete led[k]);st.set('lf_led',led)};
+// salle : nombre de joueurs par table
+function mtLobby(){Object.keys(TBL).forEach(t=>fb.db.ref('tables/'+t+'/seats').on('value',s=>{MT.lob[t]=seatList(s.val());if(t===MT.tid){MT.seats=MT.lob[t];mtSeats()}tselR()},()=>{}));
+ fb.db.ref('.info/serverTimeOffset').on('value',s=>{MT.off=Number(s.val())||0},()=>{});setInterval(tselR,10000)}
+function tselR(){const g=game,box=$('#tsel');const on=g==='poker'||g==='blackjack';box.hidden=!on;if(!on)return;const cur=fb?tsel[g]:'solo';
+ box.innerHTML=`<button data-t="solo" class="${cur==='solo'?'on':''}">🎩 Solo<small>Contre le croupier</small></button>`+Object.keys(TBL).filter(t=>TBL[t].g===g).map(t=>{const n=Object.values(MT.lob[t]||{}).filter(fresh).length;
+  return`<button data-t="${t}" class="${cur===t?'on':''}">${TBL[t].n.replace('Table ','')}<small>${fb?`👤 ${n}/5${n>=5?' · complet':''}`:'hors ligne'}</small></button>`}).join('')}
+$('#tsel').onclick=e=>{const b=e.target.closest('button');if(b)mtPick(b.dataset.t)};
+function mtPick(t){const g=game;if(tsel[g]===t)return;if(busy[g])return toast('Termine la main en cours');if(t!=='solo'&&!fb)return toast('Connexion indisponible — tables en ligne impossibles');
+ tsel[g]=t;st.set('lf_tsel',tsel);mtView()}
+function mtView(){const g=game,mg=g==='poker'||g==='blackjack',t=mg&&fb?tsel[g]:'solo';tselR();document.querySelector('aside').classList.toggle('nobet',t!=='solo'&&g==='poker');const A=document.querySelector('.act[data-g=multi]');
+ if(t==='solo'){if(MT.tid)mtClose();$('#g-multi').classList.remove('on');A.classList.remove('on');if(mg){$('#g-'+g).classList.add('on');document.querySelector(`.act[data-g="${g}"]`).classList.add('on')}return}
+ $('#g-'+g).classList.remove('on');document.querySelector(`.act[data-g="${g}"]`).classList.remove('on');$('#g-multi').classList.add('on');A.classList.add('on');if(MT.tid!==t)mtOpen(t);else mtR()}
+function mtOpen(t){mtClose();Object.assign(MT,{tid:t,g:null,seen:new Set(),seats:MT.lob[t]||{},me:-1,host:false,G:null});
+ const gr=fb.db.ref('tables/'+t+'/g');gr.on('value',s=>{MT.g=s.val();mtLedger();mtR()},()=>{});MT.refs.push(gr);
+ MT.tk=setInterval(mtTick,500);mtSeats();setTimeout(mtAuto,1200)}
+function mtClose(){if(!MT.tid)return;mtLeave(true);MT.refs.forEach(r=>r.off());MT.refs=[];if(MT.ar){MT.ar.off();MT.ar=null}clearInterval(MT.tk);
+ const g=mtG();Object.assign(MT,{host:false,tid:null,g:null,me:-1,G:null});if(g){busy[g]=false;lockBet()}}
+function mtAuto(){const s=st.get('lf_seat',null);if(s&&MT.tid===s.t&&user&&!MT.sitting)mtSit(+s.i,true)}
+function mtSeats(){const me=user?Object.keys(MT.seats).find(k=>MT.seats[k].u===user.uid):null;MT.me=me!=null?+me:-1;
+ if(MT.sitting&&MT.me<0&&MT.seated0&&sNow()-MT.seated0>4000){MT.sitting=false;clearInterval(MT.hb);st.set('lf_seat',null);toast('Tu as perdu ta place à la table')}mtR()}
+async function mtSit(i,quiet){if(!user){openLogin();return toast('Connecte-toi pour t\'asseoir à une table')}if(MT.sitting||!MT.tid)return;const t=MT.tid,T=TBL[t];
+ if(T.g==='poker'&&bal<pkMin(t))return quiet||toast('Il faut au moins '+fmt(pkMin(t))+' jetons pour cette table');if(T.g==='blackjack'&&bal<T.min)return quiet||toast('Il faut au moins '+fmt(T.min)+' jetons pour cette table');
+ const r=fb.db.ref(`tables/${t}/seats/${i}`),cur=MT.seats[i];
+ try{if(cur&&cur.u!==user.uid){if(fresh(cur))return quiet||toast('Place déjà prise');await r.remove()}
+  await r.set({u:user.uid,n:pname.slice(0,30),c:pcol,b:Math.max(0,Math.round(bal)),t:now_()});r.onDisconnect().remove();if(MT.tid!==t){r.remove();return}
+  Object.assign(MT,{sitting:true,seatRef:r,seated0:sNow()});st.set('lf_seat',{t,i});
+  const hr=fb.db.ref(`holes/${t}/${user.uid}`);hr.on('value',s=>{MT.hole=s.val();mtR()},()=>{});MT.holeRef=hr;
+  clearInterval(MT.hb);MT.hb=setInterval(()=>r.update({t:now_(),b:Math.max(0,Math.round(bal))}).catch(()=>{}),8000);tone(660,.08,'triangle',.04);if(!quiet)toast('Tu es assis à la '+T.n,'w')}
+ catch(e){console.warn(e);if(!quiet)toast(/PERMISSION/i.test(String(e&&(e.code||e.message)))?'Refusé — règles Firebase à mettre à jour, ou place prise':'Impossible de s\'asseoir')}}
+function mtLeave(silent){if(!MT.sitting)return;if(!silent&&(mtInHand()||(MT.host&&MT.g&&!['wait','done','bet'].includes(MT.g.ph))))return toast('Attends la fin de la main');clearInterval(MT.hb);MT.sitting=false;st.set('lf_seat',null);
+ if(MT.seatRef){try{MT.seatRef.onDisconnect().cancel()}catch(e){}MT.seatRef.remove().catch(()=>{})}if(MT.holeRef)MT.holeRef.off();MT.hole=null;MT.me=-1;if(!silent)toast('Tu as quitté ta place');mtR()}
+// ---------- comptes des joueurs (chaque joueur gère son propre solde) ----------
+function mtMine(){const g=MT.g;if(!g||!user)return null;const m=g.pl||g.st;if(!m)return null;const k=Object.keys(m).find(k=>m[k]&&m[k].u===user.uid);return k?m[k]:null}
+const mtIn=m=>mtG()==='poker'?m.in||0:m.b||0;
+function mtInHand(){const g=MT.g,m=mtMine();if(!m||g.ph==='done'||m.f)return false;const L=led[MT.tid+':'+g.h];return !(L&&L.s)}
+function mtLedger(){const g=MT.g;if(!g||!user||!MT.tid)return;const key=MT.tid+':';
+ if(g.vd){const L=led[key+g.vd];if(L&&!L.s){if(L.d>0){setBal(L.d);toast('Main annulée (changement de croupier) — '+fmt(L.d)+' jetons rendus')}L.s=1;ledSave()}}
+ if(g.pr&&g.pr.p&&g.pr.p[user.uid]){const q=g.pr.p[user.uid];mtSettle(g.pr.h,q.p||0,q.in||0)}
+ const m=mtMine();if(m){const inn=mtIn(m),L=led[key+g.h]||(led[key+g.h]={d:0,s:0});if(!L.s){
+  if(inn!==L.d){const x=Math.round((inn-L.d)*100)/100;setBal(-x);if(x>0)addXp(x);L.d=inn;ledSave()}
+  if(g.ph==='done'&&m.p!=null)mtSettle(g.h,m.p,inn)}}
+ const g0=mtG();if(g0){busy[g0]=mtInHand();lockBet()}}
+function mtSettle(h,pay,inn){const L=led[MT.tid+':'+h];if(!L||L.s)return;if(inn!==L.d){setBal(-(inn-L.d));L.d=inn}L.s=1;ledSave();
+ settle((mtG()==='poker'?'Poker':'Blackjack')+' · '+TBL[MT.tid].n.replace('Table ',''),inn,pay);if(MT.seatRef)MT.seatRef.update({t:now_(),b:Math.max(0,Math.round(bal))}).catch(()=>{});pushNow()}
+function mtSend(a,v){if(!MT.g||MT.me<0||!user)return;fb.db.ref(`tables/${MT.tid}/act/${user.uid}`).set({h:MT.g.h,a,v:v||0,bal:Math.max(0,Math.round(bal*100)/100),k:Math.random().toString(36).slice(2,10)}).catch(()=>toast('Action refusée — règles Firebase à mettre à jour ?'))}
+// ---------- croupier automatique : tourne chez le premier joueur assis ----------
+function mtHostUid(){for(const k of Object.keys(MT.seats).sort())if(fresh(MT.seats[k]))return MT.seats[k].u;return null}
+function mtTick(){if(!MT.tid)return;const am=!!user&&MT.sitting&&MT.me>=0&&mtHostUid()===user.uid;
+ if(am&&!MT.host){MT.host=true;MT.done={};const g=MT.g;MT.G={h:sNow(),ph:'wait',btn:g&&g.btn!=null?g.btn:-1,vd:g&&g.h&&!['wait','done'].includes(g.ph)&&!(g.ph==='bet'&&!Object.keys(g.st||{}).length)?g.h:null,pr:g&&g.ph==='done'?prOf(g):(g&&g.pr)||null};
+  if(g&&g.ph==='done'&&g.dl>sNow()){MT.G=cl(g)}
+  MT.ar=fb.db.ref(`tables/${MT.tid}/act`);MT.ar.on('value',s=>{MT.acts=s.val()||{};hostActs()},()=>{});hostW()}
+ else if(!am&&MT.host){MT.host=false;if(MT.ar){MT.ar.off();MT.ar=null}}
+ if(MT.host)hostTick();mtTimer()}
+function hostW(){if(!MT.host||!MT.G)return;MT.G.host=user.uid;fb.db.ref(`tables/${MT.tid}/g`).set(cl(MT.G)).catch(e=>console.warn(e))}
+function prOf(g){const m=g.pl||g.st||{},p={};Object.values(m).forEach(e=>{if(e&&e.u)p[e.u]={p:e.p||0,in:(g.pl?e.in:e.b)||0}});return{h:g.h,p}}
+function hostActs(){if(!MT.host||!MT.G)return;for(const [uid,a] of Object.entries(MT.acts||{})){if(!a||MT.done[uid]===a.k)continue;MT.done[uid]=a.k;if(a.h!==MT.G.h)continue;
+ const i=Object.keys(MT.seats).find(k=>MT.seats[k].u===uid);if(i==null)continue;mtG()==='poker'?pkActM('s'+i,a):bjActM('s'+i,a,uid)}}
+function hostTick(){const n=sNow();for(const [k,s] of Object.entries(MT.seats))if(s&&n-(s.t||0)>45000)fb.db.ref(`tables/${MT.tid}/seats/${k}`).remove().catch(()=>{});mtG()==='poker'?pkHostM():bjHostM()}
+// blackjack à plusieurs
+function bjHostM(){const G=MT.G,n=sNow();
+ if(G.ph==='wait'||(G.ph==='done'&&n>=G.dl)){if(G.ph==='done'){G.pr=prOf(G);G.vd=null}Object.assign(G,{h:n,ph:'bet',dl:0,st:{},d:[],cur:null});return hostW()}
+ if(G.ph==='bet'){const ks=Object.keys(G.st||{});if(!ks.length)return;const all=Object.keys(MT.seats).filter(k=>fresh(MT.seats[k])).every(k=>G.st['s'+k]);
+  if(all&&G.dl-n>2000){G.dl=n+2000;return hostW()}if(n>=G.dl)bjDealM();return}
+ if(G.ph==='play'){const s=MT.seats[G.cur.slice(1)];if(n>=G.dl||!fresh(s)||s.u!==G.st[G.cur].u)bjPlay(G.cur,'stand');return}
+ if(G.ph==='dealer'&&n>=G.dl){const live=Object.values(G.st).some(s=>s.s!=='bust'&&s.s!=='bj');if(live&&bv(G.d)<17){G.d.push(bjCard());G.dl=n+900;return hostW()}
+  const dv=bv(G.d),dbj=G.d.length===2&&dv===21;for(const s of Object.values(G.st)){const pv=bv(s.c),bj=s.s==='bj';
+   if(pv>21){s.r='Bust';s.p=0}else if(bj&&!dbj){s.r='Blackjack !';s.p=s.b*2.5}else if(dbj&&!bj){s.r='Blackjack croupier';s.p=0}else if(dv>21||pv>dv){s.r='Gagné';s.p=s.b*2}else if(pv===dv){s.r='Égalité';s.p=s.b}else{s.r='Perdu';s.p=0}}
+  G.ph='done';G.dl=n+6500;hostW()}}
+const bjCard=()=>{if(MT.shoe.length<20)MT.shoe=deck(6);return MT.shoe.pop()};
+function bjDealM(){const G=MT.G,ks=Object.keys(G.st).sort();if(MT.shoe.length<60)MT.shoe=deck(6);ks.forEach(k=>G.st[k].c=[bjCard()]);G.d=[bjCard()];ks.forEach(k=>G.st[k].c.push(bjCard()));MT.hc=bjCard();G.d.push({x:1});
+ ks.forEach(k=>G.st[k].s=bv(G.st[k].c)===21?'bj':'play');G.ph='play';bjNext()}
+function bjNext(){const G=MT.G,k=Object.keys(G.st).sort().find(k=>G.st[k].s==='play');if(k){G.cur=k;G.dl=sNow()+TURN}else{G.cur=null;G.ph='dealer';G.d[1]=MT.hc||bjCard();G.dl=sNow()+1200}hostW()}
+function bjPlay(k,a,v){const G=MT.G,s=G.st[k];if(G.ph!=='play'||G.cur!==k||!s||s.s!=='play')return;
+ if(a==='hit'){s.c.push(bjCard());const x=bv(s.c);if(x>21)s.s='bust';else if(x===21)s.s='stand';else{G.dl=sNow()+TURN;return hostW()}}
+ else if(a==='stand')s.s='stand';
+ else if(a==='dbl'){if(s.c.length!==2||!(v>=s.b))return;s.b*=2;s.c.push(bjCard());s.s=bv(s.c)>21?'bust':'dbl'}else return;bjNext()}
+function bjActM(k,a,uid){const G=MT.G,T=TBL[MT.tid];
+ if(a.a==='bet'&&G.ph==='bet'){const v=Math.round(a.v*100)/100,old=(G.st[k]&&G.st[k].b)||0,seat=MT.seats[k.slice(1)];if(!(v>=T.min&&v<=T.max)||v>a.bal+old+.001||!seat)return;
+  G.st[k]={u:uid,n:seat.n,c:[],b:v,s:'wait'};if(!G.dl)G.dl=sNow()+12000;return hostW()}
+ if(a.a==='unbet'&&G.ph==='bet'&&G.st[k]){delete G.st[k];if(!Object.keys(G.st).length)G.dl=0;return hostW()}
+ bjPlay(k,a.a,a.bal)}
+// poker à plusieurs (Texas Hold'em, mises limitées)
+const pkNextK=(from,ok)=>{const ks=Object.keys(MT.G.pl).sort(),i=ks.indexOf(from);for(let j=1;j<=ks.length;j++){const q=ks[(i+j+ks.length)%ks.length];if(ok(q))return q}return null};
+function pkHostM(){const G=MT.G,n=sNow();
+ if(G.ph==='done'&&n>=G.dl){G.pr=prOf(G);G.vd=null;Object.assign(G,{ph:'wait',pl:{},bd:[],pot:0,sh:null,cur:null,win:null,msg:''});return hostW()}
+ if(G.ph==='wait'){const el=Object.keys(MT.seats).sort().filter(k=>fresh(MT.seats[k])&&MT.seats[k].b>=pkMin(MT.tid));if(el.length<2){if(G.msg!=='need'){G.msg='need';hostW()}return}
+  if(!G.ws){G.ws=n+2500;G.msg='start';return hostW()}if(n>=G.ws){G.ws=0;pkStartM(el)}return}
+ if(['pre','flop','turn','river'].includes(G.ph)){const s=MT.seats[G.cur.slice(1)],p=G.pl[G.cur];if(n>=G.dl||!fresh(s)||s.u!==p.u)pkActM(G.cur,{a:p.sb===G.bet?'call':'fold'})}}
+function pkStartM(el){const G=MT.G,T=TBL[MT.tid],n=sNow(),nx=(from)=>el.find(k=>+k>+from)??el[0];
+ G.h=n;G.btn=+nx(G.btn==null?-1:G.btn);MT.deck=deck(1);MT.holes={};G.pl={};
+ el.forEach(k=>{G.pl['s'+k]={u:MT.seats[k].u,n:MT.seats[k].n,in:0,sb:0,f:0,ok:0,a:''};MT.holes['s'+k]=[MT.deck.pop(),MT.deck.pop()]});
+ const sbK=el.length===2?String(G.btn):nx(G.btn),bbK=nx(sbK),post=(k,v,t)=>{const p=G.pl['s'+k];p.in=p.sb=v;p.a=t};post(sbK,T.sb,'Petite blinde');post(bbK,T.bb,'Grosse blinde');
+ Object.assign(G,{bet:T.bb,rz:1,bd:[],sh:null,win:null,ph:'pre',pot:T.sb+T.bb,msg:'',cur:'s'+nx(bbK),dl:n+TURN+1500});
+ el.forEach(k=>fb.db.ref(`holes/${MT.tid}/${MT.seats[k].u}`).set({h:G.h,c:MT.holes['s'+k]}).catch(()=>{}));hostW()}
+function pkActM(k,a){const G=MT.G,T=TBL[MT.tid];if(!['pre','flop','turn','river'].includes(G.ph)||G.cur!==k)return;const p=G.pl[k],big=G.ph==='turn'||G.ph==='river'?T.bb*2:T.bb;
+ if(a.a==='fold'){p.f=1;p.a='Couché'}
+ else if(a.a==='call'){const x=G.bet-p.sb;if(x<=0)p.a='Check';else{p.in+=x;p.sb=G.bet;p.a='Suit'}}
+ else if(a.a==='raise'){if(G.rz>=4)return;const nb=G.bet+big;p.in+=nb-p.sb;p.sb=nb;p.a=G.bet?'Relance':'Mise';G.bet=nb;G.rz++;Object.values(G.pl).forEach(q=>q.ok=0)}else return;
+ p.ok=1;G.pot=Object.values(G.pl).reduce((s,q)=>s+q.in,0);const act=Object.keys(G.pl).sort().filter(q=>!G.pl[q].f);
+ if(act.length===1)return pkFinM([act[0]],0);
+ if(!act.some(q=>!G.pl[q].ok||G.pl[q].sb<G.bet))return pkStreetM();
+ G.cur=pkNextK(k,q=>!G.pl[q].f&&(!G.pl[q].ok||G.pl[q].sb<G.bet));G.dl=sNow()+TURN;hostW()}
+function pkStreetM(){const G=MT.G;Object.values(G.pl).forEach(q=>{q.sb=0;q.ok=0;if(!q.f)q.a=''});G.bet=0;G.rz=0;
+ if(G.ph==='river'){const act=Object.keys(G.pl).filter(q=>!G.pl[q].f),sc={};G.sh={};act.forEach(q=>{G.sh[q]=MT.holes[q];sc[q]=best([...MT.holes[q],...G.bd])});const top=Math.max(...act.map(q=>sc[q]));return pkFinM(act.filter(q=>sc[q]===top),1,sc)}
+ G.ph=G.ph==='pre'?'flop':G.ph==='flop'?'turn':'river';for(let i=G.ph==='flop'?3:1;i>0;i--)G.bd.push(MT.deck.pop());
+ G.cur=pkNextK('s'+G.btn,q=>!G.pl[q].f);G.dl=sNow()+TURN+1200;hostW()}
+function pkFinM(win,show,sc){const G=MT.G,share=Math.floor(G.pot/win.length*100)/100;Object.entries(G.pl).forEach(([q,p])=>{p.p=win.includes(q)?share:0;if(sc&&sc[q]!=null)p.hn=hName(sc[q])});
+ Object.assign(G,{win,ph:'done',cur:null,dl:sNow()+(show?8000:5000)});hostW()}
+// ---------- affichage ----------
+function mtMsg(){const g=MT.g,T=TBL[MT.tid],n=sNow(),sec=x=>Math.max(0,Math.ceil((x-n)/1000));if(!g)return Object.keys(MT.seats).length?'Connexion à la table…':'Table vide · choisis une place';
+ const who=k=>{const e=(g.pl||g.st||{})[k];return e?(user&&e.u===user.uid?'toi':e.n):''};
+ if(T.g==='blackjack'){if(g.ph==='bet')return g.dl?`Mises ouvertes · ${sec(g.dl)} s`:'Place ta mise pour lancer la main';const tour=k=>who(k)==='toi'?'À toi de jouer':'Au tour de '+who(k);if(g.ph==='play')return g.cur?`${tour(g.cur)} · ${sec(g.dl)} s`:'';if(g.ph==='dealer')return'Le croupier joue…';if(g.ph==='done')return'Résultats · prochaine main dans '+sec(g.dl)+' s';return''}
+ if(g.ph==='wait')return g.msg==='start'?'La main commence…':`En attente de joueurs (2 minimum, ${fmt(pkMin(MT.tid))} jetons)`;
+ if(g.ph==='done'){const w=(g.win||[]).map(k=>who(k)),p=g.pl[g.win[0]];return`${w.length===1&&w[0]==='toi'?'Tu gagnes':w.join(' & ')+(w.length>1?' partagent':' gagne')} ${fmt(g.pot)}${p&&p.hn?' · '+p.hn:''}`}
+ return`${{pre:'Pré-flop',flop:'Flop',turn:'Turn',river:'River'}[g.ph]} · ${who(g.cur)==='toi'?'à toi de jouer':'au tour de '+who(g.cur)} · ${sec(g.dl)} s`}
+function mtCard(c,key,i){if(!c)return'';if(c.x)return`<div class="card back" style="--i:${i}"></div>`;const k=(MT.g&&MT.g.h)+key+c.r+'-'+c.s,nw=!MT.seen.has(k);MT.seen.add(k);if(nw)MT.newC=1;return cardH(Object.assign({},c,{seen:nw?0:1}),i)}
+function mtR(){if(!MT.tid||!mtOn())return;const t=MT.tid,T=TBL[t],g=MT.g||{},pk=T.g==='poker',me=MT.me;MT.newC=0;
+ let h=`<div class="mtt">${T.n} · ${pk?'blindes '+fmt(T.sb)+' / '+fmt(T.bb):'mise '+fmt(T.min)+' à '+fmt(T.max)}</div>`;
+ if(pk)h+=`<div class="mtmid"><div class="board">${[0,1,2,3,4].map(i=>(g.bd||[])[i]?mtCard(g.bd[i],'b'+i,i):'<div class="pslot"></div>').join('')}</div><div class="pkpot"><i></i>Pot <b>${fmt(g.pot||0)}</b></div><div class="mtmsg" id="mtMsg">${esc(mtMsg())}</div></div>`;
+ else{const d=g.d||[];h+=`<div class="mtc"><div class="hand">${d.map((c,i)=>mtCard(c,'d'+i,i)).join('')}</div>${d.length?`<span class="tag">Croupier ${d.some(c=>c.x)?bv([d[0]]):bv(d)}</span>`:''}<div class="mtmsg" id="mtMsg">${esc(mtMsg())}</div></div>`}
+ for(let i=0;i<5;i++){const s=MT.seats[i],[x,y]=SPOS[i],pos=`left:${x}%;top:${y}%`;
+  if(!fresh(s)){h+=`<div class="seat empty" style="${pos}"><button data-sit="${i}" ${MT.sitting?'disabled':''}>${MT.sitting?'Libre':'＋ S\'asseoir'}</button></div>`;continue}
+  const e=(pk?g.pl:g.st)||{},q=e['s'+i]&&e['s'+i].u===s.u?e['s'+i]:null,mine=user&&s.u===user.uid,cur=g.cur==='s'+i&&q;let cards='',stt='',cls='';
+  if(pk){if(q&&!q.f){const hc=mine&&MT.hole&&MT.hole.h===g.h?MT.hole.c:g.sh&&g.sh['s'+i];cards=hc?hc.map((c,j)=>mtCard(c,'p'+i+j,j)).join(''):'<div class="card back"></div><div class="card back"></div>'}
+   if(q){if(g.ph==='done'){stt=q.p>0?`+${fmt(q.p-q.in)}${q.hn?' · '+q.hn:''}`:q.f?'Couché':q.hn||'Perdu';cls=q.p>0?'w':'l'}else stt=q.a||''}
+   else if(g.ph&&g.ph!=='wait')stt='Attend la main';}
+  else if(q){cards=(q.c||[]).map((c,j)=>mtCard(c,'p'+i+j,j)).join('');const v=q.c&&q.c.length?bv(q.c):0;
+   stt=g.ph==='done'&&q.r?`${q.r}${q.p>q.b?' +'+fmt(q.p-q.b):''}`:q.s==='bust'?'Bust '+v:q.s==='bj'?'Blackjack':v?v+(q.s==='dbl'?' · doublé':''):'Prêt';cls=g.ph==='done'?(q.p>q.b?'w':q.p===q.b?'':'l'):''}
+  const bet=pk?(q&&q.sb):(q&&q.b);
+  h+=`<div class="seat${mine?' me':''}${cur?' cur':''}${q&&q.f?' fold':''}${cls==='w'?' win':''}" style="${pos}"><div class="hand">${cards}</div>
+   <div class="sav" style="background:${/^#[0-9a-f]{6}$/i.test(s.c)?s.c:'#c8932b'}">${esc((s.n||'?')[0].toUpperCase())}${pk&&g.btn===i&&g.ph!=='wait'?'<b class="dbtn">D</b>':''}${bet?`<span class="mtchip">${fmt(bet)}</span>`:''}</div>
+   <div class="sn">${esc(s.n)}${mine?' (toi)':''}</div><div class="sbal">${fmt(s.b||0)}</div>${stt?`<div class="sst ${cls}">${esc(stt)}</div>`:''}${cur?'<i class="tm"></i>':''}</div>`}
+ $('#g-multi').innerHTML=h;if(MT.newC)sCard();mtTimer();
+ const myT=!!(g.cur&&g.cur==='s'+me&&['play','pre','flop','turn','river'].includes(g.ph));if(myT&&!MT.turn){tone(880,.12,'sine',.05);tone(1320,.12,'sine',.04,.12)}MT.turn=myT;mtC()}
+function mtTimer(){if(!MT.tid||!MT.g)return;const e=$('#mtMsg');if(e)e.textContent=mtMsg();const k=Math.max(0,Math.min(1,((MT.g.dl||0)-sNow())/TURN));document.querySelectorAll('#g-multi .tm').forEach(x=>x.style.setProperty('--k',k))}
+function mtC(){const T=TBL[MT.tid],g=MT.g||{},pk=T.g==='poker',me=MT.me,m=mtMine(),my=g.cur&&g.cur==='s'+me;
+ $('#mtInfo').innerHTML=!user?'Connecte-toi pour t\'asseoir à cette table.':me<0?`Choisis une place libre sur la table.<br><small>${pk?'Solde minimum : '+fmt(pkMin(MT.tid)):'Mise de '+fmt(T.min)+' à '+fmt(T.max)}</small>`:`Tu es assis à la place ${me+1}.${MT.host?'<br><small>C\'est ton appareil qui distribue pour la table.</small>':''}`;
+ const vis=(id,v)=>$(id).hidden=!v;vis('#mtBet',!pk&&me>=0);vis('#mtBjR',!pk&&me>=0);vis('#mtDbl',!pk&&me>=0);vis('#mtPkR',pk&&me>=0);vis('#mtFold',pk&&me>=0);vis('#mtLeave',me>=0);
+ if(!pk){const ob=g.ph==='bet';$('#mtBet').disabled=!ob;$('#mtBet').innerHTML=(m&&ob?'Changer ma mise':'Miser')+' <kbd>Espace</kbd>';const pl=my&&g.ph==='play';$('#mtHit').disabled=!pl;$('#mtStand').disabled=!pl;$('#mtDbl').disabled=!(pl&&m&&m.c&&m.c.length===2&&bal>=m.b)}
+ else{const bt=my&&['pre','flop','turn','river'].includes(g.ph),tc=m?(g.bet||0)-(m.sb||0):0,big=(g.ph==='turn'||g.ph==='river'?2:1)*T.bb;
+  $('#mtCall').disabled=!bt;$('#mtRaise').disabled=!bt||g.rz>=4;$('#mtFold').disabled=!bt;$('#mtCall').innerHTML=(tc>0?'Suivre '+fmt(tc):'Checker')+' <kbd>C</kbd>';$('#mtRaise').innerHTML=(g.bet?'Relancer à '+fmt(g.bet+big):'Miser '+fmt(big))+' <kbd>R</kbd>'}
+ $('#mtLeave').disabled=mtInHand()}
+$('#g-multi').onclick=e=>{const b=e.target.closest('[data-sit]');if(b)mtSit(+b.dataset.sit)};
+$('#mtBet').onclick=()=>{const T=TBL[MT.tid],m=mtMine(),b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>=T.min&&b<=T.max))return bad('Mise de '+fmt(T.min)+' à '+fmt(T.max)+' à cette table');if(b>bal+(m?m.b:0))return bad('Solde insuffisant');mtSend('bet',b)};
+$('#mtHit').onclick=()=>mtSend('hit');$('#mtStand').onclick=()=>mtSend('stand');$('#mtDbl').onclick=()=>{if(!$('#mtDbl').disabled)mtSend('dbl')};
+$('#mtCall').onclick=()=>mtSend('call');$('#mtRaise').onclick=()=>{if(!$('#mtRaise').disabled)mtSend('raise')};$('#mtFold').onclick=()=>mtSend('fold');$('#mtLeave').onclick=()=>mtLeave();
+function mtKey(k,e){const pk=mtG()==='poker',c=id=>{const b=$(id);if(b&&!b.hidden&&!b.disabled)b.click()};if(k===' '||k==='enter'){e.preventDefault();if(!pk)c('#mtBet')}
+ if(pk){if(k==='c')c('#mtCall');if(k==='r')c('#mtRaise');if(k==='f')c('#mtFold')}else{if(k==='h')c('#mtHit');if(k==='s')c('#mtStand');if(k==='d')c('#mtDbl')}}
 // keyboard
-addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;const k=e.key.toLowerCase();
+addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;const k=e.key.toLowerCase();if(mtOn()){mtKey(k,e);return}
  if(k===' '||k==='enter'){e.preventDefault();({blackjack:bjDeal,roulette:rlSpin,slots:slSpin,plinko:plDrop,dice:dRoll,hilo:()=>HL.on?hlCash():hlStart(),crash:crGo,mines:mnGo,poker:()=>PK.ph==='wheel'?$('#spin').click():pkDeal()})[game]()}
  if(game==='blackjack'){if(k==='h')bjHit();if(k==='s')bjStand();if(k==='d')bjDouble();if(k==='p')bjSplit()}
  if(game==='poker'){if(k==='c')pkChk();if(k==='r')pkBet();if(k==='f')pkFold()}
@@ -1104,13 +1293,13 @@ function applyState(d){st.set('lf_bonus',Math.max(st.get('lf_bonus',0),Number(d.
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);renderBal();lvl();renderHist();renderMe();checkBonus()}
 function restoreGuest(){const g=st.get('lf_guest',null);if(g)applyState(g);st.set('lf_guest',null);st.set('lf_uid',null)}
 async function onUser(u){const first=firstAuth;firstAuth=false;
- if(!u){if(st.get('lf_uid',null)){restoreGuest();location.reload();return}user=null;renderMe();if(first&&!st.get('lf_guestok',false))openLogin();return}
+ if(!u){if(MT.sitting)mtLeave(true);if(st.get('lf_uid',null)){restoreGuest();location.reload();return}user=null;renderMe();if(first&&!st.get('lf_guestok',false))openLogin();return}
  if(st.get('lf_uid',null)!==u.uid&&!st.get('lf_guest',null))st.set('lf_guest',{n:pname,c:pcol,p:pphoto,inv,eq,bal,xp,stats,hist});
  let d=null;try{d=(await fb.db.ref('users/'+u.uid).get()).val()}catch(e){toast('Impossible de charger ton compte');console.warn(e)}
  const isNew=!d;if(isNew)d={n:pendingName||u.displayName||pname,c:pcol,p:pphoto,inv,eq,bal,xp,stats,hist};
  const cloudCodes=Array.isArray(d.codes)?d.codes:[];usedCodes=[...cloudCodes,...usedCodes.filter(x=>!cloudCodes.some(y=>y.h===x.h))];st.set('lf_codes',usedCodes);
  user=u;pid=u.uid;pendingName=null;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);
- $('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
+ if(MT.tid){mtSeats();setTimeout(mtAuto,800)}$('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
 // ---------- POUVOIRS ADMIN ----------
 
 function listenAdmin(uid){
@@ -1224,7 +1413,7 @@ $('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad();oLoad()}
 async function logout(force){if(anyBusy()&&!force)return msg('#pMsg','Termine la partie en cours');if(!banned)await pushNow();try{await fb.auth.signOut()}catch(e){}}
 const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.append(t)});
 async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
- firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser)}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
+ firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
 if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete('v');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(st.get('lf_updDone',0)){st.set('lf_updDone',0);setTimeout(()=>toast('✨ Site mis à jour !','w'),600)}}
 renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();sRender();dUpd();hlR();bjR();crHist();mnR();pkClear();pkR();wDraw();
