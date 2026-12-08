@@ -440,7 +440,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <div style="display:grid;gap:6px" id="aList"></div>
   </div>
   <div class="pane" id="a-or">
-   <div class="sec">Achats en attente. Vérifie dans Stripe (Paiements → « Référence client » = ID du joueur) avant d'activer.</div>
+   <div class="sec">Achats en attente. Normalement activés automatiquement. Ici n'apparaissent que les achats à vérifier (Stripe → Paiements → « Référence client » = ID du joueur__article).</div>
    <div style="display:grid;gap:6px" id="oList"></div>
    <div class="msg" id="oMsg"></div>
   </div>
@@ -815,12 +815,12 @@ function shPrev(i){if(i.cat==='frame')return avH(pname,pcol,pphoto,i.id).replace
 function shR(){if(!$('#shGrid'))return;const items=SHOP.filter(i=>i.cat===shCat);
  $('#shInfo').textContent=shCat==='title'?'Un titre affiché sous ton pseudo, visible par tout le monde':shCat==='felt'||shCat==='back'?'Visible par toi sur toutes les tables':'Visible par tout le monde dans le classement';
  const cur=eqv(shCat),pl=(window.LF_PAY||{}).p_pack,allOwn=PREM.every(owns);
- const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b> <span class="ptag" style="background:#ff4d6d;color:#fff">-35 %</span><small style="display:block"><s style="opacity:.6">15,43 €</s> · Les ${PREM.length} articles premium d'un coup</small></span>${isAdmin?'':!user?'<button disabled>Connecte-toi</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid))}">Payer 9,99 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
+ const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b> <span class="ptag" style="background:#ff4d6d;color:#fff">-35 %</span><small style="display:block"><s style="opacity:.6">15,43 €</s> · Les ${PREM.length} articles premium d'un coup</small></span>${isAdmin?'':!user?'<button disabled>Connecte-toi</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__p_pack'))}">Payer 9,99 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
  $('#shGrid').innerHTML=packH+`<div class="it ${cur?'':'eq'}"><div class="pv">${shCat==='frame'?avH(pname,pcol,pphoto,'').replace('class="av','style="width:46px;height:46px;font-size:18px" class="av'):'<small>Aucun</small>'}</div><b>Par défaut</b><small>Gratuit</small><button ${cur?'':'disabled'} data-eq="">${cur?'Équiper':'Équipé'}</button></div>`+
  items.map(i=>{const o=owns(i.id),on=eqv(shCat)===i.id;let btn;
   if(o)btn=`<button class="${on?'':'gold'}" data-eq="${i.id}" ${on?'disabled':''}>${on?'Équipé ✓':'Équiper'}</button>`;
   else if(i.eur&&isAdmin)btn=`<button class="gold" data-adm="${i.id}">🛡️ Débloquer (admin)</button>`;
-  else if(i.eur){const l=(window.LF_PAY||{})[i.id];btn=!user?'<button disabled>Connecte-toi</button>':l&&/^https:\/\//.test(l)?`<a class="btn gold" target="_blank" rel="noopener" data-pay="${i.id}" href="${esc(l+(l.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid))}">Payer ${i.eur}<span class="paysub"> Apple Pay · Carte</span></a>`:'<button disabled>Bientôt disponible</button>'}
+  else if(i.eur){const l=(window.LF_PAY||{})[i.id];btn=!user?'<button disabled>Connecte-toi</button>':l&&/^https:\/\//.test(l)?`<a class="btn gold" target="_blank" rel="noopener" data-pay="${i.id}" href="${esc(l+(l.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__'+i.id))}">Payer ${i.eur}<span class="paysub"> Apple Pay · Carte</span></a>`:'<button disabled>Bientôt disponible</button>'}
   else btn=`<button class="gold" data-buy="${i.id}" ${bal<i.c?'disabled':''}>${fmt(i.c)} jetons</button>`;
   return `<div class="it ${on?'eq':''} ${i.eur?'prem':''}"><div class="pv">${shPrev(i)}</div><b>${esc(i.n)}</b><small>${o?'Possédé':i.eur?'<span class="ptag">Premium</span>':'Jetons'}</small>${btn}</div>`}).join('')+
  (items.some(i=>i.eur&&!owns(i.id))&&user?`<div class="sec" style="grid-column:1/-1">Paiement sécurisé par Stripe (Apple Pay, Google Pay, carte). L'article est activé dès que le paiement est vérifié — ton identifiant est joint automatiquement.</div>`:'')}
