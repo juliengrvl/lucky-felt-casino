@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261208095828">
+<meta name="lf-version" content="20261208132304">
 <title>Lucky Cuck Casino</title>
-<meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Casino Hold'em avec une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
+<meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -200,6 +200,25 @@ a.btn{display:grid;place-items:center;border-radius:10px;text-decoration:none;fo
 .ptag{font-size:11px;font-weight:800;color:#2a1a00;background:var(--gold);border-radius:99px;padding:1px 8px}
 /* poker */
 .board{display:flex;gap:4px}.board .card{margin-left:0}
+#g-poker{justify-content:space-evenly}
+.pkh{display:flex;gap:6px;justify-content:center}#pkB{gap:clamp(4px,1.2cqw,10px)}
+.pslot{width:var(--cw);height:calc(var(--cw)*1.4);border-radius:calc(var(--cw)*.1);border:1.5px dashed #ffffff26;background:#0000001a;position:relative;flex:none}
+.pc{position:absolute;inset:-1.5px;perspective:900px;z-index:2;isolation:isolate;transition:filter .8s cubic-bezier(.4,0,.2,1)}
+.pci{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateY(180deg);transition:transform .75s cubic-bezier(.65,0,.35,1)}
+.pc.up .pci{transform:rotateY(0)}
+.pci .card{position:absolute;inset:0;margin:0;width:100%;height:100%;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.pci .card.back{transform:rotateY(180deg)}
+.pc.hi .card:not(.back){box-shadow:0 0 0 2px var(--gold),0 0 22px #f2c14ecc;animation:pkhi 1.6s cubic-bezier(.45,0,.55,1) infinite alternate}@keyframes pkhi{to{box-shadow:0 0 0 2px #fff3c4,0 0 30px #f2c14e}}
+.pc.hi{transform:translateY(-6%);transition:transform .7s cubic-bezier(.34,1.56,.64,1),filter .8s}.pc.lo{filter:brightness(.42) saturate(.6)}
+.pklab{display:flex;align-items:center;gap:6px;min-height:24px}
+.pkda{font-size:12px;font-weight:800;padding:2px 10px;border-radius:99px;background:#0009;border:1px solid #ffffff33;opacity:0}.pkda.on{opacity:1}.pkda.bet{border-color:var(--gold);color:var(--gold)}.pkda.fold{color:var(--mut)}
+.pkmid{gap:8px}
+.pkpot{display:flex;align-items:center;gap:6px;padding:3px 14px 3px 6px;border-radius:99px;background:#000a;border:1px solid var(--gold2);font-size:12px;color:var(--mut);box-shadow:0 4px 14px #0006}.pkpot b{color:var(--gold);font-size:15px;min-width:2ch}
+.pkpot i,.pkchip{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle,#f2c14e 0 34%,#b07a1f 35% 52%,#fff3c4 53% 60%,#b07a1f 61%);box-shadow:0 2px 5px #0009;display:block}
+.pkchip{position:absolute;left:0;top:0;margin:-9px;z-index:7;pointer-events:none}
+.pkshoe{position:absolute;right:4%;top:6%;width:calc(var(--cw)*.7);height:calc(var(--cw)*.98);pointer-events:none}.pkshoe i{position:absolute;inset:0;border-radius:6px;background:repeating-linear-gradient(45deg,var(--bk1,#8b1d24) 0 4px,var(--bk2,#6d141a) 4px 8px);box-shadow:inset 0 0 0 2px #fff,0 2px 6px #0008}.pkshoe i:nth-child(2){transform:translate(-2px,-2px)}.pkshoe i:nth-child(3){transform:translate(-4px,-4px)}
+.pkst{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:30;padding:.18em 1.6em .22em 1.85em;background:linear-gradient(90deg,#0000,#000d 22%,#000d 78%,#0000);border-top:1px solid #f2c14e66;border-bottom:1px solid #f2c14e66;pointer-events:none;opacity:0;white-space:nowrap;font:800 clamp(22px,7cqw,54px) Cinzel,serif;letter-spacing:.25em;color:var(--gold);text-shadow:0 0 24px #f2c14e88,0 4px 18px #000}
+.pkst.w{color:#7dffb0;text-shadow:0 0 28px #3ddc84aa,0 4px 18px #000}.pkst.l{color:#ff8a8a;text-shadow:0 0 24px #e5484d88,0 4px 18px #000}
 .wheel{position:absolute;inset:0;background:#000b;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;z-index:5;backdrop-filter:blur(3px)}
 .wheel.on{display:flex}
 .wheel h2{font:800 clamp(18px,4cqw,30px) Cinzel,serif;color:var(--gold);margin:0;text-align:center}
@@ -345,8 +364,9 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
   </div>
   <div class="act" data-g="poker">
    <button class="gold big" id="pkDeal">Distribuer (ante) <kbd>Espace</kbd></button>
-   <div class="row"><button id="pkCall">Suivre ×2 <kbd>C</kbd></button><button id="pkFold">Se coucher <kbd>F</kbd></button></div>
-   <div class="lab hidem"><span>Victoire = gain ×2 + la roue bonus</span></div>
+   <div class="row"><button id="pkChk">Checker <kbd>C</kbd></button><button id="pkBet">Miser <kbd>R</kbd></button></div>
+   <button id="pkFold">Se coucher <kbd>F</kbd></button>
+   <div class="lab hidem"><span>Mise à chaque tour · gagne le pot + la roue bonus</span></div>
   </div>
   <div class="hist" id="hist"></div>
  </aside>
@@ -390,9 +410,11 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <div class="board hlhist" id="hlHist"></div>
   </div>
   <div class="game" id="g-poker">
-   <div class="zone"><div class="hand" id="pkD"></div><div id="pkDv"></div></div>
-   <div class="zone"><div class="board" id="pkB"></div><div class="rules" style="margin-top:6px">Casino Hold'em · Gagne et fais tourner la roue</div></div>
-   <div class="zone"><div class="hand" id="pkP"></div><div id="pkPv"></div></div>
+   <div class="pkshoe"><i></i><i></i><i></i></div>
+   <div class="zone"><div class="pkh" id="pkD"></div><div class="pklab"><span class="tag" id="pkDv">Croupier</span><span class="pkda" id="pkDa"></span></div></div>
+   <div class="zone pkmid"><div class="board" id="pkB"></div><div class="pkpot"><i></i>Pot <b id="pkPot">0</b></div></div>
+   <div class="zone"><div class="pkh" id="pkP"></div><div class="pklab"><span class="tag" id="pkPv">Toi</span></div></div>
+   <div class="pkst" id="pkSt"></div>
    <div class="wheel" id="wheel"><h2 id="wh">Roue de la victoire</h2><div class="wwrap"><canvas id="wc" width="600" height="600"></canvas></div><button class="gold big" id="spin" style="min-width:200px">Tourner la roue</button></div>
   </div>
  </section>
@@ -715,7 +737,7 @@ function mnCash(){const k=MN.open.size,p=MN.bet*mMult(k,MN.n);MN.ph='end';busy.m
 $('#mgrid').onclick=e=>{const t=e.target.closest('.tile');if(t)mnPick(+t.dataset.i)};
 $('#mnBtn').onclick=mnGo;$('#mnRand').onclick=()=>{const f=[...Array(25).keys()].filter(i=>!MN.open.has(i));mnPick(f[Math.random()*f.length|0])};
 $('#mnR').oninput=e=>{$('#mnN').textContent=e.target.value;MN.n=+e.target.value;mnR()};
-// ---------- POKER (Casino Hold'em) ----------
+// ---------- POKER (Texas Hold'em, mise à chaque tour) ----------
 const HN=['Carte haute','Paire','Double paire','Brelan','Quinte','Couleur','Full','Carré','Quinte flush'];
 function r5(c){const rs=c.map(x=>x.r).sort((a,b)=>b-a),fl=c.every(x=>x.s===c[0].s),cnt={};rs.forEach(r=>cnt[r]=(cnt[r]||0)+1);
  const g=Object.keys(cnt).map(Number).sort((a,b)=>cnt[b]-cnt[a]||b-a),u=[...new Set(rs)];let sh=0;
@@ -725,16 +747,77 @@ function r5(c){const rs=c.map(x=>x.r).sort((a,b)=>b-a),fl=c.every(x=>x.s===c[0].
  if(c0===4)return sc(7,g);if(c0===3&&c1===2)return sc(6,g);if(fl)return sc(5,rs);if(sh)return sc(4,[sh]);if(c0===3)return sc(3,g);if(c0===2&&c1===2)return sc(2,g);if(c0===2)return sc(1,g);return sc(0,rs)}
 function best(c){if(c.length<5)return -1;let b=-1;const go=(st,pick)=>{if(pick.length===5){b=Math.max(b,r5(pick));return}for(let i=st;i<c.length;i++)go(i+1,[...pick,c[i]])};go(0,[]);return b}
 const hName=s=>s<0?'':HN[Math.floor(s/15**5)];
-const PK={ph:'bet',p:[],d:[],b:[]};
-function pkR(){const rev=PK.ph==='done';$('#pkD').innerHTML=PK.d.map((c,i)=>cardH(c,i,!rev)).join('');$('#pkP').innerHTML=PK.p.map((c,i)=>cardH(c,i)).join('');$('#pkB').innerHTML=PK.b.map((c,i)=>cardH(c,i)).join('')||'<span class="tag">Mise l\'ante et distribue</span>';
- $('#pkDv').innerHTML=rev&&PK.ds>=0?`<span class="tag ${PK.res==='l'?'w':''}">Croupier · ${hName(PK.ds)}</span>`:PK.d.length?'<span class="tag">Croupier</span>':'';
- const ps=best([...PK.p,...PK.b]);$('#pkPv').innerHTML=PK.p.length?`<span class="tag ${rev?(PK.res==='w'?'w':PK.res==='p'?'p':'l'):''}">${PK.ph==='fold'?'Couché':hName(ps)}${rev?' · '+({w:'Gagné',p:'Égalité',l:'Perdu'})[PK.res]:''}</span>`:'';
- const dec=PK.ph==='decide';$('#pkDeal').disabled=dec||PK.ph==='wheel';$('#pkCall').disabled=!dec;$('#pkFold').disabled=!dec;if(dec)$('#pkCall').innerHTML=`Suivre ${fmt(PK.ante*2)} <kbd>C</kbd>`}
-function pkDeal(){if(PK.ph==='decide'||PK.ph==='wheel')return;const b=getBet();if(!b)return;if(bal<b*3)return bad('Il faut 3× la mise (ante + suivre)');setBal(-b);addXp(b);PK.ante=b;const d=deck(1);PK.p=[d.pop(),d.pop()];PK.d=[d.pop(),d.pop()];PK.b=[d.pop(),d.pop(),d.pop()];PK.dk=d;PK.ph='decide';busy.poker=true;lockBet();sCard();pkR()}
-function pkFold(){if(PK.ph!=='decide')return;PK.ph='fold';busy.poker=false;lockBet();log('Poker',PK.ante,0);sLose();pkR()}
-function pkCall(){if(PK.ph!=='decide')return;setBal(-PK.ante*2);addXp(PK.ante*2);PK.b.push(PK.dk.pop(),PK.dk.pop());PK.ps=best([...PK.p,...PK.b]);PK.ds=best([...PK.d,...PK.b]);PK.res=PK.ps>PK.ds?'w':PK.ps===PK.ds?'p':'l';PK.ph='done';pkR();sCard();
- const stake=PK.ante*3;setTimeout(()=>{if(PK.res==='w'){settle('Poker · '+hName(PK.ps),stake,stake*2);PK.ph='wheel';pkR();setTimeout(openWheel,900)}else{settle('Poker',stake,PK.res==='p'?stake:0);busy.poker=false;lockBet();pkR()}},700)}
-$('#pkDeal').onclick=pkDeal;$('#pkCall').onclick=pkCall;$('#pkFold').onclick=pkFold;
+function best5(c){let b=-1,bp=[];const go=(st,pick)=>{if(pick.length===5){const v=r5(pick);if(v>b){b=v;bp=pick}return}for(let i=st;i<c.length;i++)go(i+1,[...pick,c[i]])};go(0,[]);return bp}
+const PK={ph:'idle',p:[],d:[],b:[],pot:0,inv:0,st:0,dBet:0};
+const pw=ms=>new Promise(r=>setTimeout(r,ms*sp())),pkAll=q=>[...document.querySelectorAll(q)];
+const pkBs=()=>PK.ante*(PK.st<2?1:2),EZO='cubic-bezier(.16,1,.3,1)';
+function pkSlots(id,n){$(id).innerHTML='<div class="pslot"></div>'.repeat(n)}
+let potV=0,potA=0;
+function potSet(v,now){const from=potV;potV=v;cancelAnimationFrame(potA);if(now){$('#pkPot').textContent=fmt(v);return}const t0=performance.now(),D=750*sp();
+ const f=t=>{const k=Math.min(1,(t-t0)/D),e=1-(1-k)**3;$('#pkPot').textContent=fmt(from+(v-from)*e);if(k<1)potA=requestAnimationFrame(f)};potA=requestAnimationFrame(f);
+ $('.pkpot').animate([{transform:'scale(1)'},{transform:'scale(1.14)'},{transform:'scale(1)'}],{duration:520*sp(),easing:'cubic-bezier(.34,1.56,.64,1)'})}
+function pkClear(){pkSlots('#pkD',2);pkSlots('#pkP',2);pkSlots('#pkB',5);const da=$('#pkDa');da.textContent='';da.className='pkda';$('#pkDv').textContent='Croupier';$('#pkDv').className='tag';$('#pkPv').textContent='Toi';$('#pkPv').className='tag';potSet(0,true)}
+function pkTo(slot,c,up){const e=document.createElement('div');e.className='pc';
+ e.innerHTML=`<div class="pci"><div class="card${c.s===1||c.s===2?' red':''}"><b>${RK[c.r-2]}</b><i>${SU[c.s]}</i><b class="br">${RK[c.r-2]}</b></div><div class="card back"></div></div>`;
+ c.el=e;slot.append(e);sCard();const A=$('.pkshoe').getBoundingClientRect(),B=slot.getBoundingClientRect();
+ e.animate([{transform:`translate(${A.left-B.left}px,${A.top-B.top}px) rotate(-75deg) scale(.7)`,opacity:0},{opacity:1,offset:.12},{transform:'none',opacity:1}],{duration:850*sp(),easing:EZO});
+ if(up)setTimeout(()=>pkFlip(c),600*sp())}
+function pkFlip(c,slow){if(!c.el)return;c.el.querySelector('.pci').style.transitionDuration=(slow?1.1:.75)*sp()+'s';c.el.classList.add('up');tone(520,.07,'triangle',.03)}
+async function pkChip(from,to,amt){const g=$('#g-poker'),G=g.getBoundingClientRect(),a=$(from).getBoundingClientRect(),b=$(to).getBoundingClientRect(),n=Math.max(2,Math.min(6,Math.round(1+Math.log2(amt/PK.ante+1)*1.6)));
+ for(let i=0;i<n;i++){const c=document.createElement('div');c.className='pkchip';g.append(c);
+  const x0=a.left+a.width/2-G.left+(Math.random()-.5)*26,y0=a.top+a.height/2-G.top,x1=b.left+b.width/2-G.left+(Math.random()-.5)*12,y1=b.top+b.height/2-G.top;
+  c.animate([{transform:`translate(${x0}px,${y0}px) scale(.5)`,opacity:0},{transform:`translate(${(x0+x1)/2}px,${Math.min(y0,y1)-36}px) scale(1.15)`,opacity:1,offset:.5},{transform:`translate(${x1}px,${y1}px) scale(.85)`,opacity:.2}],
+   {duration:720*sp(),delay:i*75*sp(),easing:'cubic-bezier(.45,0,.2,1)',fill:'both'}).onfinish=()=>c.remove();
+  setTimeout(()=>tone(1600+i*110,.035,'triangle',.02),(i*75+650)*sp())}
+ await pw(700+n*75)}
+function pkBan(t,cls='',D=1500){const e=$('#pkSt');e.className='pkst '+cls;e.textContent=t;e.getAnimations().forEach(x=>x.cancel());
+ e.animate([{opacity:0,transform:'translate(-50%,-50%) scale(.6)',letterSpacing:'.7em',filter:'blur(8px)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',letterSpacing:'.25em',filter:'blur(0)',offset:.28},{opacity:1,transform:'translate(-50%,-50%) scale(1.03)',offset:.78},{opacity:0,transform:'translate(-50%,-50%) scale(1.1)',filter:'blur(4px)'}],
+  {duration:D*sp(),easing:'cubic-bezier(.22,1,.36,1)',fill:'both'})}
+function pkSay(t,k=''){const e=$('#pkDa');e.textContent=t;e.className='pkda'+(t?' on '+k:'');if(t)e.animate([{transform:'scale(.4)',opacity:0},{transform:'scale(1)',opacity:1}],{duration:480*sp(),easing:'cubic-bezier(.34,1.56,.64,1)'})}
+function pkLab(){$('#pkPv').textContent=PK.b.length?hName(best([...PK.p,...PK.b])):PK.p[0].r===PK.p[1].r?'Paire':'Carte haute'}
+function dStr(){const d=PK.d,b=PK.b;let s;
+ if(!b.length)s=d[0].r===d[1].r?.55+d[0].r/40:(d[0].r+d[1].r-4)/48+(d[0].s===d[1].s?.05:0);
+ else{const all=[...d,...b],cat=Math.floor(best(all)/15**5),cnt={};b.forEach(c=>cnt[c.r]=(cnt[c.r]||0)+1);const v=Object.values(cnt).sort((x,y)=>y-x);
+  const bc=b.length>=5?Math.floor(best(b)/15**5):v[0]>=3?3:v[0]===2?(v[1]===2?2:1):0;
+  s=cat>bc?[0,.5,.72,.82,.86,.9,.95,.98,1][cat]:.18;
+  if(cat===1&&bc===0){const m={};all.forEach(c=>m[c.r]=(m[c.r]||0)+1);const pr=+Object.keys(m).find(r=>m[r]===2);if(pr>=Math.max(...b.map(c=>c.r)))s=.62}}
+ return Math.min(1,s+Math.random()*.15)}
+function pkR(){const a=PK.ph==='act',f=PK.ph==='face',x=PK.ante?pkBs():0;
+ $('#pkDeal').disabled=!(PK.ph==='idle'||PK.ph==='end');$('#pkChk').disabled=!(a||f);$('#pkBet').disabled=!a||bal<x;$('#pkFold').disabled=!f;
+ $('#pkChk').innerHTML=f?`Suivre ${fmt(PK.dBet)} <kbd>C</kbd>`:'Checker <kbd>C</kbd>';$('#pkBet').innerHTML=`Miser${a?' '+fmt(x):''} <kbd>R</kbd>`}
+async function pkDeal(){if(!(PK.ph==='idle'||PK.ph==='end'))return;const b=getBet();if(!b)return;setBal(-b);addXp(b);
+ Object.assign(PK,{ante:b,inv:b,pot:0,st:0,dBet:0,p:[],d:[],b:[],ph:'anim',dk:deck(1)});busy.poker=true;lockBet();pkR();
+ const old=pkAll('#g-poker .pc');if(old.length){old.forEach((e,i)=>e.animate([{opacity:1},{transform:'translateY(-28px) scale(.9)',opacity:0}],{duration:400*sp(),delay:i*30*sp(),easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'}));await pw(430+old.length*30)}
+ pkClear();pkChip('#pkDv','.pkpot',b);await pkChip('#pkPv','.pkpot',b);potSet(PK.pot=2*b);
+ const ps=pkAll('#pkP .pslot'),ds=pkAll('#pkD .pslot');
+ for(let i=0;i<2;i++){let c=PK.dk.pop();PK.p.push(c);pkTo(ps[i],c);await pw(340);c=PK.dk.pop();PK.d.push(c);pkTo(ds[i],c);await pw(340)}
+ await pw(650);for(const c of PK.p){pkFlip(c);await pw(230)}await pw(650);pkLab();PK.ph='act';pkR()}
+async function pkChk(){
+ if(PK.ph==='act'){PK.ph='anim';pkR();await pw(650);const s=dStr(),x=pkBs(),p=s>.6?.75:s>.42?.35:.14;
+  if(Math.random()<p&&bal>=x){PK.dBet=x;pkSay('Mise '+fmt(x),'bet');await pkChip('#pkDa','.pkpot',x);potSet(PK.pot+=x);PK.ph='face';pkR()}
+  else{pkSay('Check');await pw(750);pkNext()}}
+ else if(PK.ph==='face'){const x=PK.dBet;if(bal<x)return bad('Solde insuffisant');PK.ph='anim';pkR();setBal(-x);addXp(x);PK.inv+=x;await pkChip('#pkPv','.pkpot',x);potSet(PK.pot+=x);PK.dBet=0;await pw(350);pkNext()}}
+async function pkBet(){if(PK.ph!=='act')return;const x=pkBs();if(bal<x)return bad('Solde insuffisant');PK.ph='anim';pkR();setBal(-x);addXp(x);PK.inv+=x;
+ await pkChip('#pkPv','.pkpot',x);potSet(PK.pot+=x);await pw(750);const s=dStr(),fp=s<.3?(PK.st===3?.5:.33):s<.45?.12:0;
+ if(Math.random()<fp){pkSay('Se couche','fold');await pw(1000);return pkEnd('fold')}
+ pkSay('Suit');await pkChip('#pkDa','.pkpot',x);potSet(PK.pot+=x);await pw(450);pkNext()}
+function pkFold(){if(PK.ph!=='face')return;PK.ph='anim';pkR();PK.p.forEach(c=>c.el&&c.el.classList.add('lo'));pkEnd('me')}
+async function pkNext(){PK.st++;pkSay('');
+ if(PK.st===1){pkBan('FLOP');await pw(550);const sl=pkAll('#pkB .pslot');for(let i=0;i<3;i++){const c=PK.dk.pop();PK.b.push(c);pkTo(sl[i],c);await pw(270)}await pw(700);for(let i=0;i<3;i++){pkFlip(PK.b[i]);await pw(190)}await pw(800)}
+ else if(PK.st<4){pkBan(PK.st===2?'TURN':'RIVER');await pw(650);const c=PK.dk.pop();PK.b.push(c);pkTo(pkAll('#pkB .pslot')[PK.st+1],c);await pw(750);pkFlip(c,PK.st===3);await pw(PK.st===3?1200:850)}
+ else return pkShow();
+ pkLab();PK.ph='act';pkR()}
+async function pkShow(){PK.ph='anim';pkR();pkBan('ABATTAGE','',1300);await pw(1100);for(const c of PK.d){pkFlip(c,1);await pw(550)}await pw(900);
+ const P=[...PK.p,...PK.b],D=[...PK.d,...PK.b];PK.ps=best(P);PK.ds=best(D);$('#pkDv').textContent='Croupier · '+hName(PK.ds);
+ const r=PK.ps>PK.ds?'w':PK.ps===PK.ds?'p':'l',w5=best5(r==='l'?D:P);[...PK.p,...PK.d,...PK.b].forEach(c=>c.el&&c.el.classList.add(w5.includes(c)?'hi':'lo'));
+ await pw(500);pkEnd(r)}
+async function pkEnd(r){const inv=PK.inv,pot=PK.pot,win=r==='w'||r==='fold',pay=win?pot:r==='p'?inv:0;
+ const pv=$('#pkPv');pv.className='tag '+(win?'w':r==='p'?'p':'l');pv.textContent=(PK.b.length&&r!=='me'?hName(best([...PK.p,...PK.b]))+' · ':'')+{w:'Gagné',fold:'Le croupier se couche',p:'Égalité',l:'Perdu',me:'Couché'}[r];
+ pkBan(win?'GAGNÉ +'+fmt(pay-inv):r==='p'?'ÉGALITÉ':r==='me'?'COUCHÉ':'PERDU',win?'w':r==='p'?'':'l',2600);
+ if(pot){await pkChip('.pkpot',win||r==='p'?'#pkPv':'#pkDv',pot);potSet(0)}
+ settle('Poker'+(r==='w'?' · '+hName(PK.ps):''),inv,pay);
+ if(win){PK.ph='wheel';pkR();await pw(1500);openWheel()}else{PK.ph='end';busy.poker=false;lockBet();pkR()}}
+$('#pkDeal').onclick=pkDeal;$('#pkChk').onclick=pkChk;$('#pkBet').onclick=pkBet;$('#pkFold').onclick=pkFold;
 // wheel
 const WS=[.5,2,1,5,.5,3,1,10,.5,2,1,25],WC=['#1e9e57','#2f6fd6','#8b1d24','#c8932b','#1e9e57','#6b3fa0','#8b1d24','#e5484d','#1e9e57','#2f6fd6','#8b1d24','#f2c14e'];
 const wc=$('#wc'),wx=wc.getContext('2d');let wRot=0,spinning=false;
@@ -745,7 +828,7 @@ function wDraw(){const R=300,n=WS.length,a=2*Math.PI/n;wx.clearRect(0,0,600,600)
  for(let i=0;i<n;i++){const c=-Math.PI/2+wRot+i*a+a/2;wx.beginPath();wx.arc(Math.cos(c)*(R-11),Math.sin(c)*(R-11),5,0,7);wx.fillStyle='#ffe9a8';wx.fill()}
  wx.beginPath();wx.arc(0,0,46,0,7);wx.fillStyle='#0f1f18';wx.fill();wx.lineWidth=5;wx.strokeStyle='#f2c14e';wx.stroke();wx.fillStyle='#f2c14e';wx.font='800 22px Cinzel';wx.textAlign='center';wx.textBaseline='middle';wx.fillText('LC',0,2);wx.restore()}
 function openWheel(){$('#wh').textContent='Roue de la victoire — bonus sur ton ante de '+fmt(PK.ante);$('#spin').textContent='Tourner la roue';$('#spin').disabled=false;$('#spin').dataset.done='';$('#wheel').classList.add('on');wDraw()}
-$('#spin').onclick=()=>{if(spinning)return;if($('#spin').dataset.done){$('#wheel').classList.remove('on');PK.ph='bet';busy.poker=false;lockBet();pkR();return}
+$('#spin').onclick=()=>{if(spinning)return;if($('#spin').dataset.done){$('#wheel').classList.remove('on');PK.ph='end';busy.poker=false;lockBet();pkR();return}
  spinning=true;$('#spin').disabled=true;const n=WS.length,a=2*Math.PI/n,i=Math.random()*n|0,from=wRot,to=2*Math.PI*(Math.ceil(from/(2*Math.PI))+6)-i*a+(Math.random()-.5)*a*.6,t0=performance.now(),D=5200*sp();let lastSeg=-1;
  const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**4;wRot=from+(to-from)*e;const sg=Math.floor(wRot/a);if(sg!==lastSeg){lastSeg=sg;tone(1200,.025,'square',.02)}wDraw();
   if(k<1)return requestAnimationFrame(f);spinning=false;const m=WS[i],g=Math.round(PK.ante*m*100)/100;setBal(g);log('Roue ×'+m,0,g);sWin();if(m>=5)confetti();
@@ -910,7 +993,7 @@ $('#shGrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
 addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;const k=e.key.toLowerCase();
  if(k===' '||k==='enter'){e.preventDefault();({blackjack:bjDeal,roulette:rlSpin,slots:slSpin,plinko:plDrop,dice:dRoll,hilo:()=>HL.on?hlCash():hlStart(),crash:crGo,mines:mnGo,poker:()=>PK.ph==='wheel'?$('#spin').click():pkDeal()})[game]()}
  if(game==='blackjack'){if(k==='h')bjHit();if(k==='s')bjStand();if(k==='d')bjDouble();if(k==='p')bjSplit()}
- if(game==='poker'){if(k==='c')pkCall();if(k==='f')pkFold()}
+ if(game==='poker'){if(k==='c')pkChk();if(k==='r')pkBet();if(k==='f')pkFold()}
  if(game==='hilo'){if(e.key==='ArrowUp'){e.preventDefault();hlGuess('hi')}if(e.key==='ArrowDown'){e.preventDefault();hlGuess('lo')}if(k==='p')hlSkip()}});
 // init
 // ---------- COMPTE ----------
@@ -1144,7 +1227,7 @@ async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https:/
  firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser)}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
 if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete('v');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(st.get('lf_updDone',0)){st.set('lf_updDone',0);setTimeout(()=>toast('✨ Site mis à jour !','w'),600)}}
-renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();sRender();dUpd();hlR();bjR();crHist();mnR();pkR();wDraw();
+renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();sRender();dUpd();hlR();bjR();crHist();mnR();pkClear();pkR();wDraw();
 const start=()=>{const h=location.hash.slice(1);show(busy[h]!==undefined?h:'blackjack')};addEventListener('hashchange',start);start();
 }
 </script>
