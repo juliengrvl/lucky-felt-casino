@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261208141939">
+<meta name="lf-version" content="20261208184334">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1110,12 +1110,12 @@ function bjHostM(){const G=MT.G,n=sNow();
   G.ph='done';G.dl=n+6500;hostW()}}
 const bjCard=()=>{if(MT.shoe.length<20)MT.shoe=deck(6);return MT.shoe.pop()};
 function bjDealM(){const G=MT.G,ks=Object.keys(G.st).sort();if(MT.shoe.length<60)MT.shoe=deck(6);ks.forEach(k=>G.st[k].c=[bjCard()]);G.d=[bjCard()];ks.forEach(k=>G.st[k].c.push(bjCard()));MT.hc=bjCard();G.d.push({x:1});
- ks.forEach(k=>G.st[k].s=bv(G.st[k].c)===21?'bj':'play');G.ph='play';bjNext()}
-function bjNext(){const G=MT.G,k=Object.keys(G.st).sort().find(k=>G.st[k].s==='play');if(k){G.cur=k;G.dl=sNow()+TURN}else{G.cur=null;G.ph='dealer';G.d[1]=MT.hc||bjCard();G.dl=sNow()+1200}hostW()}
+ ks.forEach(k=>G.st[k].s=bv(G.st[k].c)===21?'bj':'play');G.ph='play';bjNextM()}
+function bjNextM(){const G=MT.G,k=Object.keys(G.st).sort().find(k=>G.st[k].s==='play');if(k){G.cur=k;G.dl=sNow()+TURN}else{G.cur=null;G.ph='dealer';G.d[1]=MT.hc||bjCard();G.dl=sNow()+1200}hostW()}
 function bjPlay(k,a,v){const G=MT.G,s=G.st[k];if(G.ph!=='play'||G.cur!==k||!s||s.s!=='play')return;
  if(a==='hit'){s.c.push(bjCard());const x=bv(s.c);if(x>21)s.s='bust';else if(x===21)s.s='stand';else{G.dl=sNow()+TURN;return hostW()}}
  else if(a==='stand')s.s='stand';
- else if(a==='dbl'){if(s.c.length!==2||!(v>=s.b))return;s.b*=2;s.c.push(bjCard());s.s=bv(s.c)>21?'bust':'dbl'}else return;bjNext()}
+ else if(a==='dbl'){if(s.c.length!==2||!(v>=s.b))return;s.b*=2;s.c.push(bjCard());s.s=bv(s.c)>21?'bust':'dbl'}else return;bjNextM()}
 function bjActM(k,a,uid){const G=MT.G,T=TBL[MT.tid];
  if(a.a==='bet'&&G.ph==='bet'){const v=Math.round(a.v*100)/100,old=(G.st[k]&&G.st[k].b)||0,seat=MT.seats[k.slice(1)];if(!(v>=T.min&&v<=T.max)||v>a.bal+old+.001||!seat)return;
   G.st[k]={u:uid,n:seat.n,c:[],b:v,s:'wait'};if(!G.dl)G.dl=sNow()+12000;return hostW()}
