@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="lf-version" content="20261208095828">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Casino Hold'em avec une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -195,6 +196,7 @@ a.btn{display:grid;place-items:center;border-radius:10px;text-decoration:none;fo
 #supIn{flex:1;resize:none;font:inherit;padding:8px 10px;border-radius:10px;background:#08140f;color:inherit;border:1px solid #ffffff22}
 #supDot:not(:empty),#msN:not(:empty){display:inline-block;margin-left:5px;min-width:16px;padding:0 4px;border-radius:99px;background:#ff4d6d;color:#fff;font-size:10px;line-height:16px;font-weight:800}
 #bonus{position:relative}#bonus .bcd{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);font-size:9px;font-weight:800;line-height:1;padding:2px 4px;border-radius:99px;background:#0b1a14;color:var(--mut);border:1px solid var(--line);white-space:nowrap}#bonus:disabled{opacity:.55}#bonus.ready{animation:bpulse 1.4s ease-in-out infinite}@keyframes bpulse{50%{box-shadow:0 0 0 4px #f2c14e55,0 0 16px #f2c14e}}
+#updBar{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:10000;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:16px;background:#0b1a14f5;border:1px solid var(--gold);box-shadow:0 8px 30px #000b;font-size:13px;max-width:96vw}#updBar small{display:block;opacity:.7;font-size:11px}#updBar button{min-height:34px;padding:0 12px;flex:none}#updBar button.gold{background:linear-gradient(180deg,#ffd970,#c8932b);color:#2a1a00;font-weight:800}
 .ptag{font-size:11px;font-weight:800;color:#2a1a00;background:var(--gold);border-radius:99px;padding:1px 8px}
 /* poker */
 .board{display:flex;gap:4px}.board .card{margin-left:0}
@@ -913,6 +915,17 @@ addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.t
 // init
 // ---------- COMPTE ----------
 const anyBusy=()=>Object.values(busy).some(Boolean);
+// ---------- MISE À JOUR AUTOMATIQUE ----------
+const LF_VER=(document.querySelector('meta[name=lf-version]')||{}).content||'dev';let updVer=null,updI=0,updN=8;
+async function checkUpd(){if(updVer||!/^https?:$/.test(location.protocol)||LF_VER==='dev')return;try{const r=await fetch(location.pathname+'?vc='+Date.now(),{cache:'no-store'});if(!r.ok)return;const m=(await r.text()).match(/<meta name="lf-version" content="([^"]+)"/);if(m&&m[1]!==LF_VER&&m[1]!=='dev'){updVer=m[1];updShow()}}catch(e){}}
+const updIdle=()=>!anyBusy()&&!document.querySelector('.ov.on')&&!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'');
+function updGo(){st.set('lf_updDone',1);st.set('lf_updTried',updVer);try{pushNow()}catch(e){}setTimeout(()=>location.replace(location.pathname+'?v='+encodeURIComponent(updVer)+location.hash),250)}
+function updShow(){let b=document.getElementById('updBar');if(!b){b=document.createElement('div');b.id='updBar';document.body.appendChild(b)}
+ const auto=st.get('lf_updTried','')!==updVer;updN=8;
+ b.onclick=e=>{const t=e.target.closest('button')?.dataset.u;if(t==='go')updGo();else if(t==='later'){clearInterval(updI);b.remove();setTimeout(updShow,10*60e3)}};
+ const draw=()=>{const idle=updIdle();b.innerHTML=`<span>🔄 <b>Nouvelle version du site</b><small>${!auto?'Clique pour mettre à jour':idle?'Mise à jour automatique dans '+updN+' s':'Elle s\'installera à la fin de ta partie'}</small></span><button data-u="go" class="gold">Mettre à jour</button><button data-u="later" aria-label="Plus tard">✕</button>`;return idle};
+ clearInterval(updI);draw();updI=setInterval(()=>{const idle=draw();if(!auto)return;if(idle){if(--updN<=0){clearInterval(updI);updGo()}}else updN=8},1000)}
+setTimeout(checkUpd,8000);setInterval(checkUpd,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkUpd()});
 function openOv(id){$(id).classList.add('on')}
 document.querySelectorAll('.ov:not(#banOv)').forEach(o=>o.addEventListener('click',e=>{if(e.target===o||e.target.closest('[data-close]'))o.classList.remove('on')}));
 addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.on:not(#banOv)').forEach(o=>o.classList.remove('on'))});
@@ -1130,6 +1143,7 @@ const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.s
 async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
  firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser)}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
+if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete('v');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(st.get('lf_updDone',0)){st.set('lf_updDone',0);setTimeout(()=>toast('✨ Site mis à jour !','w'),600)}}
 renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();sRender();dUpd();hlR();bjR();crHist();mnR();pkR();wDraw();
 const start=()=>{const h=location.hash.slice(1);show(busy[h]!==undefined?h:'blackjack')};addEventListener('hashchange',start);start();
 }
