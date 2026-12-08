@@ -966,11 +966,13 @@ function admList(){const q=$('#aSearch').value.trim().toLowerCase(),all=Object.v
  $('#aSum').textContent=`${all.length} comptes · ${fmt(all.reduce((t,u)=>t+(Number(u.bal)||0),0))} jetons en circulation · ${Object.keys(aBans).length} banni(s)`;
  const rows=Object.entries(aUsers).sort((a,b)=>aVal(b[1],aSort)-aVal(a[1],aSort)).map((r,i)=>[...r,i+1]).filter(([id,u])=>!q||String(u.n).toLowerCase().includes(q)||String(u.e||'').toLowerCase().includes(q));
  $('#aList').innerHTML=rows.map(([id,u,rk])=>`<button class="arow ${id===aSel?'sel':''}" data-id="${esc(id)}" style="grid-template-columns:26px 36px 1fr auto"><span class="rk">${rk}</span>${avH(u.n,u.c,u.p)}<span>${esc(u.n)}${aAdmins[id]?' 🛡️':''}${aBans[id]?' <span class="bad">· banni</span>':''}<small>${esc(u.e||'')} · Niv. ${L_(Number(u.xp)||0)}</small></span><b>${aLab(u,aSort)}</b></button>`).join('')||'<div class="sec">Aucun joueur</div>';admDetail()}
-function admDetail(){const u=aUsers[aSel];if(!u){$('#aDetail').innerHTML='';return}const me=aSel===(user&&user.uid);
+async function dOwn(){const id=aSel,el=$('#dOwn');if(!el||!id)return;try{const o=(await fb.db.ref('owned/'+id).get()).val()||{};if(aSel!==id||!$('#dOwn'))return;const l=PREM.filter(k=>o[k]).map(k=>SHI[k].n);$('#dOwn').innerHTML='Premium possédés : '+(l.length?'<b style="color:var(--gold)">'+l.map(esc).join(', ')+'</b>':'aucun')}catch(e){$('#dOwn').innerHTML='<span class="bad">Premium : accès refusé — les règles Firebase (partie « owned ») ne sont pas publiées</span>'}}
+function admDetail(){const u=aUsers[aSel];if(!u){$('#aDetail').innerHTML='';return}setTimeout(dOwn,0);const me=aSel===(user&&user.uid);
  $('#aDetail').innerHTML=`<div class="adet"><b style="font-size:17px">${esc(u.n)}</b><span class="sec" style="margin:0">Solde <b style="color:var(--gold)">${fmt(Number(u.bal)||0)}</b> · Niv. ${L_(Number(u.xp)||0)} · ${Number(u.stats&&u.stats.n)||0} parties · meilleur gain +${fmt(Number(u.stats&&u.stats.best)||0)}<br>${esc(u.e||'')}</span>
  <div class="qchips"><button data-a="q" data-v="100">+100</button><button data-a="q" data-v="1000">+1 000</button><button data-a="q" data-v="10000">+10 000</button><button data-a="q" data-v="100000">+100 000</button><button data-a="q" data-v="-1000">-1 000</button><button data-a="zero">Mettre à 0</button></div>
  <div class="row"><input id="dAmt" type="number" placeholder="Montant" style="flex:1.6" aria-label="Montant"><button data-a="add">Donner</button><button data-a="sub">Retirer</button><button data-a="set">Fixer</button></div>
  <div class="row"><input id="dName" placeholder="Nouveau pseudo" maxlength="30" aria-label="Nouveau pseudo"><button data-a="name" style="flex:.5">Renommer</button></div>
+ <div class="sec" id="dOwn" style="margin:0">Premium possédés : …</div>
  <div class="row"><select id="dItem" aria-label="Article premium" style="flex:1.4">${SHOP.filter(i=>i.eur).map(i=>`<option value="${i.id}">${esc(i.n)} (${i.eur})</option>`).join('')}</select><button data-a="give">Offrir</button><button data-a="take">Retirer</button></div>
  <div class="row"><button data-a="giveall" class="gold">🎁 Offrir tous les premium</button><button data-a="takeall">Tout retirer</button></div>
  <div class="row"><button data-a="reset">Réinitialiser</button><button data-a="unrank">Retirer du classement</button></div>
@@ -978,20 +980,21 @@ function admDetail(){const u=aUsers[aSel];if(!u){$('#aDetail').innerHTML='';retu
  <div class="msg" id="dMsg"></div></div>`}
 $('#aList').onclick=e=>{const r=e.target.closest('.arow');if(r){aSel=r.dataset.id;admList()}};
 $('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!aSel)return;const id=aSel,G=(k,v)=>fb.db.ref('grants/'+id).push({k,v:v===undefined?null:v,t:now_()});
+ const M=(t,ok)=>{msg('#dMsg',t,ok);toast(t,ok?'w':'')};
  const amt=Math.round(Number($('#dAmt')?.value)||0);
  const opt=(f)=>{if(aUsers[id]){aUsers[id].bal=Math.max(0,f(Number(aUsers[id].bal)||0));admList()}};
- try{if(a==='q'){const v=Number(e.target.closest('button').dataset.v);await G('add',v);opt(b=>b+v);msg('#dMsg',(v>0?'+':'')+fmt(v)+' envoyé',1);return}
-  if(a==='zero'){await G('set',0);opt(()=>0);msg('#dMsg','Solde mis à 0',1);return}
-  if(a==='add'||a==='sub'){opt(b=>b+(a==='add'?amt:-amt));if(amt<=0)return msg('#dMsg','Entre un montant');await G('add',a==='add'?amt:-amt);msg('#dMsg',(a==='add'?'+':'-')+fmt(amt)+' envoyé (immédiat s\'il est en ligne, sinon à sa prochaine connexion)',1)}
-  else if(a==='set'){if(amt<0||$('#dAmt').value==='')return msg('#dMsg','Entre un montant');await G('set',amt);opt(()=>amt);msg('#dMsg','Solde fixé à '+fmt(amt),1)}
-  else if(a==='name'){const n=$('#dName').value.trim();if(n.length<2)return msg('#dMsg','2 caractères minimum');await G('name',n);msg('#dMsg','Renommé en '+n,1)}
-  else if(a==='reset'){await G('reset',true);msg('#dMsg','Réinitialisation envoyée',1)}
-  else if(a==='unrank'){await fb.db.ref('scores/'+id).remove();msg('#dMsg','Retiré du classement',1)}
-  else if(a==='ban'){if(aBans[id]){await fb.db.ref('bans/'+id).remove();delete aBans[id]}else{await fb.db.ref('bans/'+id).set({t:now_()});await fb.db.ref('scores/'+id).remove();aBans[id]=1}admList();msg('#dMsg',aBans[id]?'Joueur banni':'Joueur débanni',1)}
-  else if(a==='giveall'||a==='takeall'){const all=Object.fromEntries(PREM.map(k=>[k,true]));const r=fb.db.ref('owned/'+id);a==='giveall'?await r.update(all):await r.remove();msg('#dMsg',a==='giveall'?'Tous les articles premium offerts':'Tous les articles premium retirés',1)}
-  else if(a==='give'||a==='take'){const it=$('#dItem').value,r=fb.db.ref('owned/'+id+'/'+it);a==='give'?await r.set(true):await r.remove();if(a==='give')fb.db.ref('orders/'+id+'/'+it).remove().catch(()=>{});msg('#dMsg',(a==='give'?'Article offert : ':'Article retiré : ')+SHI[it].n,1)}
+ try{if(a==='q'){const v=Number(e.target.closest('button').dataset.v);await G('add',v);opt(b=>b+v);M((v>0?'+':'')+fmt(v)+' envoyé',1);return}
+  if(a==='zero'){await G('set',0);opt(()=>0);M('Solde mis à 0',1);return}
+  if(a==='add'||a==='sub'){opt(b=>b+(a==='add'?amt:-amt));if(amt<=0)return M('Entre un montant');await G('add',a==='add'?amt:-amt);M((a==='add'?'+':'-')+fmt(amt)+' envoyé (immédiat s\'il est en ligne, sinon à sa prochaine connexion)',1)}
+  else if(a==='set'){if(amt<0||$('#dAmt').value==='')return M('Entre un montant');await G('set',amt);opt(()=>amt);M('Solde fixé à '+fmt(amt),1)}
+  else if(a==='name'){const n=$('#dName').value.trim();if(n.length<2)return M('2 caractères minimum');await G('name',n);M('Renommé en '+n,1)}
+  else if(a==='reset'){await G('reset',true);M('Réinitialisation envoyée',1)}
+  else if(a==='unrank'){await fb.db.ref('scores/'+id).remove();M('Retiré du classement',1)}
+  else if(a==='ban'){if(aBans[id]){await fb.db.ref('bans/'+id).remove();delete aBans[id]}else{await fb.db.ref('bans/'+id).set({t:now_()});await fb.db.ref('scores/'+id).remove();aBans[id]=1}admList();M(aBans[id]?'Joueur banni':'Joueur débanni',1)}
+  else if(a==='giveall'||a==='takeall'){const all=Object.fromEntries(PREM.map(k=>[k,true]));const r=fb.db.ref('owned/'+id);a==='giveall'?await r.update(all):await r.remove();M(a==='giveall'?'Tous les articles premium offerts':'Tous les articles premium retirés',1);dOwn()}
+  else if(a==='give'||a==='take'){const it=$('#dItem').value,r=fb.db.ref('owned/'+id+'/'+it);a==='give'?await r.set(true):await r.remove();if(a==='give')fb.db.ref('orders/'+id+'/'+it).remove().catch(()=>{});M((a==='give'?'Article offert : ':'Article retiré : ')+SHI[it].n,1);dOwn()}
   else if(a==='admin'){if(aAdmins[id]){await fb.db.ref('admins/'+id).remove();delete aAdmins[id]}else{await fb.db.ref('admins/'+id).set(true);aAdmins[id]=true}admList()}}
- catch(x){console.warn(x);msg('#dMsg','Refusé par Firebase — vérifie les règles')}};
+ catch(x){console.warn(x);M('Refusé par Firebase — vérifie les règles')}};
 $('#aSearch').oninput=admList;$('#aRefresh').onclick=admLoad;
 async function kLoad(){try{const d=(await fb.db.ref('codes').get()).val()||{};
  $('#kList').innerHTML=Object.entries(d).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([c,k])=>`<div class="krow"><span><b>${esc(c)}</b> ${k.on?'':'<span class="bad">· désactivé</span>'}<small>+${fmt(Number(k.v)||0)} jetons · ${k.uses||0}${k.max>0?' / '+k.max:''} utilisations</small></span><button data-k="${esc(c)}" data-o="copy">Copier</button><button data-k="${esc(c)}" data-o="tog">${k.on?'Désactiver':'Activer'}</button><button data-k="${esc(c)}" data-o="del" class="danger">Suppr.</button></div>`).join('')||'<div class="sec">Aucun code pour l\'instant</div>'}
