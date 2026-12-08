@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261208184334">
+<meta name="lf-version" content="20261208185348">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1012,20 +1012,20 @@ function shPrev(i){if(i.cat==='frame')return avH(pname,pcol,pphoto,i.id).replace
 function shR(){if(!$('#shGrid'))return;const items=SHOP.filter(i=>i.cat===shCat);
  $('#shInfo').textContent=shCat==='title'?'Un titre affiché sous ton pseudo, visible par tout le monde':shCat==='felt'||shCat==='back'?'Visible par toi sur toutes les tables':'Visible par tout le monde dans le classement';
  const cur=eqv(shCat),pl=(window.LF_PAY||{}).p_pack,allOwn=PACKI.every(owns);
- const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b> <span class="ptag" style="background:#ff4d6d;color:#fff">-35 %</span><small style="display:block"><s style="opacity:.6">15,43 €</s> · Les ${PACKI.length} premium d'origine d'un coup</small></span>${isAdmin?'':!user?'<button disabled>Connecte-toi</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__p_pack'))}">Payer 9,99 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
+ const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b> <span class="ptag" style="background:#ff4d6d;color:#fff">-35 %</span><small style="display:block"><s style="opacity:.6">15,43 €</s> · Les ${PACKI.length} premium d'origine d'un coup</small></span>${isAdmin?'':!user?'<button class="gold" data-login="1" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap">Se connecter</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__p_pack'))}">Payer 9,99 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
  const tpv=tryId&&SHI[tryId]&&SHI[tryId].cat===shCat&&(shCat==='felt'||shCat==='back')?`<div class="tprev"><div class="card back"></div><div class="card back"></div><small>👁 Aperçu sur la table : ${esc(SHI[tryId].n)}</small></div>`:'';
  $('#shGrid').innerHTML=tpv+packH+`<div class="it ${cur?'':'eq'}"><div class="pv">${shCat==='frame'?avH(pname,pcol,pphoto,'').replace('class="av','style="width:46px;height:46px;font-size:18px" class="av'):'<small>Aucun</small>'}</div><b>Par défaut</b><small>Gratuit</small><button ${cur?'':'disabled'} data-eq="">${cur?'Équiper':'Équipé'}</button></div>`+
  items.map(i=>{const o=owns(i.id),on=eqv(shCat)===i.id;let btn;
   if(o)btn=`<button class="${on?'':'gold'}" data-eq="${i.id}" ${on?'disabled':''}>${on?'Équipé ✓':'Équiper'}</button>`;
   else if(i.eur&&isAdmin)btn=`<button class="gold" data-adm="${i.id}">🛡️ Débloquer (admin)</button>`;
-  else if(i.eur){const l=(window.LF_PAY||{})[i.id];btn=!user?'<button disabled>Connecte-toi</button>':l&&/^https:\/\//.test(l)?`<a class="btn gold" target="_blank" rel="noopener" data-pay="${i.id}" href="${esc(l+(l.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__'+i.id))}">Payer ${i.eur}<span class="paysub"> Apple Pay · Carte</span></a>`:'<button disabled>🔜 Arrive bientôt</button>'}
+  else if(i.eur){const l=(window.LF_PAY||{})[i.id];btn=!user?'<button data-login="1">Se connecter</button>':l&&/^https:\/\//.test(l)?`<a class="btn gold" target="_blank" rel="noopener" data-pay="${i.id}" href="${esc(l+(l.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__'+i.id))}">Payer ${i.eur}<span class="paysub"> Apple Pay · Carte</span></a>`:'<button disabled>🔜 Arrive bientôt</button>'}
   else btn=`<button class="gold" data-buy="${i.id}" ${bal<i.c?'disabled':''}>${fmt(i.c)} jetons</button>`;
   const tr=o?'':`<button class="tryb${tryId===i.id?' on':''}" data-try="${i.id}">${tryId===i.id?'✕ Arrêter l\'aperçu':'👁 Essayer'}</button>`;
   return `<div class="it ${on?'eq':''} ${i.eur?'prem':''} ${tryId===i.id?'trying':''}"><div class="pv">${shPrev(i)}</div><b>${esc(i.n)}</b><small>${o?'Possédé':i.eur?(soon(i.id)?'<span class="ptag" style="background:#4af0ff;color:#002a30">Bientôt</span>':'<span class="ptag">Premium</span>'):'Jetons'}</small>${btn}${tr}</div>`}).join('')+
  (items.some(i=>i.eur&&!owns(i.id))&&user?`<div class="sec" style="grid-column:1/-1">Paiement sécurisé par Stripe (Apple Pay, Google Pay, carte). L'article est activé dès que le paiement est vérifié — ton identifiant est joint automatiquement.</div>`:'')}
 $('#shCat').onclick=e=>{const b=e.target.closest('button');if(!b)return;shCat=b.dataset.c;$('#shCat').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));shR()};
 $('#shGrid').addEventListener('click',e=>{const a=e.target.closest('a[data-pay]');if(a&&user&&fb)fb.db.ref('orders/'+user.uid+'/'+a.dataset.pay).set({t:now_(),n:pname.slice(0,30)}).catch(()=>{})});
-$('#shGrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+$('#shGrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.login){openLogin();return}
  if(b.dataset.try){tryId===b.dataset.try?tryStop():tryStart(b.dataset.try);return}
  if(b.dataset.adm){if(!isAdmin||!user)return;try{await fb.db.ref('owned/'+user.uid+'/'+b.dataset.adm).set(true)}catch(x){toast('Refusé par Firebase — vérifie les règles')}return}
  if(b.dataset.buy){const i=SHI[b.dataset.buy];if(!i||owns(i.id))return;if(anyBusy())return toast('Termine la partie en cours');if(bal<i.c)return toast('Pas assez de jetons');
