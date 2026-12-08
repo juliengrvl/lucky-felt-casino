@@ -10,7 +10,8 @@ const ITEMS = {
   p_pack: 999, p_b_vip: 299, p_f_diamond: 199, p_n_rainbow: 149,
   p_t_gold: 199, p_k_holo: 99, p_ti_roi: 299, p_ti_reine: 299,
   p_f_galaxy: 249, p_f_royal: 299, p_n_goldsh: 199, p_n_glitch: 199, p_b_fire: 99, p_b_crown: 199,
-  p_ti_boss: 249, p_ti_legende: 299, p_t_galaxy: 249, p_t_neon: 199, p_k_gold: 149, p_k_galaxy: 149
+  p_ti_boss: 249, p_ti_legende: 299, p_t_galaxy: 249, p_t_neon: 199, p_k_gold: 149, p_k_galaxy: 149,
+  p_ti_parrain: 249, p_ti_hr: 299
 };
 const PACK = ["p_b_vip", "p_f_diamond", "p_n_rainbow", "p_t_gold", "p_k_holo", "p_ti_roi", "p_ti_reine"];
 
