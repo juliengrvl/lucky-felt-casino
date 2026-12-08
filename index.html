@@ -193,6 +193,7 @@ a.btn{display:grid;place-items:center;border-radius:10px;text-decoration:none;fo
 .chat .empty{margin:auto;opacity:.6;font-size:13px;text-align:center}
 #supIn{flex:1;resize:none;font:inherit;padding:8px 10px;border-radius:10px;background:#08140f;color:inherit;border:1px solid #ffffff22}
 #supDot:not(:empty),#msN:not(:empty){display:inline-block;margin-left:5px;min-width:16px;padding:0 4px;border-radius:99px;background:#ff4d6d;color:#fff;font-size:10px;line-height:16px;font-weight:800}
+#bonus{position:relative}#bonus .bcd{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);font-size:9px;font-weight:800;line-height:1;padding:2px 4px;border-radius:99px;background:#0b1a14;color:var(--mut);border:1px solid var(--line);white-space:nowrap}#bonus:disabled{opacity:.55}#bonus.ready{animation:bpulse 1.4s ease-in-out infinite}@keyframes bpulse{50%{box-shadow:0 0 0 4px #f2c14e55,0 0 16px #f2c14e}}
 .ptag{font-size:11px;font-weight:800;color:#2a1a00;background:var(--gold);border-radius:99px;padding:1px 8px}
 /* poker */
 .board{display:flex;gap:4px}.board .card{margin-left:0}
@@ -608,7 +609,7 @@ const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 let pid=(profiles[pname]&&profiles[pname].id)||newId(),pushT=0;
 function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,photo:pphoto,inv,eq,t:Date.now()};st.set('lf_profiles',profiles);if(user){clearTimeout(pushT);pushT=setTimeout(pushNow,2000)}}
 async function pushNow(){if(!user||!fb)return;clearTimeout(pushT);const now=firebase.database.ServerValue.TIMESTAMP,u=user.uid;
- try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,p:pphoto||null,inv,eq,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,t:now}),
+ try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,p:pphoto||null,inv,eq,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,bt:st.get('lf_bonus',0),t:now}),
   fb.db.ref('scores/'+u).set({n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,...(pphoto?{p:pphoto}:{}),...(eqv('frame')?{f:eqv('frame')}:{}),...(eqv('name')?{nc:eqv('name')}:{}),...(eqv('badge')?{bd:eqv('badge')}:{}),...(eqv('title')?{ti:eqv('title')}:{}),t:now})])}catch(e){console.warn(e)}}
 addEventListener('pagehide',()=>{pushNow()});
 function savePrefs(){st.set('lf_prefs',prefs);document.body.classList.toggle('fast',prefs.fast)}
@@ -626,18 +627,20 @@ function addXp(n){const before=lvl();xp+=n;st.set('lf_xp',xp);const L=lvl();if(L
 function log(name,stake,pay){hist.unshift([name,Math.round((pay-stake)*100)/100]);hist=hist.slice(0,7);st.set('lf_hist',hist);stats.n++;if(pay-stake>stats.best)stats.best=Math.round((pay-stake)*100)/100;st.set('lf_stats',stats);saveProf();renderHist()}
 function renderHist(){$('#hist').innerHTML='<div class="lab" style="background:none;padding:0"><span>Dernières parties</span></div>'+hist.map(h=>`<div><span>${h[0]}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join('');$('#stat').textContent=`· ${stats.n} parties · meilleur gain +${fmt(stats.best)}`}
 function settle(name,stake,pay,quiet){if(pay>0)setBal(pay);log(name,stake,pay);if(quiet&&pay<stake*4)return;if(pay>stake){sWin();toast('+'+fmt(pay-stake)+' jetons','w');if(pay>=stake*5)confetti()}else if(pay<stake)sLose()}
-function getBet(){const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0)){bad('Mise invalide');return 0}if(prefs.limit>0&&b>prefs.limit){bad('Limite de mise : '+fmt(prefs.limit)+' (Paramètres)');return 0}if(b>bal){bad(bal<1?'Solde vide — prends ton bonus 🎁':'Solde insuffisant');return 0}return b}
+function getBet(){const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0)){bad('Mise invalide');return 0}if(prefs.limit>0&&b>prefs.limit){bad('Limite de mise : '+fmt(prefs.limit)+' (Paramètres)');return 0}if(b>bal){bad(bal<1?'Solde vide — récupère ton cadeau 🎁 (1 000 jetons toutes les heures)':'Solde insuffisant');return 0}return b}
 function bad(t){toast(t);const e=$('#bet');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
 function lockBet(){const l=Object.values(busy).some(Boolean);['#bet','#half','#dbl','#max'].forEach(s=>$(s).disabled=l);document.querySelectorAll('.chips button').forEach(b=>b.disabled=l)}
 $('#half').onclick=()=>$('#bet').value=Math.max(1,Math.floor(+$('#bet').value/2*100)/100);
 $('#dbl').onclick=()=>$('#bet').value=Math.min(bal,(+$('#bet').value||0)*2)||1;
 $('#max').onclick=()=>$('#bet').value=Math.floor(bal*100)/100;
 let lastChip=0;document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,now=Date.now();$('#bet').value=now-lastChip<1500?(+$('#bet').value||0)+v:v;lastChip=now;tone(700,.05,'square',.03)});
-// bonus: every 4h, or refill when broke
-function bonusReady(){return Date.now()-st.get('lf_bonus',0)>4*3600e3||bal<1}
-function checkBonus(){const b=$('#bonus');b.disabled=!bonusReady();b.title=bonusReady()?'Bonus gratuit disponible':'Prochain bonus dans '+Math.ceil((4*3600e3-(Date.now()-st.get('lf_bonus',0)))/60000)+' min'}
-$('#bonus').onclick=()=>{if(!bonusReady())return;const g=bal<1?1000:250;st.set('lf_bonus',Date.now());setBal(g);toast('Bonus : +'+g+' jetons','w');sWin();checkBonus()};
-setInterval(checkBonus,30000);
+// bonus : 1000 jetons toutes les heures
+const BONUS_MS=3600e3,BONUS_V=1000;
+const bonusLeft=()=>Math.max(0,BONUS_MS-(Date.now()-st.get('lf_bonus',0)));
+function bonusReady(){return bonusLeft()<=0}
+function checkBonus(){const b=$('#bonus'),l=bonusLeft(),m=Math.ceil(l/60000);b.disabled=l>0;b.classList.toggle('ready',l<=0);b.innerHTML=l>0?'🎁<small class="bcd">'+m+' min</small>':'🎁';b.title=l>0?'Prochain cadeau ('+fmt(BONUS_V)+' jetons) dans '+m+' min':'Cadeau disponible : +'+fmt(BONUS_V)+' jetons'}
+$('#bonus').onclick=()=>{if(!bonusReady())return toast('Prochain cadeau dans '+Math.ceil(bonusLeft()/60000)+' min');st.set('lf_bonus',Date.now());setBal(BONUS_V);toast('🎁 Cadeau : +'+fmt(BONUS_V)+' jetons — reviens dans 1 h !','w');sWin();checkBonus();pushNow()};
+setInterval(checkBonus,15000);
 
 // navigation
 function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'})}
@@ -999,7 +1002,7 @@ $('#logF').onsubmit=async e=>{e.preventDefault();if(!fb)return;if(anyBusy())retu
 $('#lGoogle').onclick=async()=>{if(!fb)return;if(anyBusy())return msg('#lMsg','Termine la partie en cours');pendingName=null;try{await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider())}catch(x){aerr(x)}};
 $('#lForgot').onclick=async()=>{const m=$('#lMail').value.trim();if(!m)return msg('#lMsg','Écris ton adresse e-mail au-dessus');try{await fb.auth.sendPasswordResetEmail(m);msg('#lMsg','E-mail de réinitialisation envoyé à '+m,1)}catch(x){aerr(x)}};
 $('#lGuest').onclick=()=>{st.set('lf_guestok',true);$('#logOv').classList.remove('on')};
-function applyState(d){pname=String(d.n||'Joueur').slice(0,30);if(pname.length<1)pname='Joueur';pcol=/^#[0-9a-f]{6}$/i.test(d.c)?d.c:pcol;pphoto=okPh(d.p)?d.p:'';st.set('lf_photo',pphoto);bal=typeof d.bal==='number'?d.bal:1000;xp=Number(d.xp)||0;
+function applyState(d){st.set('lf_bonus',Math.max(st.get('lf_bonus',0),Number(d.bt)||0));pname=String(d.n||'Joueur').slice(0,30);if(pname.length<1)pname='Joueur';pcol=/^#[0-9a-f]{6}$/i.test(d.c)?d.c:pcol;pphoto=okPh(d.p)?d.p:'';st.set('lf_photo',pphoto);bal=typeof d.bal==='number'?d.bal:1000;xp=Number(d.xp)||0;
  stats=Object.assign({best:0,n:0},d.stats||{});hist=Array.isArray(d.hist)?d.hist:[];inv=Array.isArray(d.inv)?d.inv.filter(x=>SHI[x]&&!x.startsWith('p_')):[];eq=Object.assign({},EQ0,d.eq||{});st.set('lf_inv',inv);applyEq();
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);renderBal();lvl();renderHist();renderMe();checkBonus()}
 function restoreGuest(){const g=st.get('lf_guest',null);if(g)applyState(g);st.set('lf_guest',null);st.set('lf_uid',null)}
