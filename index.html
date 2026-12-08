@@ -957,7 +957,7 @@ $('#sDef').onchange=e=>{prefs.def=Math.max(1,+e.target.value||10);savePrefs();$(
 $('#sLim').onchange=e=>{prefs.limit=Math.max(0,+e.target.value||0);savePrefs();msg('#sMsg',prefs.limit?'Limite fixée à '+fmt(prefs.limit):'Limite retirée',1)};
 $('#sBreak').onchange=e=>{prefs.brk=+e.target.value;savePrefs()};
 let resetArm=0;$('#sReset').onclick=()=>{if(anyBusy())return msg('#sMsg','Termine la partie en cours');if(Date.now()-resetArm>4000){resetArm=Date.now();$('#sReset').textContent='Appuie encore pour confirmer';return}
- resetArm=0;$('#sReset').textContent='Réinitialiser mon compte';bal=1000;xp=0;stats={best:0,n:0};hist=[];st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);saveProf();renderBal();lvl();renderHist();renderMe();msg('#sMsg','Compte remis à 1 000 jetons',1)};
+ resetArm=0;$('#sReset').textContent='Réinitialiser mon compte';bal=0;xp=0;stats={best:0,n:0};hist=[];st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);saveProf();renderBal();lvl();renderHist();renderMe();checkBonus();pushNow();msg('#sMsg','Compte réinitialisé : solde, niveau et stats remis à 0. Récupère ton cadeau 🎁 quand il est prêt.',1)};
 let played=0;setInterval(()=>{played++;if(prefs.brk&&played%prefs.brk===0)toast('Tu joues depuis '+played+' min — pense à faire une pause')},60000);
 // codes promo (hachés pour ne pas être lisibles dans le code)
 const CODES={dx6u4i:1000,'1krbrn2':500,cxrbk1:2000,'7cf7yt':5000,sx0cs6:10000};
