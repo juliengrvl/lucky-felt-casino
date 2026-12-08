@@ -95,6 +95,18 @@
         },
         "p": {
           ".validate": "newData.isString() && newData.val().length < 20000 && newData.val().beginsWith('data:image/')"
+        },
+        "f": {
+          ".validate": "newData.isString() && newData.val().length <= 20 && (!newData.val().beginsWith('p_') || root.child('owned').child($uid).child(newData.val()).val() == true)"
+        },
+        "nc": {
+          ".validate": "newData.isString() && newData.val().length <= 20 && (!newData.val().beginsWith('p_') || root.child('owned').child($uid).child(newData.val()).val() == true)"
+        },
+        "bd": {
+          ".validate": "newData.isString() && newData.val().length <= 20 && (!newData.val().beginsWith('p_') || root.child('owned').child($uid).child(newData.val()).val() == true)"
+        },
+        "ti": {
+          ".validate": "newData.isString() && newData.val().length <= 20 && (!newData.val().beginsWith('p_') || root.child('owned').child($uid).child(newData.val()).val() == true)"
         }
       }
     },
@@ -102,6 +114,13 @@
       "$uid": {
         ".write": "auth != null && auth.uid == $uid",
         ".validate": "newData.val() == 'MOT_DE_PASSE_ADMIN'"
+      }
+    },
+    "owned": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid"
       }
     }
   }
