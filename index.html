@@ -183,6 +183,8 @@ a.btn{display:grid;place-items:center;border-radius:10px;text-decoration:none;fo
 .ttl{display:block;font:800 10px/1.2 Sora;letter-spacing:.04em;color:#ffb3c7;text-shadow:0 0 8px #ff4d8a88;margin-top:2px}
 .ttl.pt{background:linear-gradient(90deg,#f2c14e,#fff3c4,#f2c14e,#ff9d2e,#f2c14e);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:ptsh 2.5s linear infinite;font-size:11px}@keyframes ptsh{to{background-position:-200% 0}}
 .paysub{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:1px}
+.tryb{background:transparent!important;border:1px dashed #ffffff33!important;color:var(--mut,#9fb3a8)!important;font-size:12px!important;padding:5px 8px!important;margin-top:4px}.tryb.on{border-color:var(--gold)!important;color:var(--gold)!important}.it.trying{border-color:#4af0ff;box-shadow:0 0 0 1px #4af0ff55}
+#tryBar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:99px;background:#0b1a14f2;border:1px solid var(--gold);box-shadow:0 8px 30px #000a;font-size:13px;max-width:96vw;white-space:nowrap}#tryBar>span{min-width:0;overflow:hidden;text-overflow:ellipsis;flex:1}#tryBar>button{flex:none}#tryBar small{opacity:.6}#tryBar button{padding:6px 12px;border-radius:99px;font-size:12px}#tryBar button[data-tb=shop]{background:linear-gradient(180deg,#ffd970,#c8932b);color:#2a1a00;font-weight:800}
 .ptag{font-size:11px;font-weight:800;color:#2a1a00;background:var(--gold);border-radius:99px;padding:1px 8px}
 /* poker */
 .board{display:flex;gap:4px}.board .card{margin-left:0}
@@ -560,7 +562,15 @@ let inv=st.get('lf_inv',[]),eq=Object.assign({},EQ0,st.get('lf_eq',{})),prem={};
 const owns=id=>id.startsWith('p_')?!!prem[id]:inv.includes(id);
 let premLoaded=false;
 const eqv=k=>{const id=eq[k];return id&&okIt(id,k)&&owns(id)?id:''};
-function applyEq(){for(const k in eq){const id=eq[k];if(!id)continue;if(!okIt(id,k)||(!id.startsWith('p_')&&!owns(id))||(id.startsWith('p_')&&premLoaded&&!owns(id)))eq[k]=''}st.set('lf_eq',eq);document.body.dataset.felt=eqv('felt');document.body.dataset.back=eqv('back')}
+let tryId=null,tryT=0,tryI=0;const eqvT=k=>tryId&&SHI[tryId]&&SHI[tryId].cat===k?tryId:eqv(k);
+function tryStop(){tryId=null;clearInterval(tryI);const b=document.getElementById('tryBar');if(b)b.remove();applyEq();renderMe();shR()}
+function tryStart(id){const i=SHI[id];if(!i)return;tryId=id;clearInterval(tryI);tryT=20;applyEq();renderMe();shR();
+ if(i.cat==='felt'||i.cat==='back')$('#accOv').classList.remove('on');
+ let b=document.getElementById('tryBar');if(!b){b=document.createElement('div');b.id='tryBar';document.body.appendChild(b)}
+ const draw=()=>{b.innerHTML=`<span>👁 Aperçu : <b>${esc(i.n)}</b> <small>${tryT}s</small></span><button data-tb="shop">${i.eur?'Acheter '+i.eur:fmt(i.c)+' jetons'}</button><button data-tb="stop">✕</button>`};draw();
+ b.onclick=e=>{const t=e.target.closest('button')?.dataset.tb;if(t==='stop')tryStop();else if(t==='shop'){const c=i.cat;tryStop();openShop(c)}};
+ tryI=setInterval(()=>{if(--tryT<=0)tryStop();else draw()},1000)}
+function applyEq(){for(const k in eq){const id=eq[k];if(!id)continue;if(!okIt(id,k)||(!id.startsWith('p_')&&!owns(id))||(id.startsWith('p_')&&premLoaded&&!owns(id)))eq[k]=''}st.set('lf_eq',eq);document.body.dataset.felt=eqvT('felt');document.body.dataset.back=eqvT('back')}
 let pphoto=st.get('lf_photo','');if(!okPh(pphoto))pphoto='';
 const COLS=['#c8932b','#e5484d','#2f6fd6','#1e9e57','#6b3fa0','#e07a2f','#2bb3b1','#d6d6d6'];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -853,11 +863,13 @@ function shR(){if(!$('#shGrid'))return;const items=SHOP.filter(i=>i.cat===shCat)
   else if(i.eur&&isAdmin)btn=`<button class="gold" data-adm="${i.id}">🛡️ Débloquer (admin)</button>`;
   else if(i.eur){const l=(window.LF_PAY||{})[i.id];btn=!user?'<button disabled>Connecte-toi</button>':l&&/^https:\/\//.test(l)?`<a class="btn gold" target="_blank" rel="noopener" data-pay="${i.id}" href="${esc(l+(l.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__'+i.id))}">Payer ${i.eur}<span class="paysub"> Apple Pay · Carte</span></a>`:'<button disabled>Bientôt disponible</button>'}
   else btn=`<button class="gold" data-buy="${i.id}" ${bal<i.c?'disabled':''}>${fmt(i.c)} jetons</button>`;
-  return `<div class="it ${on?'eq':''} ${i.eur?'prem':''}"><div class="pv">${shPrev(i)}</div><b>${esc(i.n)}</b><small>${o?'Possédé':i.eur?'<span class="ptag">Premium</span>':'Jetons'}</small>${btn}</div>`}).join('')+
+  const tr=o?'':`<button class="tryb${tryId===i.id?' on':''}" data-try="${i.id}">${tryId===i.id?'✕ Arrêter l\'aperçu':'👁 Essayer'}</button>`;
+  return `<div class="it ${on?'eq':''} ${i.eur?'prem':''} ${tryId===i.id?'trying':''}"><div class="pv">${shPrev(i)}</div><b>${esc(i.n)}</b><small>${o?'Possédé':i.eur?'<span class="ptag">Premium</span>':'Jetons'}</small>${btn}${tr}</div>`}).join('')+
  (items.some(i=>i.eur&&!owns(i.id))&&user?`<div class="sec" style="grid-column:1/-1">Paiement sécurisé par Stripe (Apple Pay, Google Pay, carte). L'article est activé dès que le paiement est vérifié — ton identifiant est joint automatiquement.</div>`:'')}
 $('#shCat').onclick=e=>{const b=e.target.closest('button');if(!b)return;shCat=b.dataset.c;$('#shCat').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));shR()};
 $('#shGrid').addEventListener('click',e=>{const a=e.target.closest('a[data-pay]');if(a&&user&&fb)fb.db.ref('orders/'+user.uid+'/'+a.dataset.pay).set({t:now_(),n:pname.slice(0,30)}).catch(()=>{})});
 $('#shGrid').onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.try){tryId===b.dataset.try?tryStop():tryStart(b.dataset.try);return}
  if(b.dataset.adm){if(!isAdmin||!user)return;try{await fb.db.ref('owned/'+user.uid+'/'+b.dataset.adm).set(true)}catch(x){toast('Refusé par Firebase — vérifie les règles')}return}
  if(b.dataset.buy){const i=SHI[b.dataset.buy];if(!i||owns(i.id))return;if(anyBusy())return toast('Termine la partie en cours');if(bal<i.c)return toast('Pas assez de jetons');
   setBal(-i.c);inv.push(i.id);st.set('lf_inv',inv);eq[i.cat]=i.id;applyEq();saveProf();sWin();toast(i.n+' acheté et équipé !','w');renderMe();shR();return}
@@ -886,14 +898,15 @@ $('#admSet').onclick=async e=>{if(e.target.id==='admOpen'){$('#accOv').classList
  if(e.target.id==='admClaim'&&user&&fb){const pw=$('#admPw').value.trim().toUpperCase();if(!pw)return msg('#sMsg','Entre le mot de passe');e.target.disabled=true;try{await fb.db.ref().update({['adminClaims/'+user.uid]:pw,['admins/'+user.uid]:true});isAdmin=true;shR();$('#admBtn').hidden=false;toast('Tu es maintenant administrateur 🛡️','w');sWin();renderMe()}
   catch(x){console.warn(x);e.target.disabled=false;msg('#sMsg','Mot de passe incorrect');toast('Mot de passe administrateur incorrect');sLose()}}};
 $('#admSet').onkeydown=e=>{if(e.key==='Enter'&&e.target.id==='admPw')$('#admClaim').click()};
-function renderMe(){renderAuth();renderAdmSet();['#accBtn','#accAv','#phPrev'].forEach(s=>setAv($(s),pname,pcol,pphoto,eqv('frame')));$('#accName').innerHTML=nmH(pname,eqv('name'),eqv('badge'),eqv('title'));$('#phDel').disabled=!pphoto;
+function renderMe(){renderAuth();renderAdmSet();['#accBtn','#accAv','#phPrev'].forEach(s=>setAv($(s),pname,pcol,pphoto,eqvT('frame')));$('#accName').innerHTML=nmH(pname,eqvT('name'),eqvT('badge'),eqvT('title'));$('#phDel').disabled=!pphoto;
  $('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';$('#pName').value=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
  $('#pStats').innerHTML=[['Solde',fmt(bal)],['Niveau',L_(xp)],['Parties jouées',stats.n],['Plus gros gain','+'+fmt(stats.best)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
  $('#sSound').setAttribute('aria-pressed',!muted);$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sDef').value=prefs.def;$('#sLim').value=prefs.limit;$('#sBreak').value=prefs.brk;
  $('#cList').innerHTML=usedCodes.length?usedCodes.map(u=>`<div><span>${esc(u.c)}</span><b style="color:var(--grn)">+${fmt(u.v)}</b></div>`).join(''):'<div><span>Aucun code utilisé</span></div>'}
 $('#accBtn').onclick=()=>{renderMe();openOv('#accOv')};
-$('#shopBtn').onclick=()=>{renderMe();openOv('#accOv');$('#accTabs [data-t=shop]').click()};
+function openShop(c){renderMe();openOv('#accOv');$('#accTabs [data-t=shop]').click();if(c){const b=$('#shCat [data-c='+c+']');if(b)b.click()}}
+$('#shopBtn').onclick=()=>openShop();
 tabs('#accTabs',t=>{document.querySelectorAll('#accOv .pane').forEach(p=>p.classList.toggle('on',p.id==='t-'+t));if(t==='shop')shR()});
 $('#phPick').onclick=()=>$('#phIn').click();
 $('#phDel').onclick=()=>{pphoto='';st.set('lf_photo','');saveProf();renderMe();msg('#pMsg','Photo retirée',1)};
