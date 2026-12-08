@@ -472,7 +472,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 // (Paramètres du projet → Vos applications → Application Web → Configuration du SDK)
 // >>> BOUTIQUE : colle ici tes liens de paiement Stripe (Payment Links) pour les articles premium
 window.LF_PAY = {
-  p_pack: "https://buy.stripe.com/14AeVc4IAbkM02A0yZ6Ri00", // Pack Ultime (les 7) — 15,43 €
+  p_pack: "https://buy.stripe.com/00weVcgri60s4iQ0yZ6Ri01", // Pack Ultime (les 7) — 9,99 €
   p_b_vip: "",       // Badge VIP — 2,99 €
   p_f_diamond: "",   // Cadre diamant — 1,99 €
   p_n_rainbow: "",   // Pseudo arc-en-ciel — 1,49 €
@@ -518,7 +518,7 @@ const SHOP=[
  {id:'ti_gros',cat:'title',n:'LE PLUS GROS DES CUCK',c:50000},{id:'ti_grosse',cat:'title',n:'LA PLUS GROSSE DES CUCK',c:50000},
  {id:'p_ti_roi',cat:'title',n:'LE ROI DES CUCK 👑',eur:'2,99 €'},{id:'p_ti_reine',cat:'title',n:'LA REINE DES CUCK 👑',eur:'2,99 €'},
  {id:'k_blue',cat:'back',n:'Dos bleu',c:1500},{id:'k_green',cat:'back',n:'Dos émeraude',c:3000},{id:'k_black',cat:'back',n:'Dos noir et or',c:5000},{id:'p_k_holo',cat:'back',n:'Dos holographique',eur:'0,99 €'}];
-const PACK={id:'p_pack',cat:'pack',n:'Pack Ultime (les 7 premium)',eur:'15,43 €'};
+const PACK={id:'p_pack',cat:'pack',n:'Pack Ultime (les 7 premium)',eur:'9,99 €'};
 const SHI=Object.fromEntries([...SHOP,PACK].map(i=>[i.id,i]));
 const PREM=SHOP.filter(i=>i.eur).map(i=>i.id);
 const okIt=(id,cat)=>typeof id==='string'&&!!SHI[id]&&SHI[id].cat===cat;
@@ -815,7 +815,7 @@ function shPrev(i){if(i.cat==='frame')return avH(pname,pcol,pphoto,i.id).replace
 function shR(){if(!$('#shGrid'))return;const items=SHOP.filter(i=>i.cat===shCat);
  $('#shInfo').textContent=shCat==='title'?'Un titre affiché sous ton pseudo, visible par tout le monde':shCat==='felt'||shCat==='back'?'Visible par toi sur toutes les tables':'Visible par tout le monde dans le classement';
  const cur=eqv(shCat),pl=(window.LF_PAY||{}).p_pack,allOwn=PREM.every(owns);
- const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b><small style="display:block">Les ${PREM.length} articles premium d'un coup</small></span>${isAdmin?'':!user?'<button disabled>Connecte-toi</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid))}">Payer 15,43 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
+ const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b> <span class="ptag" style="background:#ff4d6d;color:#fff">-35 %</span><small style="display:block"><s style="opacity:.6">15,43 €</s> · Les ${PREM.length} articles premium d'un coup</small></span>${isAdmin?'':!user?'<button disabled>Connecte-toi</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid))}">Payer 9,99 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
  $('#shGrid').innerHTML=packH+`<div class="it ${cur?'':'eq'}"><div class="pv">${shCat==='frame'?avH(pname,pcol,pphoto,'').replace('class="av','style="width:46px;height:46px;font-size:18px" class="av'):'<small>Aucun</small>'}</div><b>Par défaut</b><small>Gratuit</small><button ${cur?'':'disabled'} data-eq="">${cur?'Équiper':'Équipé'}</button></div>`+
  items.map(i=>{const o=owns(i.id),on=eqv(shCat)===i.id;let btn;
   if(o)btn=`<button class="${on?'':'gold'}" data-eq="${i.id}" ${on?'disabled':''}>${on?'Équipé ✓':'Équiper'}</button>`;
