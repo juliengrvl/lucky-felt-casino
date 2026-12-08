@@ -146,6 +146,18 @@ input[type=range]{height:28px;padding:0;accent-color:var(--gold);background:none
 .hlhist .card b{font-size:calc(var(--cw)*.3)}
 .hlhist .card.ok{box-shadow:0 0 0 2px var(--grn)}.hlhist .card.ko{box-shadow:0 0 0 2px var(--red)}
 /* cosmetiques */
+/* premium v2 */
+.av.fr-p_f_galaxy{animation:gal 3s linear infinite}@keyframes gal{0%{box-shadow:0 0 0 3px #7b5cff,0 0 14px #b14dff,0 0 26px #4d7bff88}33%{box-shadow:0 0 0 3px #ff4dd8,0 0 14px #7b5cff,0 0 26px #ff4dd888}66%{box-shadow:0 0 0 3px #4dd2ff,0 0 14px #ff4dd8,0 0 26px #4dd2ff88}100%{box-shadow:0 0 0 3px #7b5cff,0 0 14px #b14dff,0 0 26px #4d7bff88}}
+.av.fr-p_f_royal{box-shadow:0 0 0 2px #fff3c4,0 0 0 5px #f2c14e,0 0 0 7px #7a4a00,0 0 20px #f2c14ecc;position:relative;overflow:visible}.av.fr-p_f_royal::after{content:'👑';position:absolute;top:-.95em;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:.75em;filter:drop-shadow(0 1px 2px #0008)}
+.nc-p_n_goldsh{background:linear-gradient(90deg,#c8932b,#fff3c4,#f2c14e,#fff3c4,#c8932b);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:rbt 2s linear infinite;filter:drop-shadow(0 0 4px #f2c14e88)}
+.nc-p_n_glitch{color:#fff!important;text-shadow:2px 0 #ff2a6d,-2px 0 #05d9e8;animation:glt 1.2s steps(2) infinite}@keyframes glt{0%,80%{text-shadow:2px 0 #ff2a6d,-2px 0 #05d9e8}85%{text-shadow:-3px 1px #ff2a6d,3px -1px #05d9e8}90%{text-shadow:3px -1px #ff2a6d,-3px 1px #05d9e8}}
+.bdg.fire{animation:fbd .8s ease-in-out infinite alternate}@keyframes fbd{to{filter:drop-shadow(0 0 4px #ff6d00)}}
+.bdg.crown{filter:drop-shadow(0 0 3px #f2c14e)}
+body[data-felt=p_t_galaxy]{--f1:#2b1a5e;--f2:#120a33;--f3:#05030f}body[data-felt=p_t_galaxy] .stage,.sw-p_t_galaxy{background-image:radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 80%,#cfe3ff,transparent),radial-gradient(1px 1px at 85% 65%,#fff,transparent),radial-gradient(1px 1px at 10% 75%,#ffd6ff,transparent),radial-gradient(ellipse at 30% 40%,#7b3cff55,transparent 60%),radial-gradient(ellipse at 70% 70%,#ff3cc855,transparent 55%),radial-gradient(ellipse at 50% 35%,#2b1a5e,#120a33 45%,#05030f)!important}
+body[data-felt=p_t_neon]{--f1:#0d1b2a;--f2:#08111c;--f3:#03070c}body[data-felt=p_t_neon] .stage{box-shadow:inset 0 0 0 4px #05d9e8,inset 0 0 18px #05d9e8,inset 0 0 0 7px #0b0b14,inset 0 0 0 9px #ff2a6d,inset 0 0 60px #ff2a6d33!important}.sw-p_t_neon{background:#08111c!important;box-shadow:inset 0 0 0 3px #05d9e8,inset 0 0 10px #05d9e8,inset 0 0 0 5px #ff2a6d!important}
+body[data-back=p_k_gold] .card.back,.bk-p_k_gold{background:repeating-linear-gradient(45deg,#f2c14e 0 4px,#c8932b 4px 8px)!important;box-shadow:inset 0 0 0 3px #fff3c4,0 3px 8px #0007!important}
+body[data-back=p_k_galaxy] .card.back,.bk-p_k_galaxy{background:radial-gradient(1px 1px at 25% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),radial-gradient(1px 1px at 40% 85%,#fff,transparent),linear-gradient(160deg,#3b1d8f,#120a33 60%,#5e1a6e)!important}
+
 body[data-felt=t_red]{--f1:#a3283a;--f2:#6e1222;--f3:#3a0812}body[data-felt=t_blue]{--f1:#2a5db8;--f2:#173a80;--f3:#0b1d45}
 body[data-felt=t_purple]{--f1:#7a3cc0;--f2:#4c1f86;--f3:#261047}body[data-felt=t_black]{--f1:#3a3f44;--f2:#1d2023;--f3:#0b0c0d}
 body[data-felt=p_t_gold]{--f1:#2b2410;--f2:#14110a;--f3:#050403}body[data-felt=p_t_gold] .stage{box-shadow:inset 0 0 0 6px #1a1205,inset 0 0 0 9px #f2c14e,inset 0 0 60px #f2c14e33}
@@ -479,7 +491,20 @@ window.LF_PAY = {
   p_t_gold: "https://buy.stripe.com/eVqaEW2AsfB2g1ydlL6Ri05",      // Tapis noir et or — 1,99 €
   p_k_holo: "https://buy.stripe.com/eVqfZgcb24Wo4iQchH6Ri04",      // Dos holographique — 0,99 €
   p_ti_roi: "https://buy.stripe.com/5kQcN4gri2Og5mU3Lb6Ri03",      // Titre LE ROI DES CUCK — 2,99 €
-  p_ti_reine: "https://buy.stripe.com/5kQdR88YQ60s3eMchH6Ri02"     // Titre LA REINE DES CUCK — 2,99 €
+  p_ti_reine: "https://buy.stripe.com/5kQdR88YQ60s3eMchH6Ri02",    // Titre LA REINE DES CUCK — 2,99 €
+  // Nouveaux (à remplir)
+  p_f_galaxy: "",    // Cadre galaxie — 2,49 €
+  p_f_royal: "",     // Cadre royal — 2,99 €
+  p_n_goldsh: "",    // Pseudo or scintillant — 1,99 €
+  p_n_glitch: "",    // Pseudo glitch — 1,99 €
+  p_b_fire: "",      // Badge En feu — 0,99 €
+  p_b_crown: "",     // Badge Couronne — 1,99 €
+  p_ti_boss: "",     // Titre LE BOSS DU CASINO — 2,49 €
+  p_ti_legende: "",  // Titre LÉGENDE DES CUCK — 2,99 €
+  p_t_galaxy: "",    // Tapis galaxie — 2,49 €
+  p_t_neon: "",      // Tapis néon — 1,99 €
+  p_k_gold: "",      // Dos or massif — 1,49 €
+  p_k_galaxy: ""     // Dos galaxie — 1,49 €
 };
 window.LF_FIREBASE = {
   apiKey: "AIzaSyAmq3eZcsYrFxujE3naU3ezQ3uzspzTGUc",
@@ -509,20 +534,26 @@ let isAdmin=false,banned=false;
 const SHOP=[
  {id:'f_silver',cat:'frame',n:'Cadre argent',c:1000},{id:'f_gold',cat:'frame',n:'Cadre or',c:2500},{id:'f_neon',cat:'frame',n:'Cadre néon',c:6000},
  {id:'f_fire',cat:'frame',n:'Cadre flammes',c:15000},{id:'f_rainbow',cat:'frame',n:'Cadre arc-en-ciel',c:30000},{id:'p_f_diamond',cat:'frame',n:'Cadre diamant',eur:'1,99 €'},
+ {id:'p_f_galaxy',cat:'frame',n:'Cadre galaxie',eur:'2,49 €'},{id:'p_f_royal',cat:'frame',n:'Cadre royal 👑',eur:'2,99 €'},
  {id:'n_red',cat:'name',n:'Pseudo rubis',c:1500},{id:'n_blue',cat:'name',n:'Pseudo saphir',c:1500},{id:'n_gold',cat:'name',n:'Pseudo doré',c:4000},
  {id:'n_neon',cat:'name',n:'Pseudo néon',c:9000},{id:'p_n_rainbow',cat:'name',n:'Pseudo arc-en-ciel',eur:'1,49 €'},
+ {id:'p_n_goldsh',cat:'name',n:'Pseudo or scintillant',eur:'1,99 €'},{id:'p_n_glitch',cat:'name',n:'Pseudo glitch',eur:'1,99 €'},
  {id:'b_star',cat:'badge',n:'Étoile',g:'★',c:2500},{id:'b_spade',cat:'badge',n:'As de pique',g:'♠',c:5000},{id:'b_bolt',cat:'badge',n:'Éclair',g:'ϟ',c:10000},
  {id:'b_diamond',cat:'badge',n:'Diamant',g:'♦',c:25000},{id:'p_b_vip',cat:'badge',n:'VIP',g:'♛ VIP',eur:'2,99 €'},
+ {id:'p_b_fire',cat:'badge',n:'En feu',g:'🔥',eur:'0,99 €'},{id:'p_b_crown',cat:'badge',n:'Couronne',g:'👑',eur:'1,99 €'},
  {id:'t_red',cat:'felt',n:'Tapis bordeaux',c:4000},{id:'t_blue',cat:'felt',n:'Tapis bleu royal',c:4000},{id:'t_purple',cat:'felt',n:'Tapis violet',c:6000},
  {id:'t_black',cat:'felt',n:'Tapis noir',c:8000},{id:'p_t_gold',cat:'felt',n:'Tapis noir et or',eur:'1,99 €'},
+ {id:'p_t_galaxy',cat:'felt',n:'Tapis galaxie',eur:'2,49 €'},{id:'p_t_neon',cat:'felt',n:'Tapis néon',eur:'1,99 €'},
  {id:'ti_gros',cat:'title',n:'LE PLUS GROS DES CUCK',c:50000},{id:'ti_grosse',cat:'title',n:'LA PLUS GROSSE DES CUCK',c:50000},
  {id:'p_ti_roi',cat:'title',n:'LE ROI DES CUCK 👑',eur:'2,99 €'},{id:'p_ti_reine',cat:'title',n:'LA REINE DES CUCK 👑',eur:'2,99 €'},
- {id:'k_blue',cat:'back',n:'Dos bleu',c:1500},{id:'k_green',cat:'back',n:'Dos émeraude',c:3000},{id:'k_black',cat:'back',n:'Dos noir et or',c:5000},{id:'p_k_holo',cat:'back',n:'Dos holographique',eur:'0,99 €'}];
+ {id:'p_ti_boss',cat:'title',n:'LE BOSS DU CASINO 💼',eur:'2,49 €'},{id:'p_ti_legende',cat:'title',n:'LÉGENDE DES CUCK ⚡',eur:'2,99 €'},
+ {id:'k_blue',cat:'back',n:'Dos bleu',c:1500},{id:'k_green',cat:'back',n:'Dos émeraude',c:3000},{id:'k_black',cat:'back',n:'Dos noir et or',c:5000},{id:'p_k_holo',cat:'back',n:'Dos holographique',eur:'0,99 €'},
+ {id:'p_k_gold',cat:'back',n:'Dos or massif',eur:'1,49 €'},{id:'p_k_galaxy',cat:'back',n:'Dos galaxie',eur:'1,49 €'}];
 const PACK={id:'p_pack',cat:'pack',n:'Pack Ultime (les 7 premium)',eur:'9,99 €'};
 const SHI=Object.fromEntries([...SHOP,PACK].map(i=>[i.id,i]));
-const PREM=SHOP.filter(i=>i.eur).map(i=>i.id);
+const PREM=SHOP.filter(i=>i.eur).map(i=>i.id),PACKI=['p_b_vip','p_f_diamond','p_n_rainbow','p_t_gold','p_k_holo','p_ti_roi','p_ti_reine'];
 const okIt=(id,cat)=>typeof id==='string'&&!!SHI[id]&&SHI[id].cat===cat;
-const bdgH=id=>okIt(id,'badge')?`<span class="bdg${id==='p_b_vip'?' vip':''}">${SHI[id].g}</span>`:'';
+const bdgH=id=>okIt(id,'badge')?`<span class="bdg${{p_b_vip:' vip',p_b_fire:' fire',p_b_crown:' crown'}[id]||''}">${SHI[id].g}</span>`:'';
 const nmH=(n,nc,bd,ti)=>`<span class="${okIt(nc,'name')?'nc-'+nc:''}">${esc(n)}</span>${bdgH(bd)}${okIt(ti,'title')?`<span class="ttl${ti.startsWith('p_')?' pt':''}">${esc(SHI[ti].n)}</span>`:''}`;
 const EQ0={frame:'',name:'',badge:'',title:'',felt:'',back:''};
 let inv=st.get('lf_inv',[]),eq=Object.assign({},EQ0,st.get('lf_eq',{})),prem={};if(!Array.isArray(inv))inv=[];
@@ -810,12 +841,12 @@ function shPrev(i){if(i.cat==='frame')return avH(pname,pcol,pphoto,i.id).replace
  if(i.cat==='name')return `<span style="font-weight:800;font-size:16px">${nmH(pname.slice(0,12),i.id,'')}</span>`;
  if(i.cat==='title')return `<span style="font-weight:700;font-size:13px">${esc(pname.slice(0,12))}<span class="ttl${i.eur?' pt':''}">${esc(i.n)}</span></span>`;
  if(i.cat==='badge')return `<span style="font-weight:700">${esc(pname.slice(0,10))}${bdgH(i.id)}</span>`;
- if(i.cat==='felt'){const m={t_red:'#a3283a,#3a0812',t_blue:'#2a5db8,#0b1d45',t_purple:'#7a3cc0,#261047',t_black:'#3a3f44,#0b0c0d',p_t_gold:'#2b2410,#050403'}[i.id];return `<span class="sw2" style="background:radial-gradient(circle,${m})${i.id==='p_t_gold'?';box-shadow:inset 0 0 0 3px #f2c14e':''}"></span>`}
- const m={k_blue:'#1d4f8b,#143a6d',k_green:'#11704a,#0b5236',k_black:'#151515,#2a2410'}[i.id];return `<div class="card back${i.id==='p_k_holo'?' holo':''}" style="--cw:38px;margin:0;${m?`background:repeating-linear-gradient(45deg,${m.split(',')[0]} 0 5px,${m.split(',')[1]} 5px 10px)`:''}"></div>`}
+ if(i.cat==='felt'){const m={t_red:'#a3283a,#3a0812',t_blue:'#2a5db8,#0b1d45',t_purple:'#7a3cc0,#261047',t_black:'#3a3f44,#0b0c0d',p_t_gold:'#2b2410,#050403'}[i.id];return `<span class="sw2 sw-${i.id}" style="background:radial-gradient(circle,${m||'#222,#000'})${i.id==='p_t_gold'?';box-shadow:inset 0 0 0 3px #f2c14e':''}"></span>`}
+ const m={k_blue:'#1d4f8b,#143a6d',k_green:'#11704a,#0b5236',k_black:'#151515,#2a2410'}[i.id];return `<div class="card back bk-${i.id}${i.id==='p_k_holo'?' holo':''}" style="--cw:38px;margin:0;${m?`background:repeating-linear-gradient(45deg,${m.split(',')[0]} 0 5px,${m.split(',')[1]} 5px 10px)`:''}"></div>`}
 function shR(){if(!$('#shGrid'))return;const items=SHOP.filter(i=>i.cat===shCat);
  $('#shInfo').textContent=shCat==='title'?'Un titre affiché sous ton pseudo, visible par tout le monde':shCat==='felt'||shCat==='back'?'Visible par toi sur toutes les tables':'Visible par tout le monde dans le classement';
- const cur=eqv(shCat),pl=(window.LF_PAY||{}).p_pack,allOwn=PREM.every(owns);
- const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b> <span class="ptag" style="background:#ff4d6d;color:#fff">-35 %</span><small style="display:block"><s style="opacity:.6">15,43 €</s> · Les ${PREM.length} articles premium d'un coup</small></span>${isAdmin?'':!user?'<button disabled>Connecte-toi</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__p_pack'))}">Payer 9,99 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
+ const cur=eqv(shCat),pl=(window.LF_PAY||{}).p_pack,allOwn=PACKI.every(owns);
+ const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b> <span class="ptag" style="background:#ff4d6d;color:#fff">-35 %</span><small style="display:block"><s style="opacity:.6">15,43 €</s> · Les ${PACKI.length} premium d'origine d'un coup</small></span>${isAdmin?'':!user?'<button disabled>Connecte-toi</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__p_pack'))}">Payer 9,99 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
  $('#shGrid').innerHTML=packH+`<div class="it ${cur?'':'eq'}"><div class="pv">${shCat==='frame'?avH(pname,pcol,pphoto,'').replace('class="av','style="width:46px;height:46px;font-size:18px" class="av'):'<small>Aucun</small>'}</div><b>Par défaut</b><small>Gratuit</small><button ${cur?'':'disabled'} data-eq="">${cur?'Équiper':'Équipé'}</button></div>`+
  items.map(i=>{const o=owns(i.id),on=eqv(shCat)===i.id;let btn;
   if(o)btn=`<button class="${on?'':'gold'}" data-eq="${i.id}" ${on?'disabled':''}>${on?'Équipé ✓':'Équiper'}</button>`;
@@ -1013,7 +1044,7 @@ async function oLoad(){try{aOrd=(await fb.db.ref('orders').get()).val()||{}}catc
  $('#orN').textContent=rows.length?' ('+rows.length+')':'';
  $('#oList').innerHTML=rows.map(r=>`<div class="arow" style="grid-template-columns:1fr auto auto;cursor:default"><span>${esc(r.n)} · <b style="color:var(--gold)">${esc(SHI[r.it].n)}</b> ${SHI[r.it].eur}<small>ID ${esc(r.uid)} · ${r.t?new Date(r.t).toLocaleString('fr-FR'):''}</small></span><button class="gold" data-o="ok" data-u="${esc(r.uid)}" data-i="${r.it}">Activer</button><button data-o="no" data-u="${esc(r.uid)}" data-i="${r.it}">Ignorer</button></div>`).join('')||'<div class="sec">Aucun achat en attente</div>'}
 $('#oList').onclick=async e=>{const b=e.target.closest('button[data-o]');if(!b)return;const {u,i,o}=b.dataset;
- try{if(o==='ok')await (i==='p_pack'?fb.db.ref('owned/'+u).update(Object.fromEntries(PREM.map(k=>[k,true]))):fb.db.ref('owned/'+u+'/'+i).set(true));await fb.db.ref('orders/'+u+'/'+i).remove();msg('#oMsg',o==='ok'?'Activé : '+SHI[i].n:'Achat ignoré',1);oLoad()}catch(x){msg('#oMsg','Refusé par Firebase — vérifie les règles')}};
+ try{if(o==='ok')await (i==='p_pack'?fb.db.ref('owned/'+u).update(Object.fromEntries(PACKI.map(k=>[k,true]))):fb.db.ref('owned/'+u+'/'+i).set(true));await fb.db.ref('orders/'+u+'/'+i).remove();msg('#oMsg',o==='ok'?'Activé : '+SHI[i].n:'Achat ignoré',1);oLoad()}catch(x){msg('#oMsg','Refusé par Firebase — vérifie les règles')}};
 tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else if(t==='or')oLoad();else admLoad()});
 $('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad();oLoad()};
 async function logout(force){if(anyBusy()&&!force)return msg('#pMsg','Termine la partie en cours');if(!banned)await pushNow();try{await fb.auth.signOut()}catch(e){}}
