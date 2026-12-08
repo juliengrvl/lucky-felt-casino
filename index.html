@@ -169,6 +169,8 @@ body[data-back=p_k_holo] .card.back,.holo{background:linear-gradient(135deg,#ff6
 a.btn{display:grid;place-items:center;border-radius:10px;text-decoration:none;font-weight:700}
 .sw2{width:70px;height:46px;border-radius:10px;box-shadow:inset 0 0 0 3px #4a2c12,inset 0 0 0 4px var(--gold2)}
 .ttl{display:block;font:800 10px/1.2 Sora;letter-spacing:.04em;color:#ffb3c7;text-shadow:0 0 8px #ff4d8a88;margin-top:2px}
+.ttl.pt{background:linear-gradient(90deg,#f2c14e,#fff3c4,#f2c14e,#ff9d2e,#f2c14e);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:ptsh 2.5s linear infinite;font-size:11px}@keyframes ptsh{to{background-position:-200% 0}}
+.paysub{display:block;font-size:10px;font-weight:600;opacity:.75;margin-top:1px}
 .ptag{font-size:11px;font-weight:800;color:#2a1a00;background:var(--gold);border-radius:99px;padding:1px 8px}
 /* poker */
 .board{display:flex;gap:4px}.board .card{margin-left:0}
@@ -428,7 +430,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 </div></div>
 <div class="ov" id="admOv"><div class="mod" role="dialog" aria-label="Administration" style="width:min(640px,96vw)">
  <div class="mh"><h3>Administration<small>Pouvoirs sur les joueurs et les codes</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
- <div class="tabs" id="admTabs"><button data-t="pl" class="on">Joueurs</button><button data-t="cd">Codes</button></div>
+ <div class="tabs" id="admTabs"><button data-t="pl" class="on">Joueurs</button><button data-t="cd">Codes</button><button data-t="or">Achats<span id="orN"></span></button></div>
  <div class="mb">
   <div class="pane on" id="a-pl">
    <div class="row"><input id="aSearch" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur"><button id="aRefresh" style="flex:.4">Actualiser</button></div>
@@ -436,6 +438,11 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <div class="sec" id="aSum" style="margin:0"></div>
    <div id="aDetail"></div>
    <div style="display:grid;gap:6px" id="aList"></div>
+  </div>
+  <div class="pane" id="a-or">
+   <div class="sec">Achats en attente. Vérifie dans Stripe (Paiements → « Référence client » = ID du joueur) avant d'activer.</div>
+   <div style="display:grid;gap:6px" id="oList"></div>
+   <div class="msg" id="oMsg"></div>
   </div>
   <div class="pane" id="a-cd">
    <div class="sec">Créer un code</div>
@@ -469,7 +476,9 @@ window.LF_PAY = {
   p_f_diamond: "",   // Cadre diamant — 1,99 €
   p_n_rainbow: "",   // Pseudo arc-en-ciel — 1,49 €
   p_t_gold: "",      // Tapis noir et or — 1,99 €
-  p_k_holo: ""       // Dos holographique — 0,99 €
+  p_k_holo: "",      // Dos holographique — 0,99 €
+  p_ti_roi: "",      // Titre LE ROI DES CUCK — 2,99 €
+  p_ti_reine: ""     // Titre LA REINE DES CUCK — 2,99 €
 };
 window.LF_FIREBASE = {
   apiKey: "AIzaSyAmq3eZcsYrFxujE3naU3ezQ3uzspzTGUc",
@@ -505,11 +514,12 @@ const SHOP=[
  {id:'t_red',cat:'felt',n:'Tapis bordeaux',c:4000},{id:'t_blue',cat:'felt',n:'Tapis bleu royal',c:4000},{id:'t_purple',cat:'felt',n:'Tapis violet',c:6000},
  {id:'t_black',cat:'felt',n:'Tapis noir',c:8000},{id:'p_t_gold',cat:'felt',n:'Tapis noir et or',eur:'1,99 €'},
  {id:'ti_gros',cat:'title',n:'LE PLUS GROS DES CUCK',c:50000},{id:'ti_grosse',cat:'title',n:'LA PLUS GROSSE DES CUCK',c:50000},
+ {id:'p_ti_roi',cat:'title',n:'LE ROI DES CUCK 👑',eur:'2,99 €'},{id:'p_ti_reine',cat:'title',n:'LA REINE DES CUCK 👑',eur:'2,99 €'},
  {id:'k_blue',cat:'back',n:'Dos bleu',c:1500},{id:'k_green',cat:'back',n:'Dos émeraude',c:3000},{id:'k_black',cat:'back',n:'Dos noir et or',c:5000},{id:'p_k_holo',cat:'back',n:'Dos holographique',eur:'0,99 €'}];
 const SHI=Object.fromEntries(SHOP.map(i=>[i.id,i]));
 const okIt=(id,cat)=>typeof id==='string'&&!!SHI[id]&&SHI[id].cat===cat;
 const bdgH=id=>okIt(id,'badge')?`<span class="bdg${id==='p_b_vip'?' vip':''}">${SHI[id].g}</span>`:'';
-const nmH=(n,nc,bd,ti)=>`<span class="${okIt(nc,'name')?'nc-'+nc:''}">${esc(n)}</span>${bdgH(bd)}${okIt(ti,'title')?`<span class="ttl">${esc(SHI[ti].n)}</span>`:''}`;
+const nmH=(n,nc,bd,ti)=>`<span class="${okIt(nc,'name')?'nc-'+nc:''}">${esc(n)}</span>${bdgH(bd)}${okIt(ti,'title')?`<span class="ttl${ti.startsWith('p_')?' pt':''}">${esc(SHI[ti].n)}</span>`:''}`;
 const EQ0={frame:'',name:'',badge:'',title:'',felt:'',back:''};
 let inv=st.get('lf_inv',[]),eq=Object.assign({},EQ0,st.get('lf_eq',{})),prem={};if(!Array.isArray(inv))inv=[];
 const owns=id=>id.startsWith('p_')?!!prem[id]:inv.includes(id);
@@ -794,7 +804,7 @@ $('#hlGo').onclick=()=>HL.on?hlCash():hlStart();$('#hlHi').onclick=()=>hlGuess('
 let shCat='frame';
 function shPrev(i){if(i.cat==='frame')return avH(pname,pcol,pphoto,i.id).replace('class="av','style="width:46px;height:46px;font-size:18px" class="av');
  if(i.cat==='name')return `<span style="font-weight:800;font-size:16px">${nmH(pname.slice(0,12),i.id,'')}</span>`;
- if(i.cat==='title')return `<span style="font-weight:700;font-size:13px">${esc(pname.slice(0,12))}<span class="ttl">${esc(i.n)}</span></span>`;
+ if(i.cat==='title')return `<span style="font-weight:700;font-size:13px">${esc(pname.slice(0,12))}<span class="ttl${i.eur?' pt':''}">${esc(i.n)}</span></span>`;
  if(i.cat==='badge')return `<span style="font-weight:700">${esc(pname.slice(0,10))}${bdgH(i.id)}</span>`;
  if(i.cat==='felt'){const m={t_red:'#a3283a,#3a0812',t_blue:'#2a5db8,#0b1d45',t_purple:'#7a3cc0,#261047',t_black:'#3a3f44,#0b0c0d',p_t_gold:'#2b2410,#050403'}[i.id];return `<span class="sw2" style="background:radial-gradient(circle,${m})${i.id==='p_t_gold'?';box-shadow:inset 0 0 0 3px #f2c14e':''}"></span>`}
  const m={k_blue:'#1d4f8b,#143a6d',k_green:'#11704a,#0b5236',k_black:'#151515,#2a2410'}[i.id];return `<div class="card back${i.id==='p_k_holo'?' holo':''}" style="--cw:38px;margin:0;${m?`background:repeating-linear-gradient(45deg,${m.split(',')[0]} 0 5px,${m.split(',')[1]} 5px 10px)`:''}"></div>`}
@@ -803,15 +813,16 @@ function shR(){if(!$('#shGrid'))return;const items=SHOP.filter(i=>i.cat===shCat)
  const cur=eqv(shCat);$('#shGrid').innerHTML=`<div class="it ${cur?'':'eq'}"><div class="pv">${shCat==='frame'?avH(pname,pcol,pphoto,'').replace('class="av','style="width:46px;height:46px;font-size:18px" class="av'):'<small>Aucun</small>'}</div><b>Par défaut</b><small>Gratuit</small><button ${cur?'':'disabled'} data-eq="">${cur?'Équiper':'Équipé'}</button></div>`+
  items.map(i=>{const o=owns(i.id),on=eqv(shCat)===i.id;let btn;
   if(o)btn=`<button class="${on?'':'gold'}" data-eq="${i.id}" ${on?'disabled':''}>${on?'Équipé ✓':'Équiper'}</button>`;
-  else if(i.eur){const l=(window.LF_PAY||{})[i.id];btn=!user?'<button disabled>Connecte-toi</button>':l&&/^https:\/\//.test(l)?`<a class="btn gold" target="_blank" rel="noopener" href="${esc(l+(l.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid))}">Acheter ${i.eur}</a>`:'<button disabled>Bientôt disponible</button>'}
+  else if(i.eur){const l=(window.LF_PAY||{})[i.id];btn=!user?'<button disabled>Connecte-toi</button>':l&&/^https:\/\//.test(l)?`<a class="btn gold" target="_blank" rel="noopener" data-pay="${i.id}" href="${esc(l+(l.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid))}">Payer ${i.eur}<span class="paysub"> Apple Pay · Carte</span></a>`:'<button disabled>Bientôt disponible</button>'}
   else btn=`<button class="gold" data-buy="${i.id}" ${bal<i.c?'disabled':''}>${fmt(i.c)} jetons</button>`;
   return `<div class="it ${on?'eq':''} ${i.eur?'prem':''}"><div class="pv">${shPrev(i)}</div><b>${esc(i.n)}</b><small>${o?'Possédé':i.eur?'<span class="ptag">Premium</span>':'Jetons'}</small>${btn}</div>`}).join('')+
- (items.some(i=>i.eur&&!owns(i.id))&&user?`<div class="sec" style="grid-column:1/-1">Après un paiement, l'article premium est activé par un administrateur (ton identifiant est joint automatiquement au paiement).</div>`:'')}
+ (items.some(i=>i.eur&&!owns(i.id))&&user?`<div class="sec" style="grid-column:1/-1">Paiement sécurisé par Stripe (Apple Pay, Google Pay, carte). L'article est activé dès que le paiement est vérifié — ton identifiant est joint automatiquement.</div>`:'')}
 $('#shCat').onclick=e=>{const b=e.target.closest('button');if(!b)return;shCat=b.dataset.c;$('#shCat').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));shR()};
+$('#shGrid').addEventListener('click',e=>{const a=e.target.closest('a[data-pay]');if(a&&user&&fb)fb.db.ref('orders/'+user.uid+'/'+a.dataset.pay).set({t:now_(),n:pname.slice(0,30)}).catch(()=>{})});
 $('#shGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.buy){const i=SHI[b.dataset.buy];if(!i||owns(i.id))return;if(anyBusy())return toast('Termine la partie en cours');if(bal<i.c)return toast('Pas assez de jetons');
   setBal(-i.c);inv.push(i.id);st.set('lf_inv',inv);eq[i.cat]=i.id;applyEq();saveProf();sWin();toast(i.n+' acheté et équipé !','w');renderMe();shR();return}
- if(b.dataset.eq!==undefined){const id=b.dataset.eq;if(id&&!owns(id))return;eq[shCat]=id;applyEq();saveProf();tone(800,.06,'triangle',.04);renderMe();shR()}};
+ if(b.dataset.eq!==undefined){const id=b.dataset.eq;if(id&&!owns(id))return;eq[shCat]=id;applyEq();saveProf();pushNow();tone(800,.06,'triangle',.04);renderMe();shR()}};
 // keyboard
 addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;const k=e.key.toLowerCase();
  if(k===' '||k==='enter'){e.preventDefault();({blackjack:bjDeal,roulette:rlSpin,slots:slSpin,plinko:plDrop,dice:dRoll,hilo:()=>HL.on?hlCash():hlStart(),crash:crGo,mines:mnGo,poker:()=>PK.ph==='wheel'?$('#spin').click():pkDeal()})[game]()}
@@ -925,7 +936,7 @@ async function onUser(u){const first=firstAuth;firstAuth=false;
 let isAdmin=false,banned=false;
 function listenAdmin(uid){
  fb.db.ref('admins/'+uid).get().then(s=>{isAdmin=s.val()===true;$('#admBtn').hidden=!isAdmin;renderMe()}).catch(()=>{});
- fb.db.ref('owned/'+uid).on('value',s=>{prem=s.val()||{};premLoaded=true;applyEq();renderMe();shR()},()=>{});
+ fb.db.ref('owned/'+uid).on('value',s=>{const nv=s.val()||{};if(premLoaded)Object.keys(nv).filter(k=>!prem[k]&&SHI[k]).forEach(k=>toast('🎉 '+SHI[k].n+' activé ! Équipe-le dans la Boutique','w'));prem=nv;premLoaded=true;applyEq();renderMe();shR()},()=>{});
  fb.db.ref('bans/'+uid).on('value',s=>{banned=s.exists();$('#banOv').classList.toggle('on',banned)},()=>{});
  fb.db.ref('grants/'+uid).on('child_added',s=>{const g=s.val()||{};
   if(g.k==='add'){const v=Number(g.v)||0;setBal(Math.max(-bal,v));toast((v>=0?'Un admin t\'a donné +':'Un admin t\'a retiré ')+fmt(Math.abs(v))+' jetons',v>=0?'w':'')}
@@ -968,7 +979,7 @@ $('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if
   else if(a==='reset'){await G('reset',true);msg('#dMsg','Réinitialisation envoyée',1)}
   else if(a==='unrank'){await fb.db.ref('scores/'+id).remove();msg('#dMsg','Retiré du classement',1)}
   else if(a==='ban'){if(aBans[id]){await fb.db.ref('bans/'+id).remove();delete aBans[id]}else{await fb.db.ref('bans/'+id).set({t:now_()});await fb.db.ref('scores/'+id).remove();aBans[id]=1}admList();msg('#dMsg',aBans[id]?'Joueur banni':'Joueur débanni',1)}
-  else if(a==='give'||a==='take'){const it=$('#dItem').value,r=fb.db.ref('owned/'+id+'/'+it);a==='give'?await r.set(true):await r.remove();msg('#dMsg',(a==='give'?'Article offert : ':'Article retiré : ')+SHI[it].n,1)}
+  else if(a==='give'||a==='take'){const it=$('#dItem').value,r=fb.db.ref('owned/'+id+'/'+it);a==='give'?await r.set(true):await r.remove();if(a==='give')fb.db.ref('orders/'+id+'/'+it).remove().catch(()=>{});msg('#dMsg',(a==='give'?'Article offert : ':'Article retiré : ')+SHI[it].n,1)}
   else if(a==='admin'){if(aAdmins[id]){await fb.db.ref('admins/'+id).remove();delete aAdmins[id]}else{await fb.db.ref('admins/'+id).set(true);aAdmins[id]=true}admList()}}
  catch(x){console.warn(x);msg('#dMsg','Refusé par Firebase — vérifie les règles')}};
 $('#aSearch').oninput=admList;$('#aRefresh').onclick=admLoad;
@@ -983,14 +994,21 @@ $('#kRand').onclick=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';$('#kName').
 $('#kPre').onclick=e=>{const b=e.target.closest('button');if(b)$('#kVal').value=b.dataset.v};
 $('#kList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o==='copy'){navigator.clipboard.writeText(b.dataset.k).then(()=>toast('Code '+b.dataset.k+' copié'),()=>toast('Copie impossible'));return}const r=fb.db.ref('codes/'+b.dataset.k);
  try{if(b.dataset.o==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer';return}await r.remove()}else{const on=(await r.child('on').get()).val();await r.child('on').set(!on)}kLoad()}catch(x){msg('#kMsg','Refusé par Firebase')}};
-tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else admLoad()});
-$('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad()};
+let aOrd={};
+async function oLoad(){try{aOrd=(await fb.db.ref('orders').get()).val()||{}}catch(e){aOrd={};$('#oList').innerHTML='<div class="sec bad">Accès refusé — vérifie que les règles Firebase sont à jour.</div>';return}
+ const rows=[];for(const [uid,o] of Object.entries(aOrd))for(const [it,v] of Object.entries(o||{}))if(SHI[it])rows.push({uid,it,n:(v&&v.n)||uid,t:(v&&v.t)||0});rows.sort((a,b)=>b.t-a.t);
+ $('#orN').textContent=rows.length?' ('+rows.length+')':'';
+ $('#oList').innerHTML=rows.map(r=>`<div class="arow" style="grid-template-columns:1fr auto auto;cursor:default"><span>${esc(r.n)} · <b style="color:var(--gold)">${esc(SHI[r.it].n)}</b> ${SHI[r.it].eur}<small>ID ${esc(r.uid)} · ${r.t?new Date(r.t).toLocaleString('fr-FR'):''}</small></span><button class="gold" data-o="ok" data-u="${esc(r.uid)}" data-i="${r.it}">Activer</button><button data-o="no" data-u="${esc(r.uid)}" data-i="${r.it}">Ignorer</button></div>`).join('')||'<div class="sec">Aucun achat en attente</div>'}
+$('#oList').onclick=async e=>{const b=e.target.closest('button[data-o]');if(!b)return;const {u,i,o}=b.dataset;
+ try{if(o==='ok')await fb.db.ref('owned/'+u+'/'+i).set(true);await fb.db.ref('orders/'+u+'/'+i).remove();msg('#oMsg',o==='ok'?'Activé : '+SHI[i].n:'Achat ignoré',1);oLoad()}catch(x){msg('#oMsg','Refusé par Firebase — vérifie les règles')}};
+tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else if(t==='or')oLoad();else admLoad()});
+$('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad();oLoad()};
 async function logout(force){if(anyBusy()&&!force)return msg('#pMsg','Termine la partie en cours');if(!banned)await pushNow();try{await fb.auth.signOut()}catch(e){}}
 const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.append(t)});
 async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
  firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser)}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
-renderBal();lvl();renderHist();checkBonus();rBoard();rHist();rDraw();sRender();dUpd();hlR();bjR();crHist();mnR();pkR();wDraw();
+renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();sRender();dUpd();hlR();bjR();crHist();mnR();pkR();wDraw();
 const start=()=>{const h=location.hash.slice(1);show(busy[h]!==undefined?h:'blackjack')};addEventListener('hashchange',start);start();
 }
 </script>
