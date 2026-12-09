@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261209151521">
+<meta name="lf-version" content="20261209153801">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -149,19 +149,49 @@ input[type=range]{height:28px;padding:0;accent-color:var(--gold);background:none
 .rc i{position:absolute;right:-4px;top:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:99px;background:radial-gradient(circle,#ffd970 55%,#a66b00 57%);color:#2a1a00;font:800 10px/20px Sora;font-style:normal;box-shadow:0 2px 3px #0008;z-index:3}
 /* slots */
 #g-slots{gap:8px}
-.slot{background:linear-gradient(180deg,#5a1218,#2c070a);border-radius:22px;padding:10px 14px 12px;box-shadow:0 0 0 3px var(--gold2),0 10px 30px #000a,inset 0 2px 0 #ff9a9a55;display:grid;gap:8px;width:min(94cqw,74cqh*1.32)}
-@container (max-width:560px){.slot{width:min(94cqw,57cqh*1.32);padding:8px 10px 10px}}
-.sltop{font:800 clamp(18px,5cqh,34px) Cinzel,serif;color:var(--gold);text-align:center;text-shadow:0 0 12px #f2c14e88}
-.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:#1a0406;padding:6px;border-radius:14px;box-shadow:inset 0 0 0 2px #000}
-.reel{display:grid;grid-template-rows:repeat(3,1fr);background:linear-gradient(180deg,#d9d2c3,#fff 30%,#fff 70%,#d9d2c3);border-radius:8px;overflow:hidden}
-.sc{aspect-ratio:1.32;display:grid;place-items:center;border-bottom:1px solid #0001;transition:background .2s}
-.sc svg{width:62%;height:78%}
-.reel.spin .sc svg{filter:blur(2px);transform:translateY(8%)}
-.sc.win{background:#ffe9a8;box-shadow:inset 0 0 0 3px var(--gold2);animation:pop .4s 2}
-.slwin{text-align:center;font-weight:700;color:#ffd9d9;min-height:22px;font-size:clamp(13px,2.6cqh,18px)}
-.slwin.w{color:var(--gold);font-size:18px}
-.pay{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:12px;color:#ffffffcc;max-width:560px}
-.pay span{display:inline-flex;align-items:center;gap:3px}.pay svg{width:18px;height:18px}@container (max-height:380px){#slPay{display:none}}
+.slot{position:relative;background:radial-gradient(120% 80% at 50% 0,#7a1820,#3a080c 60%,#22050a);border-radius:24px;padding:10px 14px 12px;box-shadow:0 0 0 3px var(--gold2),0 0 0 7px #2a0508,0 0 0 9px #c8932b88,0 14px 40px #000c,inset 0 2px 0 #ff9a9a55;display:grid;gap:7px;width:min(96cqw,calc((100cqh - 170px)*1.85),860px)}
+.slhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
+.sltop{font:800 clamp(16px,4.4cqh,32px)/1 Cinzel,serif;color:var(--gold);text-align:center;text-shadow:0 0 14px #f2c14e88;white-space:nowrap}.sltop small{display:block;font:700 .38em Sora;letter-spacing:.5em;color:#ffd9a0;text-shadow:none;margin-top:3px}
+.sljp{justify-self:end;text-align:center;background:linear-gradient(#1a0306,#320a0e);border:1px solid #f2c14e88;border-radius:10px;padding:3px 10px;box-shadow:inset 0 0 12px #000}
+.sljp small{display:block;font:800 9px Sora;letter-spacing:.2em;color:#ffb3b3}.sljp b{font:800 clamp(13px,2.6cqh,19px) Sora;color:#ffd970;text-shadow:0 0 10px #ffb30088;font-variant-numeric:tabular-nums}
+.slbulbs{height:9px;border-radius:9px;background:radial-gradient(circle,#ffe08a 2.2px,#ffe08a00 3.6px) 0 50%/13px 9px repeat-x,#1a0306;animation:bulb 1.2s steps(2) infinite;opacity:.85}
+.slot.won .slbulbs{animation-duration:.25s;filter:drop-shadow(0 0 4px #ffd970)}
+.slot.fsm{background:radial-gradient(120% 80% at 50% 0,#4b1f8a,#1e0a40 60%,#12062a)}
+@keyframes bulb{to{background-position:13px 50%,0 0}}
+.slfs{justify-self:center;font:800 13px Sora;letter-spacing:.06em;color:#1a0a2e;background:linear-gradient(90deg,#ffd970,#fff2b0,#ffd970);padding:4px 14px;border-radius:99px;box-shadow:0 0 18px #ffd97088;animation:pop .5s}
+.reels{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:linear-gradient(#0d0203,#1a0406);padding:6px;border-radius:14px;box-shadow:inset 0 0 0 2px #000,inset 0 6px 14px #000}
+.reel{position:relative;aspect-ratio:1/2.5;overflow:hidden;border-radius:8px;background:linear-gradient(180deg,#b9b1a2,#fffdf7 22%,#fff 50%,#fffdf7 78%,#b9b1a2)}
+.reel::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0006,#0000 18%,#0000 82%,#0006);border-radius:8px}
+.reel.tease{box-shadow:0 0 0 3px #ffd970,0 0 22px #ffd970;animation:tease .35s infinite alternate}@keyframes tease{to{box-shadow:0 0 0 3px #fff2b0,0 0 34px #ffb300}}
+.strip{position:absolute;inset:0;display:flex;flex-direction:column;will-change:transform}
+.strip.mv .sc svg{filter:blur(1.6px)}
+.sc{flex:0 0 33.3333%;display:grid;place-items:center;border-bottom:1px solid #0000000d;position:relative}
+.sc svg{width:74%;height:74%;transition:transform .2s}
+.sc.win{animation:slw .6s ease-in-out 3 alternate}.sc.win::before{content:'';position:absolute;inset:3px;border-radius:8px;box-shadow:inset 0 0 0 3px var(--lc,#f2c14e),0 0 12px var(--lc,#f2c14e);background:#ffe9a855}
+.sc.dim svg{opacity:.35;filter:grayscale(.6)}
+@keyframes slw{to{transform:scale(1.08)}}
+.sllines{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none;z-index:3;overflow:visible}
+.sllines polyline{fill:none;stroke-width:5;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 3px #000)}
+.slbig{position:absolute;inset:0;z-index:6;display:grid;place-content:center;text-align:center;background:radial-gradient(circle,#000b,#0008 70%);border-radius:14px;cursor:pointer;overflow:hidden}
+.slbig h4{margin:0;font:900 clamp(26px,9cqh,64px)/1 Cinzel,serif;background:linear-gradient(#fff6c8,#ffd970 45%,#c8932b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #6a3d00) drop-shadow(0 0 18px #ffb300);animation:bigin .6s cubic-bezier(.2,1.6,.4,1)}
+.slbig b{font:800 clamp(22px,6cqh,44px) Sora;color:#fff;text-shadow:0 0 14px #ffd970;font-variant-numeric:tabular-nums}.slbig small{color:#ffffffaa;font-size:11px;margin-top:6px}
+@keyframes bigin{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+.coin{position:absolute;top:-30px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6c8,#ffd970 40%,#a66b00);box-shadow:inset 0 0 0 2px #c8932b;animation:coin linear forwards}
+@keyframes coin{to{transform:translateY(130cqh) rotate(720deg)}}
+.slwin{text-align:center;font-weight:700;color:#ffd9d9;min-height:24px;font-size:clamp(13px,2.6cqh,18px);font-variant-numeric:tabular-nums}
+.slwin.w{color:var(--gold);font-size:clamp(15px,3cqh,20px);text-shadow:0 0 10px #f2c14e66}
+.slinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#ffffffaa}.slinfo button{padding:4px 10px;font-size:12px}
+.slpt{display:grid;gap:6px}.slpt .r{display:grid;grid-template-columns:44px repeat(3,1fr);align-items:center;gap:6px;background:#ffffff08;border-radius:10px;padding:4px 8px}
+.slpt .r svg{width:38px;height:38px;background:#fff;border-radius:8px;padding:3px}.slpt .r span{text-align:center;font-size:12px}.slpt .r span b{display:block;color:var(--gold);font-size:14px}
+.slpt .h{font-size:11px;color:var(--mut);background:none}
+.sllg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.sllg div{display:grid;justify-items:center;gap:2px;font-size:10px;color:var(--mut)}.sllg svg{width:100%;max-width:70px;background:#0d0203;border-radius:4px}
+.slctl{display:flex;gap:6px}.slctl select{flex:1}.slctl button{flex:1}
+#slTurbo[aria-pressed=true]{background:#3a2a00;color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+#slSpin.fsb{background:linear-gradient(#d39bff,#7b2cc4);color:#fff;box-shadow:0 0 16px #c77dff88}
+.rc.sp::after{content:'';position:absolute;inset:0;margin:auto;width:5px;height:5px;border-radius:50%;background:#ffffff66;box-shadow:0 0 0 1px #0005;pointer-events:none}.rc.sp:hover::after{display:none}
+@media (pointer:coarse){.rc.sp{--t:16px}}
+@container (max-height:400px){.slbulbs,.slinfo,.sltop small{display:none}.slot{gap:4px;padding:6px 8px 8px;width:min(96cqw,calc((100cqh - 96px)*1.9))}.slwin{min-height:18px;font-size:13px}.sltop{font-size:17px}.sljp b{font-size:12px}}
+@container (max-width:560px){.slot{padding:8px 8px 10px;border-radius:18px}.reels{gap:3px;padding:4px}.sljp{padding:2px 6px}.slhead{grid-template-columns:auto 1fr auto}}
 /* plinko */
 #g-plinko{justify-content:flex-start;padding:6px}
 /* des */
@@ -369,6 +399,8 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 <symbol id="s-star" viewBox="0 0 40 40"><path d="M20 3l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#ffb300" stroke="#e65100" stroke-width="1.5"/></symbol>
 <symbol id="s-bell" viewBox="0 0 40 40"><path d="M20 5c7 0 11 6 11 14v7l4 5H5l4-5v-7c0-8 4-14 11-14z" fill="#fbc02d" stroke="#a66b00" stroke-width="1.5"/><circle cx="20" cy="34" r="3.5" fill="#a66b00"/><path d="M14 12c1-2 3-3 5-3" stroke="#fff9" stroke-width="2" fill="none"/></symbol>
 <symbol id="s-bar" viewBox="0 0 40 40"><rect x="3" y="12" width="34" height="16" rx="3" fill="#1a1a1a" stroke="#f2c14e" stroke-width="2"/><text x="20" y="25" font-family="Sora,sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#f2c14e">BAR</text></symbol>
+<symbol id="s-wild" viewBox="0 0 40 40"><defs><linearGradient id="gWild" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b679ff"/><stop offset="1" stop-color="#4a148c"/></linearGradient></defs><rect x="2" y="7" width="36" height="26" rx="6" fill="url(#gWild)" stroke="#ffd970" stroke-width="2"/><text x="20" y="25" font-family="Sora,sans-serif" font-weight="800" font-size="11" text-anchor="middle" fill="#ffd970" stroke="#2a0a50" stroke-width=".5">WILD</text></symbol>
+<symbol id="s-scat" viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#a66b00"/><circle cx="20" cy="20" r="15.5" fill="#ffd970" stroke="#fff3b8" stroke-width="1"/><path d="M20 6.5l3 6.4 7 .7-5.3 4.7 1.6 6.9L20 21.6l-6.3 3.6 1.6-6.9L10 13.6l7-.7z" fill="#e5484d" stroke="#7a0f12" stroke-width="1"/><text x="20" y="32" font-family="Sora,sans-serif" font-weight="800" font-size="6.5" text-anchor="middle" fill="#5a2a00">BONUS</text></symbol>
 <symbol id="s-seven" viewBox="0 0 40 40"><text x="20" y="33" font-family="Cinzel,serif" font-weight="800" font-size="34" text-anchor="middle" fill="#e5484d" stroke="#7a0f12" stroke-width="1.5">7</text></symbol>
 <symbol id="bomb" viewBox="0 0 24 24"><circle cx="11" cy="14" r="8" fill="#1a1a1a" stroke="#e5484d" stroke-width="1.5"/><path d="M16 8l3-3" stroke="#f2c14e" stroke-width="2"/><circle cx="20" cy="4" r="2" fill="#ff8a3d"/><circle cx="8" cy="11" r="2" fill="#fff6"/></symbol>
 </defs></svg>
@@ -424,8 +456,9 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
   </div>
   <div class="act" data-g="slots">
    <button class="gold big" id="slSpin">Tourner <kbd>Espace</kbd></button>
-   <button id="slAuto">Auto ×10</button>
-   <div class="lab hidem"><span>5 lignes · mise répartie sur les lignes</span></div>
+   <div class="slctl"><select id="slAutoN" aria-label="Nombre de tours automatiques"><option>10</option><option>25</option><option>50</option><option>100</option></select><button id="slAuto">Auto</button></div>
+   <div class="row"><button id="slTurbo" aria-pressed="false">⚡ Turbo</button><button id="slPt">ℹ️ Gains</button></div>
+   <div class="lab hidem"><span>20 lignes · mise répartie sur les lignes · Espace pendant la rotation = arrêt rapide</span></div>
   </div>
   <div class="act" data-g="plinko">
    <div class="lab"><span>Risque</span></div>
@@ -484,8 +517,14 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <div class="rlseats" id="rlSeats" hidden></div>
   </div>
   <div class="game" id="g-slots">
-   <div class="slot"><div class="sltop">Lucky Sevens</div><div class="reels" id="reels"></div><div class="slwin" id="slWin">Aligne 3 symboles sur une des 5 lignes</div></div>
-   <div class="pay" id="slPay"></div>
+   <div class="slot" id="slot"><div class="slbulbs"></div>
+    <div class="slhead"><span></span><div class="sltop">Lucky Sevens<small>DELUXE</small></div><div class="sljp"><small>JACKPOT</small><b id="slJp">10 000</b></div></div>
+    <div class="slfs" id="slFs" hidden></div>
+    <div class="reels" id="reels"></div>
+    <div class="slwin" id="slWin">Aligne 3 symboles ou plus depuis la gauche</div>
+    <div class="slinfo"><span id="slLb"></span><button class="ghost" id="slInfo">ℹ️ Table des gains</button></div>
+    <div class="slbulbs"></div>
+   </div>
   </div>
   <div class="game" id="g-plinko">
    <div class="chist" id="plHist" style="justify-content:center"></div>
@@ -614,6 +653,10 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 <div class="ov" id="banOv" style="z-index:60"><div class="mod" style="text-align:center"><div class="mb" style="justify-items:center;padding:30px">
  <h3 style="font:800 24px Cinzel,serif;color:var(--red);margin:0">Compte suspendu</h3><p style="margin:0;color:var(--mut)">Un administrateur a suspendu ton compte. Tu ne peux plus jouer avec.</p><button class="gold" id="banOut">Se déconnecter</button>
 </div></div></div>
+<div class="ov" id="slPayOv"><div class="mod" role="dialog" aria-label="Table des gains" style="width:min(580px,96vw)">
+ <div class="mh"><h3>Table des gains<small id="slPtSub"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
+ <div class="mb" id="slPtB"></div>
+</div></div>
 <div class="ov" id="lbOv"><div class="mod" role="dialog" aria-label="Classement">
  <div class="mh"><h3>Classement<small id="lbSub">Joueurs enregistrés sur cet appareil</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
  <div class="scope" id="lbScope" hidden><button data-s="net">🌍 En ligne</button><button data-s="dev">📱 Cet appareil</button></div>
@@ -1012,27 +1055,94 @@ function rlSpin(){if(RL.spin)return;const t=rTotal();if(!t)return bad('Pose d\'a
 $('#rlSpin').onclick=rlSpin;
 const rRO=new ResizeObserver(()=>rDraw());rRO.observe(rc);
 // ---------- MACHINE A SOUS ----------
-const SY=[{id:'cherry',w:30,p:10},{id:'lemon',w:25,p:15},{id:'star',w:18,p:25},{id:'bell',w:12,p:50},{id:'gem',w:8,p:100},{id:'bar',w:5,p:250},{id:'seven',w:2,p:1000}];
-const SW=SY.reduce((a,s)=>a+s.w,0);
-const sPick=()=>{let r=Math.random()*SW;for(const s of SY){if((r-=s.w)<0)return s.id}return 'cherry'};
-const sIcon=id=>id==='gem'?'<svg><use href="#gem"/></svg>':`<svg viewBox="0 0 40 40"><use href="#s-${id}"/></svg>`;
-const LINES=[[1,1,1],[0,0,0],[2,2,2],[0,1,2],[2,1,0]];
-const SL={g:[[0,0,0],[0,0,0],[0,0,0]].map(c=>c.map(sPick)),spin:false,auto:0};
-function sRender(win=[]){$('#reels').innerHTML=SL.g.map((col,c)=>`<div class="reel ${SL.sp&&SL.sp[c]?'spin':''}">${col.map((id,r)=>`<div class="sc ${win.some(w=>w[0]===c&&w[1]===r)?'win':''}">${sIcon(id)}</div>`).join('')}</div>`).join('')}
-$('#slPay').innerHTML=SY.slice().reverse().map(s=>`<span>${sIcon(s.id).repeat(3)} ×${s.p}</span>`).join('')+`<span>${sIcon('cherry').repeat(2)} ×2</span>`;
-function slSpin(){if(SL.spin)return;const b=getBet();if(!b){SL.auto=0;slAutoBtn();return}setBal(-b);addXp(b);SL.spin=true;busy.slots=true;lockBet();$('#slSpin').disabled=true;
- const fin=[0,1,2].map(()=>[sPick(),sPick(),sPick()]);SL.sp=[1,1,1];$('#slWin').className='slwin';$('#slWin').textContent='…';
- const iv=setInterval(()=>{SL.g=SL.g.map((col,c)=>SL.sp[c]?[sPick(),sPick(),sPick()]:col);sRender();tone(300+Math.random()*200,.02,'square',.01)},70);
- [0,1,2].forEach(c=>setTimeout(()=>{SL.sp[c]=0;SL.g[c]=fin[c];tone(220,.08,'triangle',.06);if(c===2){clearInterval(iv);sEnd(b)}else sRender()},(700+c*450)*sp()))}
-function sEnd(b){const lb=b/LINES.length;let pay=0,win=[],best='';
- LINES.forEach(L=>{const ids=L.map((r,c)=>SL.g[c][r]);let m=0;if(ids[0]===ids[1]&&ids[1]===ids[2])m=SY.find(s=>s.id===ids[0]).p;else if(ids[0]==='cherry'&&ids[1]==='cherry')m=2;
-  if(m){pay+=lb*m;win.push(...L.map((r,c)=>[c,r]).slice(0,m===2&&ids[2]!=='cherry'?2:3));if(m>2&&!best)best=ids[0]}});
- pay=Math.round(pay*100)/100;SL.sp=[0,0,0];sRender(win);
- $('#slWin').className='slwin'+(pay>0?' w':'');$('#slWin').textContent=pay>0?(pay>=b*20?'JACKPOT ! ':'Gagné ')+'+'+fmt(pay):'Pas de chance — retente !';
- settle('Machine à sous',b,pay);SL.spin=false;busy.slots=false;lockBet();$('#slSpin').disabled=false;
- if(SL.auto>0){SL.auto--;slAutoBtn();if(SL.auto>0)setTimeout(()=>{if(SL.auto>0&&game==='slots')slSpin();else{SL.auto=0;slAutoBtn()}},pay>0?1400:600)}}
-function slAutoBtn(){$('#slAuto').textContent=SL.auto>0?'Arrêter l\'auto ('+SL.auto+')':'Auto ×10'}
-$('#slSpin').onclick=slSpin;$('#slAuto').onclick=()=>{if(SL.auto>0){SL.auto=0;slAutoBtn();return}SL.auto=10;slAutoBtn();if(!SL.spin)slSpin()};
+const SLS=['cherry','lemon','star','bell','gem','bar','seven','wild','scat'];
+const SLPAY={cherry:[8,20,75],lemon:[10,25,100],star:[14,40,150],bell:[25,75,250],gem:[40,125,500],bar:[60,250,1000],seven:[125,600,2500],wild:[150,750,5000]};
+const SLSC={3:[3,10],4:[15,15],5:[100,25]};
+const SLLINES=[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],[0,0,1,2,2],[2,2,1,0,0],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1],[1,2,1,0,1],[0,1,1,1,0],[2,1,1,1,2],[0,1,0,1,0],[2,1,2,1,2],[1,1,0,1,1],[1,1,2,1,1],[0,0,2,0,0],[2,2,0,2,2],[0,2,0,2,0]];
+const SLCNT=[{cherry:10,lemon:8,star:7,bell:5,gem:4,bar:3,seven:2,wild:0,scat:1},{cherry:9,lemon:8,star:7,bell:5,gem:4,bar:3,seven:2,wild:1,scat:1},{cherry:9,lemon:8,star:7,bell:5,gem:4,bar:3,seven:2,wild:1,scat:1},{cherry:9,lemon:8,star:7,bell:5,gem:4,bar:3,seven:2,wild:1,scat:1},{cherry:10,lemon:8,star:7,bell:5,gem:4,bar:3,seven:2,wild:1,scat:1}];
+const SLSTRIP=SLCNT.map((o,ri)=>{let a=[];for(const k of SLS)for(let i=0;i<(o[k]||0);i++)a.push(k);let s=1234+ri*77;const R=()=>(s=(s*16807)%2147483647)/2147483647;
+ for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
+ for(let k=0;k<200;k++){let ok=true;for(let i=0;i<a.length;i++){const b=a[(i+1)%a.length],c=a[(i+2)%a.length];if(a[i]==='scat'&&(b==='scat'||c==='scat')){ok=false;const j=R()*a.length|0;[a[(i+1)%a.length],a[j]]=[a[j],a[(i+1)%a.length]]}}if(ok)break}return a});
+function slRoll(){return SLSTRIP.map(s=>{const p=Math.random()*s.length|0;return[0,1,2].map(r=>s[(p+r)%s.length])})}
+function slEval(g,lb,tb,mul){const wins=[];let tot=0;
+ SLLINES.forEach((L,li)=>{const ids=L.map((r,c)=>g[c][r]);if(ids[0]==='scat')return;
+  let wn=0;while(wn<5&&ids[wn]==='wild')wn++;
+  const sym=ids.find(x=>x!=='wild');let n=0;if(sym&&sym!=='scat'){while(n<5&&(ids[n]===sym||ids[n]==='wild'))n++}else n=wn;
+  const pw=wn>=3?SLPAY.wild[wn-3]:0,ps=sym&&sym!=='scat'&&n>=3?SLPAY[sym][n-3]:0;
+  if(!pw&&!ps)return;const useW=pw>=ps,k=useW?wn:n,m=(useW?pw:ps)*mul,pay=Math.round(lb*m*100)/100;tot+=pay;
+  wins.push({li,sym:useW?'wild':sym,n:k,pay,cells:L.slice(0,k).map((r,c)=>[c,r])})});
+ const sc=[];g.forEach((col,c)=>col.forEach((id,r)=>{if(id==='scat')sc.push([c,r])}));let fs=0,sp=0;
+ if(sc.length>=3){const t=SLSC[Math.min(5,sc.length)];sp=Math.round(tb*t[0]*mul*100)/100;fs=t[1];tot+=sp}
+ return{wins,tot:Math.round(tot*100)/100,sc,sp,fs}}
+const SLNAME={cherry:'Cerise',lemon:'Citron',star:'Étoile',bell:'Cloche',gem:'Émeraude',bar:'BAR',seven:'7',wild:'WILD',scat:'BONUS'};
+const SLCOL=['#ffd970','#3ddc84','#5ab0ff','#ff6b6b','#c77dff','#ff9f43','#00e5ff','#ff4fd8','#b6ff4a','#ffffff'],SLJP0=10000;
+const sIcon=id=>id==='gem'?'<svg viewBox="0 0 24 24"><use href="#gem"/></svg>':`<svg viewBox="0 0 40 40"><use href="#s-${id}"/></svg>`;
+const SL={g:slRoll(),spin:false,auto:0,anim:[],fs:st.get('lf_slfs',null),jp:Math.max(SLJP0,+st.get('lf_sljp',SLJP0)||SLJP0),turbo:!!st.get('lf_slturbo',false),cyc:0,ti:0};
+const slCell=id=>`<div class="sc">${sIcon(id)}</div>`;
+function slDraw(){$('#reels').querySelectorAll('.reel').forEach((r,c)=>{r.classList.remove('tease');const s=r.querySelector('.strip');s.classList.remove('mv');s.innerHTML=SL.g[c].map(slCell).join('')})}
+function slJpR(){$('#slJp').textContent=fmt(Math.floor(SL.jp))}
+function slLbR(){const v=Math.round(parseFloat($('#bet').value)*100)/100||0;$('#slLb').textContent=SL.fs&&SL.fs.n>0?'Tours gratuits joués à '+fmt(SL.fs.b)+' (gains ×2)':'20 lignes · '+fmt(Math.round(v/20*100)/100)+' par ligne'}
+function slFsR(){const f=SL.fs,on=!!(f&&(f.n>0||SL.spin&&f.k));$('#slFs').hidden=!on;$('#slot').classList.toggle('fsm',on);if(on)$('#slFs').textContent=`★ TOURS GRATUITS · ${f.n} restant${f.n>1?'s':''} · gains ×2 · total +${fmt(f.w)}`;slLbR()}
+function slBtn(){const f=SL.fs&&SL.fs.n>0;$('#slSpin').innerHTML=SL.spin?'Stop <kbd>Espace</kbd>':f?`Tour gratuit · ${SL.fs.n} <kbd>Espace</kbd>`:'Tourner <kbd>Espace</kbd>';$('#slSpin').classList.toggle('fsb',!!f);
+ $('#slAuto').textContent=SL.auto>0?'Stop auto ('+SL.auto+')':'Auto';$('#slAutoN').disabled=SL.auto>0;$('#slTurbo').setAttribute('aria-pressed',SL.turbo)}
+function slInit(){$('#reels').innerHTML=SL.g.map(()=>'<div class="reel"><div class="strip"></div></div>').join('')+'<svg class="sllines" id="slLines" viewBox="0 0 500 300" preserveAspectRatio="none"></svg>';slDraw();slJpR();slFsR();slBtn()}
+function slClear(){clearTimeout(SL.cyc);SL.cyc=0;$('#slLines').innerHTML='';$('#slot').classList.remove('won');$('#reels').querySelectorAll('.sc').forEach(c=>{c.classList.remove('win','dim');c.style.removeProperty('--lc')});$('#slBig')?.remove()}
+const slPts=L=>L.map((r,c)=>`${c*100+50},${r*100+50}`).join(' ');
+function slMark(ws,sc){const cells=$('#reels').querySelectorAll('.reel');const on=new Set();
+ ws.forEach(w=>w.cells.forEach(([c,r])=>{const e=cells[c].querySelectorAll('.sc')[r];e.classList.add('win');e.style.setProperty('--lc',SLCOL[w.li%10]);on.add(c+'.'+r)}));
+ (sc||[]).forEach(([c,r])=>{const e=cells[c].querySelectorAll('.sc')[r];e.classList.add('win');e.style.setProperty('--lc','#ff4fd8');on.add(c+'.'+r)});
+ cells.forEach((rl,c)=>rl.querySelectorAll('.sc').forEach((e,r)=>{e.classList.toggle('dim',!on.has(c+'.'+r));if(!on.has(c+'.'+r))e.classList.remove('win')}));
+ $('#slLines').innerHTML=ws.map(w=>`<polyline points="${slPts(SLLINES[w.li])}" stroke="${SLCOL[w.li%10]}"/>`).join('')}
+function slCount(el,to,pre,ms){const t0=performance.now();return new Promise(res=>{const f=n=>{const k=Math.min(1,(n-t0)/ms);el.textContent=pre+fmt(Math.round(to*k*(2-k)*100)/100);if(k<1){if(Math.random()<.3)tone(900+k*600,.02,'square',.012);requestAnimationFrame(f)}else res()};requestAnimationFrame(f)})}
+function slBig(title,amt,sub){return new Promise(res=>{const d=document.createElement('div');d.className='slbig';d.id='slBig';d.innerHTML=`<h4>${title}</h4>${amt?'<b>+0</b>':''}<small>${sub||'Touche pour continuer'}</small>`;$('#reels').append(d);
+ for(let i=0;i<36;i++){const c=document.createElement('i');c.className='coin';c.style.left=Math.random()*100+'%';c.style.animationDuration=1.1+Math.random()*1.4+'s';c.style.animationDelay=Math.random()*1.6+'s';d.append(c)}
+ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.06),i*110));let done=false;const end=()=>{if(done)return;done=true;d.remove();res()};
+ (amt?slCount(d.querySelector('b'),amt,'+',2000):Promise.resolve()).then(()=>setTimeout(end,amt?1400:2200));d.onclick=end;SL.bigEnd=end})}
+function slSlam(){SL.anim.forEach(a=>{if(a.playState==='running')a.finish()})}
+function slStopAuto(){SL.auto=0;slBtn()}
+function slSpin(){if(SL.spin){slSlam();return}if($('#slBig')){SL.bigEnd&&SL.bigEnd();return}
+ const free=!!(SL.fs&&SL.fs.n>0);let b;
+ if(free){b=SL.fs.b;SL.fs.n--;SL.fs.k=(SL.fs.k||0)+1;st.set('lf_slfs',SL.fs)}
+ else{b=getBet();if(!b){slStopAuto();return}setBal(-b);addXp(b);SL.jp=Math.round((SL.jp+b*.01)*100)/100;st.set('lf_sljp',SL.jp);slJpR();if(SL.auto>0)SL.auto--}
+ slClear();SL.spin=true;busy.slots=true;lockBet();slFsR();slBtn();$('#slWin').className='slwin';$('#slWin').textContent=free?'Tour gratuit '+SL.fs.k+' …':'Bonne chance…';
+ const fin=slRoll(),T=(SL.turbo?.45:1)*sp(),reels=[...$('#reels').querySelectorAll('.reel')];let sc=0;const tz=[];SL.anim=[];
+ SL.ti=setInterval(()=>tone(320+Math.random()*160,.015,'square',.008),95);
+ reels.forEach((reel,c)=>{const tease=sc>=2;tz[c]=tease;sc+=fin[c].filter(x=>x==='scat').length;
+  const dur=(620+c*290+(tease?1200:0))*T,K=Math.max(6,Math.round(dur/50)),s=reel.querySelector('.strip');
+  s.innerHTML=[...fin[c],...Array.from({length:K},()=>SLSTRIP[c][Math.random()*SLSTRIP[c].length|0]),...SL.g[c]].map(slCell).join('');s.classList.add('mv');
+  const a=s.animate([{transform:`translateY(${-(K+3)*33.3333}%)`,easing:'cubic-bezier(.3,0,.25,1)'},{transform:'translateY(6%)',offset:.93,easing:'ease-out'},{transform:'translateY(0)'}],{duration:dur,fill:'forwards'});SL.anim.push(a);
+  a.onfinish=()=>{s.classList.remove('mv');reel.classList.remove('tease');tone(180+c*25,.07,'triangle',.07);if(fin[c].includes('scat'))tone(988,.14,'sine',.06);if(tz[c+1]&&reels[c+1])reels[c+1].classList.add('tease')}});
+ Promise.all(SL.anim.map(a=>a.finished.catch(()=>{}))).then(()=>{clearInterval(SL.ti);SL.g=fin;SL.anim.forEach(a=>a.cancel());SL.anim=[];slDraw();slEnd(b,free)})}
+async function slEnd(b,free){const r=slEval(SL.g,b/20,b,free?2:1);let pay=r.tot,jp=0;
+ if(r.wins.some(w=>w.sym==='seven'&&w.n===5)){jp=Math.round(SL.jp*Math.min(1,b/100)*100)/100;SL.jp=Math.max(SLJP0,Math.round((SL.jp-jp)*100)/100);st.set('lf_sljp',SL.jp);slJpR();pay=Math.round((pay+jp)*100)/100}
+ if(free){if(pay>0)setBal(pay);SL.fs.w=Math.round((SL.fs.w+pay)*100)/100}else settle('Machine à sous',b,pay,true);
+ if(r.fs){if(free){SL.fs.n+=r.fs;SL.fs.tot+=r.fs}else SL.fs={n:r.fs,b,w:0,k:0,tot:r.fs}}
+ if(SL.fs)st.set('lf_slfs',SL.fs);
+ const W=$('#slWin');if(pay>0||r.sc.length>=3){$('#slot').classList.add('won');slMark(r.wins,r.sc.length>=3?r.sc:[])}
+ if(pay>0){W.className='slwin w';tone(660,.1,'triangle',.05);setTimeout(()=>tone(990,.14,'triangle',.05),90)}else{W.className='slwin';W.textContent=free?'Rien sur ce tour gratuit':'Pas de chance — retente !'}
+ const x=pay/b;
+ if(jp)await slBig('JACKPOT !',pay,'Jackpot progressif remporté');
+ else if(x>=100)await slBig('GAIN ÉPIQUE',pay);else if(x>=40)await slBig('MÉGA GAIN',pay);else if(x>=15)await slBig('GROS GAIN',pay);
+ else if(pay>0)await slCount(W,pay,free?'Tour gratuit +':'Gagné +',Math.min(1200,300+x*120));
+ if(pay>0)W.textContent=(free?'Tour gratuit +':'Gagné +')+fmt(pay);
+ if(r.fs){[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>tone(f,.2,'sine',.06),i*130));await slBig(free?'+'+r.fs+' TOURS !':r.fs+' TOURS GRATUITS',0,'Gains ×2 pendant les tours gratuits — touche pour commencer');}
+ let fsEnd=false;if(free&&SL.fs&&SL.fs.n<=0){fsEnd=true;const tw=SL.fs.w,tot=SL.fs.tot;log('Tours gratuits ×'+tot,0,tw);SL.fs=null;st.set('lf_slfs',null);if(tw>0){sWin();await slBig('BONUS TERMINÉ',tw,tot+' tours gratuits')}}
+ SL.spin=false;busy.slots=false;lockBet();slFsR();slBtn();
+ if(r.wins.length>1&&!fsEnd){let i=0;const cy=()=>{if(SL.spin)return;const w=r.wins[i%r.wins.length];slMark([w],[]);W.className='slwin w';W.textContent=`Ligne ${w.li+1} · ${w.n}× ${SLNAME[w.sym]} · +${fmt(w.pay)}`;i++;SL.cyc=setTimeout(cy,1300)};SL.cyc=setTimeout(cy,1500)}
+ const go=()=>{if(SL.spin||game!=='slots')return;if(SL.fs&&SL.fs.n>0)slSpin();else if(SL.auto>0)slSpin()};
+ if(SL.fs&&SL.fs.n>0)setTimeout(go,(r.fs?500:900)*(SL.turbo?.6:1));else if(SL.auto>0)setTimeout(()=>{if(game!=='slots'){slStopAuto();return}go()},(pay>0?1300:500)*(SL.turbo?.5:1))}
+function slTable(){const v=Math.round(parseFloat($('#bet').value)*100)/100||0,lb=v/20,row=(id,a,lab)=>`<div class="r">${sIcon(id)}${a.map((m,i)=>`<span>${lab?lab[i]:''}<b>${typeof m==='string'?m:fmt(Math.round(lb*m*100)/100)}</b>${typeof m==='string'?'':'×'+m}</span>`).join('')}</div>`;
+ $('#slPtSub').textContent='Pour une mise de '+fmt(v)+' ('+fmt(Math.round(lb*100)/100)+' par ligne)';
+ $('#slPtB').innerHTML=`<div class="slpt"><div class="r h"><span></span><span>3 symboles</span><span>4 symboles</span><span>5 symboles</span></div>${['wild','seven','bar','gem','bell','star','lemon','cherry'].map(k=>row(k,SLPAY[k])).join('')}
+  ${row('scat',[3,4,5].map(n=>fmt(Math.round(v*SLSC[n][0]*100)/100)+' + '+SLSC[n][1]+' TG'),['3 BONUS','4 BONUS','5 BONUS'])}</div>
+  <div class="sec" style="margin:0;line-height:1.5">• Les gains se lisent <b>de gauche à droite</b> à partir du 1er rouleau, sur les <b>20 lignes</b>. Seul le meilleur gain de chaque ligne compte.<br>• <b>WILD</b> (rouleaux 2 à 5) remplace tous les symboles sauf BONUS.<br>• <b>BONUS</b> paye n'importe où : 3, 4 ou 5 donnent 10, 15 ou 25 <b>tours gratuits</b>, où tous les gains sont <b>×2</b> (relançables).<br>• <b>JACKPOT</b> progressif : 5 × <b>7</b> sur une ligne. Il grossit de 1 % de chaque mise. Jackpot entier à partir de 100 jetons misés, sinon une part proportionnelle.<br>• Taux de redistribution théorique ≈ 96 %.</div>
+  <div class="sllg">${SLLINES.map((L,i)=>`<div><svg viewBox="0 0 100 60">${[0,1,2].map(r=>[0,1,2,3,4].map(c=>`<rect x="${c*20+2}" y="${r*20+2}" width="16" height="16" rx="3" fill="${L[c]===r?SLCOL[i%10]:'#ffffff18'}"/>`).join('')).join('')}</svg>Ligne ${i+1}</div>`).join('')}</div>`;openOv('#slPayOv')}
+$('#slSpin').onclick=slSpin;
+$('#slAuto').onclick=()=>{if(SL.auto>0){slStopAuto();return}SL.auto=+$('#slAutoN').value||10;slBtn();if(!SL.spin&&!$('#slBig'))slSpin()};
+$('#slTurbo').onclick=()=>{SL.turbo=!SL.turbo;st.set('lf_slturbo',SL.turbo);slBtn()};
+$('#slInfo').onclick=slTable;$('#slPt').onclick=slTable;
+['input','change'].forEach(ev=>$('#bet').addEventListener(ev,slLbR));document.addEventListener('click',()=>setTimeout(slLbR,0));
+slInit();
 // ---------- PLINKO ----------
 const PROWS=12,PM={low:[10,3,1.6,1.4,1.1,1,.5,1,1.1,1.4,1.6,3,10],mid:[33,11,4,2,1.1,.6,.3,.6,1.1,2,4,11,33],high:[170,24,8.1,2,.7,.2,.2,.2,.7,2,8.1,24,170]};
 const PL={risk:'mid',balls:[],flash:{},hist:[],raf:0};
@@ -1598,7 +1708,7 @@ async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https:/
  firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
 if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete('v');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(st.get('lf_updDone',0)){st.set('lf_updDone',0);setTimeout(()=>toast('✨ Site mis à jour !','w'),600)}}
-renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();sRender();dUpd();hlR();bjR();crHist();mnR();pkClear();pkR();wDraw();
+renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();dUpd();hlR();bjR();crHist();mnR();pkClear();pkR();wDraw();
 const start=()=>{const h=location.hash.slice(1);show(busy[h]!==undefined?h:'blackjack')};addEventListener('hashchange',start);start();
 }
 </script>
