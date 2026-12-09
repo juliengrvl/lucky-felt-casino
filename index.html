@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261209135659">
+<meta name="lf-version" content="20261209151521">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -115,7 +115,7 @@ kbd{font:10px Sora;opacity:.55;margin-left:4px}
 .crautos{display:flex;gap:6px}.crautos input{flex:1;min-width:0}.crautos input[hidden]{display:none}
 .cm small i{font-style:normal;display:block}
 /* mines */
-.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6%;width:min(94cqw,80cqh)}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:1.6%;width:min(94cqw,80cqh,calc(100cqh - 96px))}
 .tile{aspect-ratio:1;min-height:0;padding:0;border-radius:12%;background:linear-gradient(180deg,#2f5d47,#1f4434);box-shadow:0 4px 0 #0f2a1f;display:grid;place-items:center}
 .tile:hover:not(:disabled){background:linear-gradient(180deg,#3b7259,#285541)}
 .tile svg{width:58%;height:58%}
@@ -131,12 +131,20 @@ input[type=range]{height:28px;padding:0;accent-color:var(--gold);background:none
 .rwheel{height:min(100%,42cqw);aspect-ratio:1;position:relative}
 .rwheel canvas{width:100%;height:100%}
 .rwheel:after{content:"";position:absolute;left:50%;top:-2px;transform:translateX(-50%);border:9px solid transparent;border-top:16px solid var(--gold);filter:drop-shadow(0 2px 2px #000)}
-.rinfo{display:grid;gap:6px;justify-items:center;max-width:46%}
+.rinfo{display:grid;gap:6px;justify-items:center;max-width:46%}.rinfo .tag{white-space:normal;text-align:center;max-width:100%}
 .rres{width:clamp(54px,12cqh,90px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:800 clamp(22px,6cqh,40px) Sora;background:#0007;border:3px solid var(--gold)}
 .rres.r{background:#c4161c}.rres.b{background:#151515}.rres.g{background:#108a4b}
 .rboard{display:grid;grid-template-columns:1.1fr repeat(12,1fr) 1.1fr;grid-auto-rows:clamp(22px,7cqh,40px);gap:2px;width:100%;max-width:820px;font-weight:800;font-size:clamp(10px,2.1cqw,15px)}
 .rc{position:relative;border:1px solid #ffffff55;display:grid;place-items:center;cursor:pointer;color:#fff;border-radius:4px;user-select:none;transition:filter .1s;text-align:center;line-height:1}
-.rc:hover{filter:brightness(1.3)}.rc.r{background:#b3171d}.rc.b{background:#1b1b1b}.rc.g{background:#108a4b}.rc.o{background:#0d4a31;font-size:.85em}
+.rc:hover:not(:has(.sp:hover)){filter:brightness(1.3)}
+.rc.sp{position:absolute;display:block;border:0;border-radius:50%;background:transparent;z-index:4;--t:12px}
+.rc.sp:hover{filter:none;background:#ffd97088;box-shadow:0 0 0 2px #ffd970}
+.rc.sp.pr{right:calc(var(--t)/-2 - 1px);top:22%;height:56%;width:var(--t)}.rc.sp.pl{left:calc(var(--t)/-2 - 1px);top:22%;height:56%;width:var(--t)}
+.rc.sp.pt{top:calc(var(--t)/-2 - 1px);left:22%;width:56%;height:var(--t)}.rc.sp.pb{bottom:calc(var(--t)/-2 - 1px);left:22%;width:56%;height:var(--t)}
+.rc.sp.k{width:calc(var(--t) + 4px);height:calc(var(--t) + 4px);z-index:5}.rc.sp.ptr{top:calc(var(--t)/-2 - 3px);right:calc(var(--t)/-2 - 3px)}.rc.sp.pbr{bottom:calc(var(--t)/-2 - 3px);right:calc(var(--t)/-2 - 3px)}
+.rc.sp.ptl{top:calc(var(--t)/-2 - 3px);left:calc(var(--t)/-2 - 3px)}.rc.sp.pbl{bottom:calc(var(--t)/-2 - 3px);left:calc(var(--t)/-2 - 3px)}
+.rc.sp i{min-width:16px;height:16px;font-size:8.5px;line-height:16px;padding:0 3px;right:auto;top:50%;left:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none}.rc.sp.hit{box-shadow:0 0 0 2px var(--gold),0 0 10px var(--gold);background:#ffd97055}
+.rc.sp .ob{left:50%;bottom:auto;top:100%;transform:translateX(-50%);max-width:none;flex-wrap:nowrap}.rc.r{background:#b3171d}.rc.b{background:#1b1b1b}.rc.g{background:#108a4b}.rc.o{background:#0d4a31;font-size:.85em}
 .rc.hit{box-shadow:0 0 0 3px var(--gold),0 0 14px var(--gold);z-index:2}
 .rc i{position:absolute;right:-4px;top:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:99px;background:radial-gradient(circle,#ffd970 55%,#a66b00 57%);color:#2a1a00;font:800 10px/20px Sora;font-style:normal;box-shadow:0 2px 3px #0008;z-index:3}
 /* slots */
@@ -153,7 +161,7 @@ input[type=range]{height:28px;padding:0;accent-color:var(--gold);background:none
 .slwin{text-align:center;font-weight:700;color:#ffd9d9;min-height:22px;font-size:clamp(13px,2.6cqh,18px)}
 .slwin.w{color:var(--gold);font-size:18px}
 .pay{display:flex;flex-wrap:wrap;gap:4px 10px;justify-content:center;font-size:12px;color:#ffffffcc;max-width:560px}
-.pay span{display:inline-flex;align-items:center;gap:3px}.pay svg{width:18px;height:18px}
+.pay span{display:inline-flex;align-items:center;gap:3px}.pay svg{width:18px;height:18px}@container (max-height:380px){#slPay{display:none}}
 /* plinko */
 #g-plinko{justify-content:flex-start;padding:6px}
 /* des */
@@ -343,10 +351,12 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 @media(max-width:760px){
  #tsel button{min-height:40px;padding:4px}.mtinfo small{display:none}.sbal,.mtt{display:none}
  header{flex-wrap:wrap;gap:6px;padding:6px 8px}.logo{font-size:16px}nav{order:3;flex-basis:100%}nav button{flex:1 0 auto;min-height:36px;padding:0 9px;font-size:13px}.lvl{display:none}
- main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;padding:6px;gap:6px}
+ main{grid-template-columns:1fr;grid-template-rows:minmax(300px,1fr) auto;padding:6px;gap:6px;overflow-y:auto;overscroll-behavior:contain}
  aside{order:2;padding:8px;gap:6px;overflow:visible}
  .hist,.chips,.hidem{display:none}.big{min-height:44px}
  .stage{border-radius:16px}
+ footer{font-size:10px;line-height:1.25;padding:2px 8px 4px}#stat{display:none}
+ #shCat{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none}#shCat button{flex:1 0 auto;padding:0 10px}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}}
 </style>
@@ -410,7 +420,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
    <button class="gold big" id="rlSpin">Lancer la bille <kbd>Espace</kbd></button>
    <div class="row"><button id="rlUndo">Annuler</button><button id="rlClear">Effacer</button></div>
    <button id="rlRep">Remiser la dernière</button>
-   <div class="lab hidem"><span>Clique sur le tapis pour poser ta mise</span></div>
+   <div class="lab hidem"><span>Clique sur une case — ou entre deux cases (cheval, carré, transversale, sixain) — pour poser ta mise</span></div>
   </div>
   <div class="act" data-g="slots">
    <button class="gold big" id="slSpin">Tourner <kbd>Espace</kbd></button>
@@ -461,7 +471,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
   </div>
   <div class="game" id="g-crash">
    <div class="chist" id="chist"></div>
-   <div class="cbox"><canvas id="cc"></canvas><div class="cm" id="cm"><b>×1.00</b><small>Place ta mise et décolle</small></div></div>
+   <div class="cbox"><canvas id="cc"></canvas><div class="cm" id="cm"><b>×0.00</b><small>Place ta mise et décolle</small></div></div>
   </div>
   <div class="game" id="g-mines">
    <div class="mstat" id="mstat"></div>
@@ -716,9 +726,9 @@ const L_=x=>Math.floor(Math.sqrt(x/200))+1;
 const CFG=window.LF_FIREBASE&&window.LF_FIREBASE.apiKey&&window.LF_FIREBASE.databaseURL?window.LF_FIREBASE:null,FB=!!CFG;
 let fb=null,user=null,pendingName=null,firstAuth=true;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
-let pid=(profiles[pname]&&profiles[pname].id)||newId(),pushT=0;
+let pid=(profiles[pname]&&profiles[pname].id)||newId(),pushT=0,acctDel=0;
 function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,photo:pphoto,inv,eq,t:Date.now()};st.set('lf_profiles',profiles);if(user){clearTimeout(pushT);pushT=setTimeout(pushNow,2000)}}
-async function pushNow(){if(!user||!fb)return;clearTimeout(pushT);const now=firebase.database.ServerValue.TIMESTAMP,u=user.uid;
+async function pushNow(){if(!user||!fb||acctDel)return;clearTimeout(pushT);const now=firebase.database.ServerValue.TIMESTAMP,u=user.uid;
  try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,p:pphoto||null,inv,eq,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,bt:st.get('lf_bonus',0),t:now}),
   fb.db.ref('scores/'+u).set({n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,...(pphoto?{p:pphoto}:{}),...(eqv('frame')?{f:eqv('frame')}:{}),...(eqv('name')?{nc:eqv('name')}:{}),...(eqv('badge')?{bd:eqv('badge')}:{}),...(eqv('title')?{ti:eqv('title')}:{}),t:now})])}catch(e){console.warn(e)}}
 addEventListener('pagehide',()=>{pushNow()});
@@ -805,19 +815,19 @@ function bjSettle(){const dv=bv(BJ.dl),dbj=BJ.dl.length===2&&dv===21;let pay=0,s
 $('#bjDeal').onclick=bjDeal;$('#bjNh').onclick=e=>{const b=e.target.closest('button');if(!b||BJ.ph!=='bet')return;BJ.nh=+b.dataset.n;st.set('lf_bjnh',BJ.nh);BJ.dl=[];BJ.hands=[];bjR()};function bjTotR(){const v=parseFloat($('#bet').value)||0;$('#bjTot').textContent=BJ.nh>1?'Total '+fmt(v*BJ.nh):''}
 $('#bet').addEventListener('input',bjTotR);document.addEventListener('click',()=>setTimeout(bjTotR,0));$('#bjHit').onclick=bjHit;$('#bjStand').onclick=bjStand;$('#bjDouble').onclick=bjDouble;$('#bjSplit').onclick=bjSplit;
 // ---------- CRASH ----------
-const CR={nb:st.get('lf_crnb',1)===2?2:1,b:[],ph:'idle',h:st.get('lf_ch',[]),t:0,m:1};
+const CR={nb:st.get('lf_crnb',1)===2?2:1,b:[],ph:'idle',h:st.get('lf_ch',[]),t:0,m:0};
 const cc=$('#cc'),cx=cc.getContext('2d');
-const mAt=t=>Math.exp(.085*t);
+const CR0=1.2,mAt=t=>t<CR0?t/CR0:Math.exp(.085*(t-CR0));
 function crSize(){const r=cc.getBoundingClientRect(),d=devicePixelRatio||1;cc.width=r.width*d;cc.height=r.height*d;cx.setTransform(d,0,0,d,0,0);crDraw()}
-function crDraw(){const W=cc.clientWidth,H=cc.clientHeight;if(!W)return;cx.clearRect(0,0,W,H);const p=28,t=CR.t,xm=Math.max(8,t*1.15),ym=Math.max(2,CR.m*1.15);
+function crDraw(){const W=cc.clientWidth,H=cc.clientHeight;if(!W)return;cx.clearRect(0,0,W,H);const p=28,t=CR.t,xm=Math.max(8,t*1.15),ym=Math.max(2,CR.m*1.15);/* axe depuis ×0 */
  cx.strokeStyle='#ffffff14';cx.fillStyle='#ffffff66';cx.font='11px Sora';cx.lineWidth=1;
- for(let k=1;k<=4;k++){const v=1+(ym-1)*k/4,y=H-p-(v-1)/(ym-1)*(H-2*p);cx.beginPath();cx.moveTo(p,y);cx.lineTo(W-6,y);cx.stroke();cx.fillText('×'+v.toFixed(1),4,y-3)}
- if(CR.ph==='idle'&&!CR.last)return;const col=CR.ph==='boom'?'#e5484d':'#f2c14e',X=s=>p+s/xm*(W-p-10),Y=m=>H-p-(m-1)/(ym-1)*(H-2*p);
- cx.beginPath();cx.moveTo(X(0),Y(1));for(let i=1;i<=60;i++){const s=t*i/60;cx.lineTo(X(s),Y(mAt(s)))}
- cx.strokeStyle=col;cx.lineWidth=4;cx.lineJoin='round';cx.stroke();cx.lineTo(X(t),Y(1));cx.closePath();const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,col+'66');g.addColorStop(1,col+'00');cx.fillStyle=g;cx.fill();
+ for(let k=1;k<=4;k++){const v=ym*k/4,y=H-p-v/ym*(H-2*p);cx.beginPath();cx.moveTo(p,y);cx.lineTo(W-6,y);cx.stroke();cx.fillText('×'+v.toFixed(1),4,y-3)}
+ if(CR.ph==='idle'&&!CR.last)return;const col=CR.ph==='boom'?'#e5484d':'#f2c14e',X=s=>p+s/xm*(W-p-10),Y=m=>H-p-m/ym*(H-2*p);
+ cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=60;i++){const s=t*i/60;cx.lineTo(X(s),Y(mAt(s)))}
+ cx.strokeStyle=col;cx.lineWidth=4;cx.lineJoin='round';cx.stroke();cx.lineTo(X(t),Y(0));cx.closePath();const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,col+'66');g.addColorStop(1,col+'00');cx.fillStyle=g;cx.fill();
  cx.beginPath();cx.arc(X(t),Y(CR.m),7,0,7);cx.fillStyle=col;cx.shadowColor=col;cx.shadowBlur=20;cx.fill();cx.shadowBlur=0}
 function crHist(){$('#chist').innerHTML=CR.h.map(v=>`<span class="${v>=2?'hi':'lo'}">×${v.toFixed(2)}</span>`).join('')||'<span>Historique des crashs</span>'}
-function crPot(x){return x.out?`Mise ${x.i+1} encaissée à ×${x.cash.toFixed(2)} · +${fmt(x.bet*x.cash-x.bet)}`:`Mise ${x.i+1} · gain potentiel ${fmt(x.bet*CR.m)}`}
+function crPot(x){return x.out?`Mise ${x.i+1} encaissée à ×${x.cash.toFixed(2)} · ${x.cash>=1?'+':'−'}${fmt(Math.abs(x.bet*x.cash-x.bet))}`:`Mise ${x.i+1} · gain potentiel ${fmt(x.bet*CR.m)}`}
 function crBtn(){const two=CR.nb===2,B=[$('#crBtn'),$('#crBtn2')];$('#auto2').hidden=!two;B[1].hidden=!(two&&CR.ph==='run'&&CR.b.length===2);
  document.querySelectorAll('#crNb button').forEach(x=>{x.classList.toggle('on',+x.dataset.n===CR.nb);x.disabled=CR.ph!=='idle'});
  if(CR.ph==='run'){CR.b.forEach((x,i)=>{const e=B[i];if(!x.out){e.innerHTML=`Encaisser${CR.b.length>1?' mise '+(i+1)+' ·':''} ${fmt(x.bet*CR.m)} <kbd>${i?'2':'Espace'}</kbd>`;e.disabled=false}else{e.textContent=(CR.b.length>1?'Mise '+(i+1)+' e':'E')+'ncaissée ✓';e.disabled=true}})}
@@ -826,7 +836,7 @@ function crBtn(){const two=CR.nb===2,B=[$('#crBtn'),$('#crBtn2')];$('#auto2').hi
 function crGo(){if(CR.ph==='run'){const x=CR.b.find(x=>!x.out);if(x)crCash(x.i,CR.m);return}if(CR.ph!=='idle')return;const b=getBet();if(!b)return;const n=CR.nb;
  if(b*n>bal+1e-9)return bad(`Solde insuffisant pour ${n} mises (${fmt(b*n)})`);setBal(-b*n);addXp(b*n);
  CR.b=Array.from({length:n},(_,i)=>({i,bet:b,out:false,cash:0,auto:parseFloat($(i?'#auto2':'#auto').value)||0}));
- const r=Math.random();CR.at=Math.min(5000,Math.max(1,Math.floor(99/(1-r))/100));CR.t0=performance.now();CR.ph='run';CR.last=1;busy.crash=true;lockBet();$('#cm').className='cm';requestAnimationFrame(crLoop)}
+ const r=Math.random();CR.at=Math.min(5000,Math.max(1,Math.floor(99/(1-r))/100));CR.t0=performance.now();CR.m=0;CR.ph='run';CR.last=1;busy.crash=true;lockBet();$('#cm').className='cm';requestAnimationFrame(crLoop)}
 function crLoop(now){if(CR.ph!=='run')return;CR.t=(now-CR.t0)/1000;CR.m=Math.floor(mAt(CR.t)*100)/100;
  if(CR.m>=CR.at){CR.m=CR.at;return crBoom()}CR.b.forEach(x=>{if(!x.out&&x.auto>=1.01&&CR.m>=x.auto)crCash(x.i,x.auto)});
  $('#cm').innerHTML=`<b>×${CR.m.toFixed(2)}</b><small>${CR.b.map(x=>`<i>${crPot(x)}</i>`).join('')}</small>`;
@@ -957,15 +967,22 @@ const RED=new Set([1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36]);
 const rcol=n=>n===0?'g':RED.has(n)?'r':'b';
 const RL={bets:{},stack:[],last:null,hist:st.get('lf_rh',[]),rot:0,spin:false};
 const RLAB={red:'Rouge',black:'Noir',even:'Pair',odd:'Impair',low:'1-18',high:'19-36',d1:'1-12',d2:'13-24',d3:'25-36',c1:'2:1',c2:'2:1',c3:'2:1'};
-function rWins(k,n){if(k[0]==='n')return +k.slice(1)===n?36:0;if(n===0)return 0;
+function rWins(k,n){if(k[0]==='n')return +k.slice(1)===n?36:0;if(k[0]==='x'){if(!RLX.has(k))return 0;const a=k.slice(1).split('-').map(Number);return a.includes(n)?36/a.length:0}if(n===0)return 0;
  return {red:RED.has(n),black:!RED.has(n),even:n%2===0,odd:n%2===1,low:n<=18,high:n>=19,d1:n<=12,d2:n>12&&n<=24,d3:n>24,c1:n%3===1,c2:n%3===2,c3:n%3===0}[k]?(k[0]==='d'||k[0]==='c'?3:2):0}
+const RLX=new Map(),RLXN={2:'Cheval',3:'Transversale',4:'Carré',6:'Sixain'},RLXP={2:'17:1',3:'11:1',4:'8:1',6:'5:1'};
+function rlx(a,pos){const k='x'+a.join('-');RLX.set(k,pos);return k}
+(()=>{const A=(...a)=>a;for(let c=0;c<12;c++)for(let r=0;r<3;r++){const n=c*3+(3-r),P=[];
+ if(c<11)P.push([A(n,n+3),'e pr']);if(r>0)P.push([A(n,n+1),'e pt']);if(r>0&&c<11)P.push([A(n,n+1,n+3,n+4),'k ptr']);
+ if(r===2){P.push([A(n,n+1,n+2),'e pb']);if(c<11)P.push([A(n,n+1,n+2,n+3,n+4,n+5),'k pbr'])}
+ if(c===0){P.push([A(0,n),'e pl']);if(r===1)P.push([A(0,2,3),'k ptl']);if(r===2){P.push([A(0,1,2),'k ptl']);P.push([A(0,1,2,3),'k pbl'])}}
+ P.forEach(([a,pos])=>rlx(a,{n,pos}))}})();
 function rBoard(){let h=`<div class="rc g" data-k="n0" style="grid-row:1/4">0</div>`;
- for(let r=0;r<3;r++){for(let c=0;c<12;c++){const n=c*3+(3-r);h+=`<div class="rc ${rcol(n)}" data-k="n${n}" style="grid-row:${r+1};grid-column:${c+2}">${n}</div>`}h+=`<div class="rc o" data-k="c${3-r}" style="grid-row:${r+1};grid-column:14">2:1</div>`}
+ for(let r=0;r<3;r++){for(let c=0;c<12;c++){const n=c*3+(3-r);let sp='';for(const [k,o] of RLX)if(o.n===n){const a=k.slice(1).split('-');sp+=`<b class="rc sp ${o.pos}" data-k="${k}" title="${RLXN[a.length]} ${a.join('-')} · paye ${RLXP[a.length]}"></b>`}h+=`<div class="rc ${rcol(n)}" data-k="n${n}" style="grid-row:${r+1};grid-column:${c+2}">${n}${sp}</div>`}h+=`<div class="rc o" data-k="c${3-r}" style="grid-row:${r+1};grid-column:14">2:1</div>`}
  ['d1','d2','d3'].forEach((k,i)=>h+=`<div class="rc o" data-k="${k}" style="grid-row:4;grid-column:${2+i*4}/span 4">${RLAB[k]}</div>`);
  ['low','even','red','black','odd','high'].forEach((k,i)=>h+=`<div class="rc ${k==='red'?'r':k==='black'?'b':'o'}" data-k="${k}" style="grid-row:5;grid-column:${2+i*2}/span 2">${RLAB[k]}</div>`);
  $('#rBoard').innerHTML=h;rChips()}
 const rTotal=()=>Object.values(RL.bets).reduce((a,b)=>a+b,0);
-function rChips(){document.querySelectorAll('#rBoard .rc').forEach(c=>{const v=RL.bets[c.dataset.k];c.querySelector('i')?.remove();if(v){const i=document.createElement('i');i.textContent=v>=1000?Math.round(v/100)/10+'k':fmt(v);c.append(i)}});
+function rChips(){document.querySelectorAll('#rBoard .rc').forEach(c=>{const v=RL.bets[c.dataset.k];c.querySelector(':scope>i')?.remove();if(v){const i=document.createElement('i');i.textContent=v>=1000?Math.round(v/100)/10+'k':fmt(v);c.append(i)}});
  $('#rTot').textContent='Mise totale : '+fmt(rTotal());$('#rlSpin').disabled=RL.spin||!rTotal();$('#rlUndo').disabled=RL.spin||!RL.stack.length;$('#rlClear').disabled=RL.spin||!RL.stack.length;$('#rlRep').disabled=RL.spin||!RL.last}
 $('#rBoard').onclick=e=>{const c=e.target.closest('.rc');if(c&&typeof mtOn==='function'&&mtOn()&&mtG()==='roulette')return rlmClick(c.dataset.k);if(!c||RL.spin)return;const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0))return bad('Mise invalide');
  if(prefs.limit>0&&rTotal()+b>prefs.limit)return bad('Limite de mise : '+fmt(prefs.limit));if(rTotal()+b>bal)return bad('Solde insuffisant');
@@ -989,7 +1006,7 @@ function rlSpin(){if(RL.spin)return;const t=rTotal();if(!t)return bad('Pose d\'a
  const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**4;RL.rot=from+(to-from)*e;const sg=Math.floor(RL.rot/a);if(sg!==lastS){lastS=sg;tone(1500,.015,'square',.012)}rDraw();if(k<1)return requestAnimationFrame(f);
   let pay=0;for(const [k2,v] of Object.entries(RL.bets))pay+=v*rWins(k2,num);
   $('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;RL.hist.unshift(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rHist();
-  document.querySelectorAll('#rBoard .rc').forEach(c=>c.classList.toggle('hit',c.dataset.k==='n'+num||(rWins(c.dataset.k,num)>0&&c.dataset.k[0]!=='n')));
+  document.querySelectorAll('#rBoard .rc').forEach(c=>c.classList.toggle('hit',c.dataset.k==='n'+num||(rWins(c.dataset.k,num)>0&&c.dataset.k[0]!=='n'&&(c.dataset.k[0]!=='x'||!!RL.bets[c.dataset.k]))));
   $('#rMsg').textContent=pay>0?'Tu remportes '+fmt(pay)+' jetons':num+' '+(num===0?'vert':RED.has(num)?'rouge':'noir')+' — perdu';
   settle('Roulette · '+num,t,pay);RL.last={...RL.bets};RL.bets={};RL.stack=[];RL.spin=false;busy.roulette=false;lockBet();rChips()};requestAnimationFrame(f)}
 $('#rlSpin').onclick=rlSpin;
@@ -1088,7 +1105,7 @@ function shPrev(i){if(i.cat==='frame')return avH(pname,pcol,pphoto,i.id).replace
 function shR(){if(!$('#shGrid'))return;const items=SHOP.filter(i=>i.cat===shCat);
  $('#shInfo').textContent=shCat==='title'?'Un titre affiché sous ton pseudo, visible par tout le monde':shCat==='felt'||shCat==='back'?'Visible par toi sur toutes les tables':'Visible par tout le monde dans le classement';
  const cur=eqv(shCat),pl=(window.LF_PAY||{}).p_pack,allOwn=PACKI.every(owns);
- const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b> <span class="ptag" style="background:#ff4d6d;color:#fff">-35 %</span><small style="display:block"><s style="opacity:.6">15,43 €</s> · Les ${PACKI.length} premium d'origine d'un coup</small></span>${isAdmin?'':!user?'<button class="gold" data-login="1" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap">Se connecter</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__p_pack'))}">Payer 9,99 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
+ const packH=allOwn||!pl?'':`<div class="it prem" style="grid-column:1/-1;display:flex;align-items:center;gap:10px;text-align:left"><span style="font-size:28px">👑</span><span style="flex:1;min-width:0"><b>Pack Ultime</b> <span class="ptag" style="background:#ff4d6d;color:#fff;white-space:nowrap">-35&nbsp;%</span><small style="display:block"><s style="opacity:.6">15,43 €</s> · Les ${PACKI.length} premium d'origine d'un coup</small></span>${isAdmin?'':!user?'<button class="gold" data-login="1" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap">Se connecter</button>':`<a class="btn gold" style="width:auto;flex:none;padding:8px 14px;white-space:nowrap" target="_blank" rel="noopener" data-pay="p_pack" href="${esc(pl+(pl.includes('?')?'&':'?')+'client_reference_id='+encodeURIComponent(user.uid+'__p_pack'))}">Payer 9,99 €<span class="paysub"> Apple Pay · Carte</span></a>`}</div>`;
  const tpv=tryId&&SHI[tryId]&&SHI[tryId].cat===shCat&&(shCat==='felt'||shCat==='back')?`<div class="tprev"><div class="card back"></div><div class="card back"></div><small>👁 Aperçu sur la table : ${esc(SHI[tryId].n)}</small></div>`:'';
  $('#shGrid').innerHTML=tpv+packH+`<div class="it ${cur?'':'eq'}"><div class="pv">${shCat==='frame'?avH(pname,pcol,pphoto,'').replace('class="av','style="width:46px;height:46px;font-size:18px" class="av'):'<small>Aucun</small>'}</div><b>Par défaut</b><small>Gratuit</small><button ${cur?'':'disabled'} data-eq="">${cur?'Équiper':'Équipé'}</button></div>`+
  items.map(i=>{const o=owns(i.id),on=eqv(shCat)===i.id;let btn;
@@ -1279,7 +1296,7 @@ function mtC(){const T=TBL[MT.tid],g=MT.g||{},pk=T.g==='poker',me=MT.me,m=mtMine
   $('#mtCall').disabled=!bt;$('#mtRaise').disabled=!bt||g.rz>=4;$('#mtFold').disabled=!bt;$('#mtCall').innerHTML=(tc>0?'Suivre '+fmt(tc):'Checker')+' <kbd>C</kbd>';$('#mtRaise').innerHTML=(g.bet?'Relancer à '+fmt(g.bet+big):'Miser '+fmt(big))+' <kbd>R</kbd>'}
  $('#mtLeave').disabled=me<0||seatBusy(me)}
 // roulette à plusieurs
-const RLK=new Set(['red','black','even','odd','low','high','d1','d2','d3','c1','c2','c3',...Array.from({length:37},(_,i)=>'n'+i)]);
+const RLK=new Set([...RLX.keys(),'red','black','even','odd','low','high','d1','d2','d3','c1','c2','c3',...Array.from({length:37},(_,i)=>'n'+i)]);
 function rlHostM(){const G=MT.G,n=sNow();
  if(G.ph==='wait'||(G.ph==='done'&&n>=G.dl)){if(G.ph==='done'){G.pr=prOf(G);G.vd=null}Object.assign(G,{h:n,ph:'bet',dl:0,st:{},n:null});return hostW()}
  if(G.ph==='bet'&&G.dl&&n>=G.dl){if(!Object.keys(G.st||{}).length){G.dl=0;return hostW()}G.n=RO[Math.random()*37|0];G.ph='spin';G.dl=n+6500;return hostW()}
@@ -1318,7 +1335,7 @@ function rlmR(){const on=mtOn()&&mtG()==='roulette',box=$('#rlSeats');box.hidden
 function rlmAnim(num,D){MT.rlAnim=1;const res=RO.indexOf(num),a=2*Math.PI/37,from=RL.rot,to=2*Math.PI*(Math.ceil(from/(2*Math.PI))+5)-res*a,t0=performance.now(),h=MT.rlSpun;RL.ball=true;$('#rRes').className='rres';$('#rRes').textContent='…';let lastS=-1;
  const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**4;RL.rot=from+(to-from)*e;const sg=Math.floor(RL.rot/a);if(sg!==lastS){lastS=sg;tone(1500,.015,'square',.012)}rDraw();if(k<1)return requestAnimationFrame(f);MT.rlAnim=0;rlmShow(num,h)};requestAnimationFrame(f)}
 function rlmShow(num,h){if(MT.rlShown===h||num==null)return;MT.rlShown=h;$('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;RL.hist.unshift(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rHist();
- document.querySelectorAll('#rBoard .rc').forEach(c=>c.classList.toggle('hit',c.dataset.k==='n'+num||(rWins(c.dataset.k,num)>0&&c.dataset.k[0]!=='n')))}
+ document.querySelectorAll('#rBoard .rc').forEach(c=>c.classList.toggle('hit',c.dataset.k==='n'+num||(rWins(c.dataset.k,num)>0&&c.dataset.k[0]!=='n'&&(c.dataset.k[0]!=='x'||!!RL.bets[c.dataset.k]))))}
 $('#g-multi').onclick=e=>{const b=e.target.closest('[data-sit]');if(b)return mtSit(+b.dataset.sit);const p=e.target.closest('[data-pick]');if(p)mtPickSeat(+p.dataset.pick)};
 $('#mtBet').onclick=()=>{const T=TBL[MT.tid],m=mtMine(),b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>=T.min&&b<=T.max))return bad('Mise de '+fmt(T.min)+' à '+fmt(T.max)+' à cette table');if(b>bal+(m?m.b:0))return bad('Solde insuffisant');mtSend('bet',b)};
 $('#mtHit').onclick=()=>mtSend('hit');$('#mtStand').onclick=()=>mtSend('stand');$('#mtDbl').onclick=()=>{if(!$('#mtDbl').disabled)mtSend('dbl')};
@@ -1326,7 +1343,7 @@ $('#mtCall').onclick=()=>mtSend('call');$('#mtRaise').onclick=()=>{if(!$('#mtRai
 function mtKey(k,e){const pk=mtG()==='poker',c=id=>{const b=$(id);if(b&&!b.hidden&&!b.disabled)b.click()};if(k===' '||k==='enter'){e.preventDefault();if(!pk)c('#mtBet')}
  if(pk){if(k==='c')c('#mtCall');if(k==='r')c('#mtRaise');if(k==='f')c('#mtFold')}else{if(k==='h')c('#mtHit');if(k==='s')c('#mtStand');if(k==='d')c('#mtDbl')}}
 // keyboard
-addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.target.tagName==='INPUT'&&e.key!=='Enter')return;const k=e.key.toLowerCase();if(mtOn()){mtKey(k,e);return}
+addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.repeat){if(e.key===' ')e.preventDefault();return}if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&(e.key!=='Enter'||e.target.type==='range'))return;const k=e.key.toLowerCase();if(mtOn()){mtKey(k,e);return}
  if(k===' '||k==='enter'){e.preventDefault();({blackjack:bjDeal,roulette:rlSpin,slots:slSpin,plinko:plDrop,dice:dRoll,hilo:()=>HL.on?hlCash():hlStart(),crash:crGo,mines:mnGo,poker:()=>PK.ph==='wheel'?$('#spin').click():pkDeal()})[game]()}
  if(game==='crash'&&k==='2'&&CR.ph==='run')crCash(1,CR.m);
  if(game==='blackjack'){if(k==='h')bjHit();if(k==='s')bjStand();if(k==='d')bjDouble();if(k==='p')bjSplit()}
@@ -1395,7 +1412,8 @@ let played=0;setInterval(()=>{played++;if(prefs.brk&&played%prefs.brk===0)toast(
 // codes promo (hachés pour ne pas être lisibles dans le code)
 const CODES={dx6u4i:1000,'1krbrn2':500,cxrbk1:2000,'7cf7yt':5000,sx0cs6:10000};
 const hc=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)};
-async function redeem(){const c=$('#cIn').value.trim().toUpperCase();if(!c)return;
+let redeemOn=0;async function redeem(){if(redeemOn)return;redeemOn=1;$('#cGo').disabled=true;try{await redeem0()}finally{redeemOn=0;$('#cGo').disabled=false}}
+async function redeem0(){const c=$('#cIn').value.trim().toUpperCase();if(!c)return;
  if(user&&fb&&/^[A-Z0-9_-]{3,20}$/.test(c)){try{const k=(await fb.db.ref('codes/'+c).get()).val();
   if(k){if(!k.on)return msg('#cMsg','Ce code est désactivé');if(k.claims&&k.claims[user.uid])return msg('#cMsg','Tu as déjà utilisé ce code');const uses=k.uses||0;if(k.max>0&&uses>=k.max)return msg('#cMsg','Ce code a atteint sa limite d\'utilisations');
    await fb.db.ref('codes/'+c).update({uses:uses+1,['claims/'+user.uid]:true});const v=Number(k.v)||0;usedCodes.unshift({h:'db:'+c,c,v});st.set('lf_codes',usedCodes);setBal(v);sWin();confetti();toast('Code '+c+' : +'+fmt(v)+' jetons','w');msg('#cMsg','+'+fmt(v)+' jetons ajoutés !',1);$('#cIn').value='';renderMe();return}}
@@ -1446,7 +1464,7 @@ async function onUser(u){const first=firstAuth;firstAuth=false;
  let d=null;try{d=(await fb.db.ref('users/'+u.uid).get()).val()}catch(e){toast('Impossible de charger ton compte');console.warn(e)}
  const isNew=!d;if(isNew)d={n:pendingName||u.displayName||pname,c:pcol,p:pphoto,inv,eq,bal,xp,stats,hist};
  const cloudCodes=Array.isArray(d.codes)?d.codes:[];usedCodes=[...cloudCodes,...usedCodes.filter(x=>!cloudCodes.some(y=>y.h===x.h))];st.set('lf_codes',usedCodes);
- user=u;pid=u.uid;pendingName=null;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);
+ user=u;pid=u.uid;pendingName=null;acctDel=0;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);
  if(MT.tid){mtSeats();setTimeout(mtAuto,800)}$('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
 // ---------- POUVOIRS ADMIN ----------
 
@@ -1455,6 +1473,7 @@ function listenAdmin(uid){
  fb.db.ref('owned/'+uid).on('value',s=>{const nv=s.val()||{};if(premLoaded)Object.keys(nv).filter(k=>!prem[k]&&SHI[k]).forEach(k=>toast('🎉 '+SHI[k].n+' activé ! Équipe-le dans la Boutique','w'));prem=nv;premLoaded=true;applyEq();renderMe();shR()},()=>{});
  fb.db.ref('bans/'+uid).on('value',s=>{banned=s.exists();$('#banOv').classList.toggle('on',banned)},()=>{});
  fb.db.ref('grants/'+uid).on('child_added',s=>{const g=s.val()||{};
+  if(g.k==='delete'){acctDel=1;clearTimeout(pushT);Promise.all([s.ref.remove(),fb.db.ref('users/'+uid).remove(),fb.db.ref('scores/'+uid).remove()].map(p=>p.catch(()=>{}))).then(()=>{toast('Ton compte a été supprimé par un admin');return fb.auth.signOut()}).catch(()=>{});return}
   if(g.k==='add'){const v=Number(g.v)||0;setBal(Math.max(-bal,v));toast((v>=0?'Un admin t\'a donné +':'Un admin t\'a retiré ')+fmt(Math.abs(v))+' jetons',v>=0?'w':'')}
   else if(g.k==='set'){const v=Math.max(0,Number(g.v)||0);setBal(v-bal);toast('Un admin a fixé ton solde à '+fmt(v))}
   else if(g.k==='reset'){xp=0;stats={best:0,n:0};hist=[];st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);setBal(1000-bal);lvl();renderHist();toast('Un admin a réinitialisé ton compte')}
@@ -1486,10 +1505,11 @@ function admDetail(){const u=aUsers[aSel],keepAmt=$('#dAmt')?$('#dAmt').value:''
  <div class="row"><button data-a="giveall" class="gold">🎁 Offrir tous les premium</button><button data-a="takeall">Tout retirer</button></div>
  <div class="row"><button data-a="reset">Réinitialiser</button><button data-a="unrank">Retirer du classement</button></div>
  <div class="row">${me?'':`<button data-a="ban" class="${aBans[aSel]?'':'danger'}">${aBans[aSel]?'Débannir':'Bannir'}</button><button data-a="admin">${aAdmins[aSel]?'Retirer admin':'Rendre admin'}</button>`}</div>
- <div class="msg" id="dMsg"></div></div>`;if(keepAmt)$('#dAmt').value=keepAmt;admWatch(aSel);dBal()}
+ ${me?'':`<div class="row"><button data-a="delu" class="danger">🗑️ Supprimer le joueur</button></div>`}
+ <div class="msg" id="dAdmMsg"></div></div>`;if(keepAmt)$('#dAmt').value=keepAmt;admWatch(aSel);dBal()}
 $('#aList').onclick=e=>{const r=e.target.closest('.arow');if(r){aSel=r.dataset.id;admList()}};
 $('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!aSel)return;const id=aSel,G=(k,v)=>fb.db.ref('grants/'+id).push({k,v:v===undefined?null:v,t:now_()});
- const M=(t,ok)=>{msg('#dMsg',t,ok);toast(t,ok?'w':'')};
+ const M=(t,ok)=>{msg('#dAdmMsg',t,ok);toast(t,ok?'w':'')};
  const amt=Math.round(Number($('#dAmt')?.value)||0);
  const opt=(f)=>{if(aUsers[id]){aUsers[id].bal=Math.max(0,f(Number(aUsers[id].bal)||0));admList()}};
  try{if(a==='q'){const v=Number(e.target.closest('button').dataset.v);await G('add',v);M((v>0?'+':'')+fmt(v)+' envoyé',1);return}
@@ -1502,6 +1522,9 @@ $('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if
   else if(a==='ban'){if(aBans[id]){await fb.db.ref('bans/'+id).remove();delete aBans[id]}else{await fb.db.ref('bans/'+id).set({t:now_()});await fb.db.ref('scores/'+id).remove();aBans[id]=1}admList();M(aBans[id]?'Joueur banni':'Joueur débanni',1)}
   else if(a==='giveall'||a==='takeall'){const all=Object.fromEntries(PREM.map(k=>[k,true]));const r=fb.db.ref('owned/'+id);a==='giveall'?await r.update(all):await r.remove();M(a==='giveall'?'Tous les articles premium offerts':'Tous les articles premium retirés',1);dOwn()}
   else if(a==='give'||a==='take'){const it=$('#dItem').value,r=fb.db.ref('owned/'+id+'/'+it);a==='give'?await r.set(true):await r.remove();if(a==='give')fb.db.ref('orders/'+id+'/'+it).remove().catch(()=>{});M((a==='give'?'Article offert : ':'Article retiré : ')+SHI[it].n,1);dOwn()}
+  else if(a==='delu'){const b=e.target.closest('button');if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='⚠️ Confirmer la suppression définitive';return}b.disabled=true;const n=aUsers[id]&&aUsers[id].n;
+   await G('delete',true);await Promise.all(['users','scores','owned','support','orders','bans','admins'].map(k=>fb.db.ref(k+'/'+id).remove().catch(()=>{})));
+   delete aUsers[id];delete aBans[id];delete aAdmins[id];aSel=null;admList();toast('Joueur '+(n||'')+' supprimé','w')}
   else if(a==='admin'){if(aAdmins[id]){await fb.db.ref('admins/'+id).remove();delete aAdmins[id]}else{await fb.db.ref('admins/'+id).set(true);aAdmins[id]=true}admList()}}
  catch(x){console.warn(x);M('Refusé par Firebase — vérifie les règles')}};
 let aLive=null;
@@ -1551,17 +1574,18 @@ function admSupListen(){fb.db.ref('support').on('value',s=>{const old=aSup;aSup=
  aSupBoot=true;mR()},()=>{})}
 function mR(){const th=Object.entries(aSup).map(([u,o])=>{const a=supArr(o);return{u,a,l:a[a.length-1]}}).filter(x=>x.l).sort((a,b)=>(b.l.t||0)-(a.l.t||0));
  const nNew=th.filter(x=>x.l.f==='u').length;$('#msN').textContent=nNew?nNew:'';
- const sel=th.find(x=>x.u===aSupSel);
+ const sel=th.find(x=>x.u===aSupSel),pv=$('#mIn'),dr=mR.d||(mR.d={}),foc=!!pv&&document.activeElement===pv,ss=pv?pv.selectionStart:0,se=pv?pv.selectionEnd:0;if(pv&&pv.dataset.u)dr[pv.dataset.u]=pv.value;
  $('#mThread').innerHTML=sel?`<div class="adet"><div class="row" style="align-items:center"><b style="flex:1">${esc(sel.a.filter(x=>x.f==='u').pop()?.n||'Joueur')} <small style="opacity:.6;font-weight:400">ID ${esc(sel.u)}</small></b><button data-m="close" style="flex:none">Fermer</button></div>
   <div class="chat" id="mChat">${bubs(sel.a,'a')}</div>
-  <div class="row"><textarea id="mIn" maxlength="500" rows="2" placeholder="Ta réponse…" style="flex:1;resize:none;font:inherit;padding:8px 10px;border-radius:10px;background:#08140f;color:inherit;border:1px solid #ffffff22"></textarea><button class="gold" data-m="send" style="flex:.35">Répondre</button></div>
+  <div class="row"><textarea id="mIn" data-u="${esc(sel.u)}" maxlength="500" rows="2" placeholder="Ta réponse…" style="flex:1;resize:none;font:inherit;padding:8px 10px;border-radius:10px;background:#08140f;color:inherit;border:1px solid #ffffff22"></textarea><button class="gold" data-m="send" style="flex:.35">Répondre</button></div>
   <div class="row"><button data-m="player">Voir le joueur</button><button data-m="del" class="danger">Supprimer la conversation</button></div><div class="msg" id="mMsg"></div></div>`:'';
- const c=$('#mChat');if(c)c.scrollTop=1e9;
+ const c=$('#mChat');if(c)c.scrollTop=1e9;const ni=$('#mIn');if(ni&&sel){ni.value=dr[sel.u]||'';if(foc){ni.focus();try{ni.setSelectionRange(ss,se)}catch(x){}}}
  $('#mList').innerHTML=th.map(x=>`<button class="arow ${x.u===aSupSel?'sel':''}" data-mu="${esc(x.u)}" style="grid-template-columns:1fr auto"><span>${esc(x.a.filter(y=>y.f==='u').pop()?.n||'Joueur')}${x.l.f==='u'?' <span class="ptag" style="background:#ff4d6d;color:#fff">nouveau</span>':''}<small>${x.l.f==='a'?'Toi : ':''}${esc(x.l.m.slice(0,70))}</small></span><small>${tFmt(x.l.t)}</small></button>`).join('')||'<div class="sec">Aucun message de joueur</div>'}
 $('#mList').onclick=e=>{const r=e.target.closest('[data-mu]');if(r){aSupSel=r.dataset.mu;mR();setTimeout(()=>$('#mIn')?.focus(),30)}};
 $('#mThread').onclick=async e=>{const a=e.target.closest('button')?.dataset.m;if(!a||!aSupSel)return;const id=aSupSel;
  try{if(a==='close'){aSupSel=null;mR()}
-  else if(a==='send'){const m=$('#mIn').value.trim();if(!m)return msg('#mMsg','Écris une réponse');await fb.db.ref('support/'+id).push({f:'a',m:m.slice(0,500),n:pname.slice(0,30),t:firebase.database.ServerValue.TIMESTAMP})}
+  else if(a==='send'){const raw=$('#mIn').value,m=raw.trim();if(!m)return msg('#mMsg','Écris une réponse');const dr=mR.d||(mR.d={});$('#mIn').value='';dr[id]='';
+   try{await fb.db.ref('support/'+id).push({f:'a',m:m.slice(0,500),n:pname.slice(0,30),t:firebase.database.ServerValue.TIMESTAMP})}catch(x){dr[id]=raw;const i=$('#mIn');if(i&&i.dataset.u===id)i.value=raw;throw x}}
   else if(a==='del'){if(e.target.dataset.arm!=='1'){e.target.dataset.arm='1';e.target.textContent='Confirmer la suppression';return}await fb.db.ref('support/'+id).remove();aSupSel=null;mR()}
   else if(a==='player'){aSel=id;$('#admTabs [data-t=pl]').click()}}
  catch(x){msg('#mMsg','Refusé par Firebase — vérifie les règles (partie « support »)')}};
