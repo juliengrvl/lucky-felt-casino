@@ -170,6 +170,11 @@
           ".write": "auth != null && (root.child('tables').child($tid).child('seats').child('0').child('u').val() == auth.uid || root.child('tables').child($tid).child('seats').child('1').child('u').val() == auth.uid || root.child('tables').child($tid).child('seats').child('2').child('u').val() == auth.uid || root.child('tables').child($tid).child('seats').child('3').child('u').val() == auth.uid || root.child('tables').child($tid).child('seats').child('4').child('u').val() == auth.uid)"
         }
       }
+    },
+    "announce": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      ".validate": "newData.child('x').isString() && newData.child('x').val().length <= 500 && newData.child('id').isString()"
     }
   }
 }

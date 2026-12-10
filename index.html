@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261210123514">
+<meta name="lf-version" content="20261210135506">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,7 +18,7 @@
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(90% 60% at 50% -12%,#1c4a33 0%,#0000 62%),radial-gradient(50% 45% at 100% 105%,#3a1a0a66,#0000 70%),radial-gradient(45% 40% at 0% 100%,#0e3a2855,#0000 70%),repeating-linear-gradient(45deg,#ffffff04 0 1px,#0000 1px 24px),repeating-linear-gradient(-45deg,#ffffff04 0 1px,#0000 1px 24px),var(--bg);color:var(--ink);font:14px/1.4 Sora,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:radial-gradient(90% 60% at 50% -12%,#1c4a33 0%,#0000 62%),radial-gradient(50% 45% at 100% 105%,#3a1a0a66,#0000 70%),radial-gradient(45% 40% at 0% 100%,#0e3a2855,#0000 70%),repeating-linear-gradient(45deg,#ffffff04 0 1px,#0000 1px 24px),repeating-linear-gradient(-45deg,#ffffff04 0 1px,#0000 1px 24px),var(--bg);color:var(--ink);font:14px/1.4 Sora,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;-webkit-tap-highlight-color:transparent;grid-template-rows:auto auto minmax(0,1fr) auto}
 button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:11px;min-height:40px;padding:0 12px;background:linear-gradient(180deg,#1b3328,#132519);box-shadow:inset 0 1px 0 #ffffff12,inset 0 0 0 1px #ffffff0a,0 2px 4px #0005;transition:transform .08s,filter .15s,background .15s,box-shadow .2s}
 *{scrollbar-width:thin;scrollbar-color:#2c4a3a #0000}
 button:hover:not(:disabled){filter:brightness(1.15)}button:active:not(:disabled){transform:translateY(1px) scale(.98)}
@@ -387,6 +387,17 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 @container (max-height:380px){#g-roulette .rinfo{padding-top:0!important}#g-roulette .rldl{display:none}}
 /* ===== ACCUEIL ===== */
 .lobby{display:none;grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain;padding:4px 2px 18px;scrollbar-width:thin}
+#annBar:empty{display:none}
+#annBar{position:relative;z-index:4;display:flex;align-items:center;gap:10px;padding:7px 12px 7px 14px;font-size:13.5px;line-height:1.35;border-bottom:1px solid #0006;background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;box-shadow:0 6px 18px #0006;cursor:pointer;animation:annIn .5s ease-out}
+#annBar[data-k=info]{--a1:#1d4f8a;--a2:#12325a}#annBar[data-k=event]{--a1:#a8741a;--a2:#6b3d10}#annBar[data-k=alert]{--a1:#a3202a;--a2:#5a0f15}
+#annBar .ai{font-size:20px;flex:none;animation:annPing 2.4s ease-in-out infinite}#annBar .at{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#annBar .at b{font-family:Cinzel,serif;letter-spacing:.3px;margin-right:6px}
+#annBar .ax{flex:none;background:#0004;border:0;color:#fff;border-radius:50%;width:26px;height:26px;padding:0;font-size:13px;cursor:pointer}#annBar .am{flex:none;font-size:12px;opacity:.85;text-decoration:underline}
+@keyframes annIn{from{transform:translateY(-100%);opacity:0}}@keyframes annPing{0%,80%,100%{transform:none}85%{transform:rotate(-14deg) scale(1.15)}92%{transform:rotate(12deg) scale(1.15)}}
+#annOv .mod{border-color:var(--a1,#c8932b);text-align:center}#annOv .annH{padding:22px 20px 6px;background:linear-gradient(180deg,var(--a1,#1d4f8a),#0000);border-radius:inherit}#annOv .annH i{font-style:normal;font-size:44px;display:block}#annOv h3{margin:6px 0 0;font:800 22px Cinzel,serif;color:#ffd970}
+#annOv .annT{white-space:pre-wrap;word-break:break-word;font-size:16px;line-height:1.5;margin:0;padding:6px 6px 0}#annOv small{color:var(--mut)}
+.annPv{border:1px solid #ffffff22;border-radius:12px;padding:10px 12px;background:#ffffff08;white-space:pre-wrap;word-break:break-word}
+#aAnnTxt{width:100%;min-height:96px;resize:vertical;font:inherit;background:#0006;color:var(--ink);border:1px solid #ffffff22;border-radius:10px;padding:10px;box-sizing:border-box}
+@media (prefers-reduced-motion:reduce){#annBar,#annBar .ai{animation:none}}
 body.home .lobby{display:block}body.home main>aside,body.home main>.stage{display:none}body.home main{grid-template-columns:1fr;grid-template-rows:1fr}
 .lbwrap{max-width:1240px;margin:0 auto;display:grid;gap:18px}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;
@@ -471,6 +482,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   <button class="av" id="accBtn" title="Mon compte" aria-label="Mon compte"></button>
  </div>
 </header>
+<div id="annBar"></div>
 <main>
  <aside>
   <div id="tsel" hidden></div>
@@ -685,7 +697,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   <div class="msg" id="supMsg"></div></div></div></div>
 <div class="ov" id="admOv"><div class="mod" role="dialog" aria-label="Administration" style="width:min(640px,96vw)">
  <div class="mh"><h3>Administration<small>Pouvoirs sur les joueurs et les codes</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
- <div class="tabs" id="admTabs"><button data-t="pl" class="on">Joueurs</button><button data-t="cd">Codes</button><button data-t="or">Achats<span id="orN"></span></button><button data-t="ms">Messages<span id="msN"></span></button></div>
+ <div class="tabs" id="admTabs"><button data-t="pl" class="on">Joueurs</button><button data-t="cd">Codes</button><button data-t="or">Achats<span id="orN"></span></button><button data-t="ms">Messages<span id="msN"></span></button><button data-t="an">📢 Annonces</button></div>
  <div class="mb">
   <div class="pane on" id="a-pl">
    <div class="row"><input id="aSearch" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur"><button id="aRefresh" style="flex:.4">Actualiser</button></div>
@@ -703,6 +715,17 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
    <div style="display:grid;gap:6px" id="oList"></div>
    <div class="msg" id="oMsg"></div>
   </div>
+  <div class="pane" id="a-an">
+   <div class="sec">Nouvelle annonce : visible par tous les joueurs, en bandeau en haut du site.</div>
+   <div class="scope" id="aAnnK" style="margin:0"><button data-k="info" class="on">📢 Info</button><button data-k="event">🎉 Événement</button><button data-k="alert">⚠️ Important</button></div>
+   <input id="aAnnTitle" maxlength="60" placeholder="Titre (facultatif)" aria-label="Titre de l'annonce">
+   <textarea id="aAnnTxt" maxlength="500" placeholder="Ton message… (500 caractères max)" aria-label="Message de l'annonce"></textarea>
+   <label class="row" style="gap:8px;align-items:center;justify-content:flex-start"><input type="checkbox" id="aAnnPop" checked style="width:auto;flex:none"> Afficher aussi en grand (popup) à chaque joueur</label>
+   <button class="gold" id="aAnnGo">Publier l'annonce</button>
+   <div class="msg" id="aAnnMsg"></div>
+   <div class="sec">Annonce en ligne</div>
+   <div id="aAnnCur"></div>
+  </div>
   <div class="pane" id="a-cd">
    <div class="sec">Créer un code</div>
    <div class="row"><input id="kName" placeholder="NOM DU CODE (lettres, chiffres, - _)" maxlength="20" style="text-transform:uppercase" aria-label="Nom du code"><button id="kRand" style="flex:.45">🎲 Générer</button></div>
@@ -716,6 +739,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   </div>
  </div>
 </div></div>
+<div class="ov" id="annOv" style="z-index:45"><div class="mod" role="dialog" aria-label="Annonce"><div class="annH"><i id="annOi"></i><h3 id="annOh"></h3></div><div class="mb"><p class="annT" id="annOt"></p><small id="annOd"></small><button class="gold" data-close>J'ai compris</button></div></div></div>
 <div class="ov" id="banOv" style="z-index:60"><div class="mod" style="text-align:center"><div class="mb" style="justify-items:center;padding:30px">
  <h3 style="font:800 24px Cinzel,serif;color:var(--red);margin:0">Compte suspendu</h3><p style="margin:0;color:var(--mut)">Un administrateur a suspendu ton compte. Tu ne peux plus jouer avec.</p><button class="gold" id="banOut">Se déconnecter</button>
 </div></div></div>
@@ -1643,6 +1667,31 @@ async function onUser(u){const first=firstAuth;firstAuth=false;
  const cloudCodes=Array.isArray(d.codes)?d.codes:[];usedCodes=[...cloudCodes,...usedCodes.filter(x=>!cloudCodes.some(y=>y.h===x.h))];st.set('lf_codes',usedCodes);
  user=u;pid=u.uid;pendingName=null;acctDel=0;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);
  if(MT.tid){mtSeats();setTimeout(mtAuto,800)}$('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
+// ---------- ANNONCES ----------
+const ANNK={info:['📢','Info'],event:['🎉','Événement'],alert:['⚠️','Important']};let ann=null;
+const annAgo=t=>{const m=Math.max(0,Math.round((Date.now()-(t||0))/60000));return m<1?"à l'instant":m<60?'il y a '+m+' min':m<1440?'il y a '+Math.round(m/60)+' h':'le '+new Date(t).toLocaleDateString('fr-FR')};
+function annOk(a){return a&&typeof a.x==='string'&&a.x.trim()&&a.id}
+function annShow(){const a=annOk(ann)?ann:null,bar=$('#annBar');
+ if(!a||st.get('lf_annx',null)===a.id){bar.innerHTML='';bar.removeAttribute('data-k');return}
+ const k=ANNK[a.k]?a.k:'info';bar.dataset.k=k;bar.title='Lire l\'annonce';
+ bar.innerHTML=`<span class="ai">${ANNK[k][0]}</span><span class="at">${a.h?'<b>'+esc(a.h)+'</b>':''}${esc(a.x.replace(/\s+/g,' '))}</span><span class="am">Lire</span><button class="ax" aria-label="Masquer l'annonce" title="Masquer">✕</button>`}
+function annOpen(){const a=annOk(ann)?ann:null;if(!a)return;const k=ANNK[a.k]?a.k:'info';const m=$('#annOv .mod');
+ m.style.setProperty('--a1',{info:'#1d4f8a',event:'#a8741a',alert:'#a3202a'}[k]);$('#annOi').textContent=ANNK[k][0];$('#annOh').textContent=a.h||'Annonce';$('#annOt').textContent=a.x;$('#annOd').textContent=ANNK[k][1]+' · '+annAgo(a.t);
+ $('#annOv').classList.add('on');st.set('lf_anns',a.id)}
+$('#annBar').onclick=e=>{if(e.target.closest('.ax')){st.set('lf_annx',ann&&ann.id);annShow();return}annOpen()};
+function annSet(v){const prev=ann&&ann.id;ann=v||null;annShow();if(isAdmin&&$('#a-an').classList.contains('on'))annCur();
+ if(annOk(ann)&&ann.pop&&st.get('lf_anns',null)!==ann.id&&!$('#banOv').classList.contains('on')){const go=()=>document.querySelector('.ov.on:not(#annOv)')?setTimeout(go,1500):annOpen();setTimeout(go,prev===ann.id?0:600)}}
+function annListen(){try{fb.db.ref('announce').on('value',s=>annSet(s.val()),e=>console.warn('annonces',e))}catch(e){console.warn(e)}}
+let annK='info';
+$('#aAnnK').onclick=e=>{const b=e.target.closest('button');if(!b)return;annK=b.dataset.k;$('#aAnnK').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))};
+function annCur(){const a=annOk(ann)?ann:null;$('#aAnnCur').innerHTML=a?`<div class="annPv"><b>${ANNK[a.k]?ANNK[a.k][0]:'📢'} ${esc(a.h||'Annonce')}</b> <small style="color:var(--mut)">· ${annAgo(a.t)}${a.pop?' · popup':''}</small><br>${esc(a.x)}</div><button class="danger" id="aAnnDel" style="margin-top:6px">Retirer l'annonce</button>`:'<div class="sec">Aucune annonce en ligne.</div>'}
+function annAdm(){annCur()}
+$('#aAnnCur').onclick=async e=>{const b=e.target.closest('#aAnnDel');if(!b)return;if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer le retrait';return}
+ try{await fb.db.ref('announce').remove();msg('#aAnnMsg','Annonce retirée',1)}catch(x){console.warn(x);msg('#aAnnMsg','Refusé par Firebase — vérifie les règles (section « announce »)')}};
+$('#aAnnGo').onclick=async()=>{const x=$('#aAnnTxt').value.trim(),h=$('#aAnnTitle').value.trim().slice(0,60);if(x.length<2)return msg('#aAnnMsg','Écris un message');if(!fb||!isAdmin)return msg('#aAnnMsg','Réservé aux administrateurs');
+ const b=$('#aAnnGo');b.disabled=true;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+ try{await fb.db.ref('announce').set({id,x:x.slice(0,500),h,k:annK,pop:$('#aAnnPop').checked,t:now_(),by:pname||''});msg('#aAnnMsg','Annonce publiée pour tous les joueurs ✓',1);$('#aAnnTxt').value='';$('#aAnnTitle').value=''}
+ catch(x){console.warn(x);msg('#aAnnMsg','Refusé par Firebase — ajoute la section « announce » aux règles')}finally{b.disabled=false}};
 // ---------- POUVOIRS ADMIN ----------
 
 function listenAdmin(uid){
@@ -1767,12 +1816,12 @@ $('#mThread').onclick=async e=>{const a=e.target.closest('button')?.dataset.m;if
   else if(a==='player'){aSel=id;$('#admTabs [data-t=pl]').click()}}
  catch(x){msg('#mMsg','Refusé par Firebase — vérifie les règles (partie « support »)')}};
 $('#mThread').addEventListener('keydown',e=>{if(e.target.id==='mIn'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#mThread [data-m=send]').click()}});
-tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else if(t==='or')oLoad();else if(t==='ms')mR();else admLoad()});
+tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else if(t==='or')oLoad();else if(t==='ms')mR();else if(t==='an')annAdm();else admLoad()});
 $('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad();oLoad()};
 async function logout(force){if(anyBusy()&&!force)return msg('#pMsg','Termine la partie en cours');if(!banned)await pushNow();try{await fb.auth.signOut()}catch(e){}}
 const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.append(t)});
 async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
- firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
+ firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);annListen();mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
 if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete('v');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(st.get('lf_updDone',0)){st.set('lf_updDone',0);setTimeout(()=>toast('✨ Site mis à jour !','w'),600)}}
 renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();dUpd();hlR();bjR();crHist();mnR();pkClear();pkR();wDraw();
