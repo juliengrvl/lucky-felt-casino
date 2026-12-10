@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261210164106">
+<meta name="lf-version" content="20261210170108">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -682,10 +682,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
    <div class="sec">Jeu</div>
    <div class="set"><span>Sons<small>Effets sonores des jeux</small></span><button class="sw" id="sSound" aria-label="Sons"></button></div>
    <div class="set"><span>Célébration de victoire<small>Le perso du casino danse quand tu gagnes</small></span><button class="sw" id="sCel" aria-label="Célébration de victoire"></button></div>
-   <div class="set" style="flex-wrap:wrap;gap:8px"><span style="flex:1 1 100%">Son de victoire<small id="sCelName">Jingle du casino</small></span>
-    <button id="sCelPick" style="flex:1">🎵 Choisir un son</button><button id="sCelTest" style="flex:.6">▶ Tester</button><button id="sCelDel" class="ghost" style="flex:.6">Retirer</button>
-    <span class="row" style="flex:1 1 100%;gap:6px;align-items:center;font-size:12px;color:var(--mut)">Début à <input id="sCelFrom" type="number" min="0" step="0.5" style="width:70px;flex:none"> s · durée <input id="sCelDur" type="number" min="2" max="15" step="1" style="width:60px;flex:none"> s</span>
-    <small style="flex:1 1 100%;font-size:11px;color:var(--mut)">Le fichier reste sur cet appareil : il n'est jamais envoyé sur le site.</small><input type="file" id="sCelIn" accept="audio/*,video/mp4,video/quicktime,.m4a,.mp3,.mp4,.mov" hidden></div>
+   <div class="set"><span>Son de victoire<small id="sCelName">Jingle du casino</small></span><button class="sw" id="sCelSnd" aria-label="Son de victoire"></button></div>
    <div class="set"><span>Animations rapides<small>Distribution et roue plus rapides</small></span><button class="sw" id="sFast" aria-label="Animations rapides"></button></div>
    <div class="set"><span>Mise par défaut<small>Au chargement du site</small></span><input id="sDef" type="number" min="1" aria-label="Mise par défaut"></div>
    <div class="sec">Jeu responsable</div>
@@ -732,7 +729,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   <div class="msg" id="supMsg"></div></div></div></div>
 <div class="ov" id="admOv"><div class="mod" role="dialog" aria-label="Administration" style="width:min(640px,96vw)">
  <div class="mh"><h3>Administration<small>Pouvoirs sur les joueurs et les codes</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
- <div class="tabs" id="admTabs"><button data-t="pl" class="on">Joueurs</button><button data-t="cd">Codes</button><button data-t="or">Achats<span id="orN"></span></button><button data-t="ms">Messages<span id="msN"></span></button><button data-t="an">📢 Annonces</button></div>
+ <div class="tabs" id="admTabs"><button data-t="pl" class="on">Joueurs</button><button data-t="cd">Codes</button><button data-t="or">Achats<span id="orN"></span></button><button data-t="ms">Messages<span id="msN"></span></button><button data-t="an">📢 Annonces</button><button data-t="sn">🎵 Son</button></div>
  <div class="mb">
   <div class="pane on" id="a-pl">
    <div class="row"><input id="aSearch" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur"><button id="aRefresh" style="flex:.4">Actualiser</button></div>
@@ -749,6 +746,18 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
    <div class="sec">Achats en attente. Normalement activés automatiquement. Ici n'apparaissent que les achats à vérifier (Stripe → Paiements → « Référence client » = ID du joueur__article).</div>
    <div style="display:grid;gap:6px" id="oList"></div>
    <div class="msg" id="oMsg"></div>
+  </div>
+  <div class="pane" id="a-sn">
+   <div class="sec">Son de victoire joué chez <b>tous les joueurs</b> quand ils gagnent. Eux peuvent seulement le couper dans leurs réglages.</div>
+   <div id="aSnCur"></div>
+   <div class="sec">Nouveau son</div>
+   <div class="row"><button id="aSnPick" class="gold">🎵 Choisir un fichier (audio ou vidéo)</button></div><input type="file" id="aSnIn" accept="audio/*,video/*,.m4a,.mp3,.mp4,.mov,.wav" hidden>
+   <div class="sec" id="aSnName" style="margin:0">Aucun fichier choisi</div>
+   <div class="lab"><span>Début de l'extrait (secondes)</span><span>Durée (1 à 15 s)</span></div>
+   <div class="row"><input id="aSnFrom" type="number" min="0" step="0.1" value="0" aria-label="Début de l'extrait en secondes"><input id="aSnDur" type="number" min="1" max="15" step="0.5" value="8" aria-label="Durée de l'extrait en secondes"></div>
+   <div class="row"><button id="aSnTry" disabled>▶ Écouter l'extrait</button><button id="aSnGo" class="gold" disabled>Publier pour tous</button></div>
+   <div class="msg" id="aSnMsg"></div>
+   <div class="sec" style="margin:0;font-size:11.5px">Le son est diffusé publiquement sur le site : utilise un son que tu as le droit de diffuser.</div>
   </div>
   <div class="pane" id="a-an">
    <div class="sec">Nouvelle annonce : visible par tous les joueurs, en bandeau en haut du site.</div>
@@ -1657,7 +1666,7 @@ function renderMe(){renderAuth();renderAdmSet();['#accBtn','#accAv','#phPrev'].f
  $('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';$('#pName').value=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
  $('#pStats').innerHTML=[['Solde',fmt(bal)],['Niveau',L_(xp)],['Parties jouées',stats.n],['Plus gros gain','+'+fmt(stats.best)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
- $('#sSound').setAttribute('aria-pressed',!muted);$('#sCel').setAttribute('aria-pressed',prefs.cel!==false);$('#sCelName').textContent=prefs.celName?'🎵 '+prefs.celName:'Jingle du casino';$('#sCelDel').disabled=!prefs.celName;$('#sCelFrom').value=+prefs.celFrom||0;$('#sCelDur').value=+prefs.celDur||6;$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sDef').value=prefs.def;$('#sLim').value=prefs.limit;$('#sBreak').value=prefs.brk;
+ $('#sSound').setAttribute('aria-pressed',!muted);$('#sCel').setAttribute('aria-pressed',prefs.cel!==false);$('#sCelSnd').setAttribute('aria-pressed',prefs.celSnd!==false);$('#sCelName').textContent=typeof WSND!=='undefined'&&WSND&&WSND.a?'🎵 Son choisi par les admins':'Jingle du casino';$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sDef').value=prefs.def;$('#sLim').value=prefs.limit;$('#sBreak').value=prefs.brk;
  $('#cList').innerHTML=usedCodes.length?usedCodes.map(u=>`<div><span>${esc(u.c)}</span><b style="color:var(--grn)">+${fmt(u.v)}</b></div>`).join(''):'<div><span>Aucun code utilisé</span></div>'}
 $('#accBtn').onclick=()=>{renderMe();openOv('#accOv')};
 function openShop(c){renderMe();openOv('#accOv');$('#accTabs [data-t=shop]').click();if(c){const b=$('#shCat [data-c='+c+']');if(b)b.click()}}
@@ -1742,22 +1751,46 @@ async function onUser(u){const first=firstAuth;firstAuth=false;
  user=u;pid=u.uid;pendingName=null;acctDel=0;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);
  if(MT.tid){mtSeats();setTimeout(mtAuto,800)}$('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
 // ---------- CÉLÉBRATION DE VICTOIRE ----------
-let celT=0,celA=null,celUrl='',celStop=0,celLast=0;
+let celT=0,celStop=0,celLast=0;
 const idb=(mode,fn)=>new Promise((res,rej)=>{let r;try{r=indexedDB.open('lf_media',1)}catch(e){return rej(e)}r.onupgradeneeded=()=>r.result.createObjectStore('m');r.onerror=()=>rej(r.error);r.onsuccess=()=>{const tx=r.result.transaction('m',mode),q=fn(tx.objectStore('m'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)}});
-function celSet(blob){if(celUrl)URL.revokeObjectURL(celUrl);celA=null;celUrl='';if(blob){celUrl=URL.createObjectURL(blob);celA=new Audio(celUrl);celA.preload='auto'}}
-idb('readonly',st_=>st_.get('win')).then(b=>{if(b)celSet(b)}).catch(()=>{});
+// son de victoire commun, choisi par les admins (winSound/meta + winSound/data), gardé en cache sur l'appareil
+var WSND={meta:null,a:null,url:''};
+function wsSet(blob){if(WSND.a)try{WSND.a.pause()}catch(e){}if(WSND.url)URL.revokeObjectURL(WSND.url);WSND.a=null;WSND.url='';if(blob){WSND.url=URL.createObjectURL(blob);WSND.a=new Audio(WSND.url);WSND.a.preload='auto'}if(typeof renderMe==='function')try{renderMe()}catch(e){}}
+const wsDur=()=>Math.min(15,Math.max(1,+(WSND.meta&&WSND.meta.dur)||6));
+idb('readonly',x=>x.get('global')).then(c=>{if(c&&c.b&&!WSND.a){WSND.meta=WSND.meta||{id:c.id,dur:c.dur,n:c.n};wsSet(c.b)}}).catch(()=>{});
+async function wsLoad(meta){WSND.meta=meta&&meta.id?meta:null;if(!WSND.meta){wsSet(null);idb('readwrite',x=>x.delete('global')).catch(()=>{});if(isAdmin)wsCur();return}
+ try{const c=await idb('readonly',x=>x.get('global'));if(c&&c.id===WSND.meta.id&&c.b){if(!WSND.a)wsSet(c.b);if(isAdmin)wsCur();return}}catch(e){}
+ try{const d=(await fb.db.ref('winSound/data').get()).val();if(typeof d!=='string'||!d.startsWith('data:audio/'))return;const b=await (await fetch(d)).blob();wsSet(b);idb('readwrite',x=>x.put({id:WSND.meta.id,dur:WSND.meta.dur,n:WSND.meta.n,b},'global')).catch(()=>{})}catch(e){console.warn('son de victoire',e)}if(isAdmin)wsCur()}
+function wsListen(){try{fb.db.ref('winSound/meta').on('value',x=>wsLoad(x.val()),()=>{})}catch(e){}}
 function celJingle(){[[523,0],[659,.12],[784,.24],[1047,.36],[784,.6],[1047,.72],[1319,.9]].forEach(([f,t])=>tone(f,.22,'triangle',.07,t));[262,330,392].forEach(f=>tone(f,.9,'sine',.03,.9))}
-function celSound(){if(muted)return;if(celA){if(!celA.paused&&Date.now()-celLast<1500)return;celLast=Date.now();clearTimeout(celStop);try{celA.currentTime=Math.max(0,+prefs.celFrom||0);celA.volume=1;const p=celA.play();if(p&&p.catch)p.catch(()=>celJingle())}catch(e){celJingle()}celStop=setTimeout(()=>{try{celA.pause()}catch(e){}},Math.min(15,Math.max(2,+prefs.celDur||6))*1000);return}
+const celSndOn=()=>!muted&&prefs.celSnd!==false;
+function celSound(){if(muted)return;if(prefs.celSnd===false)return sWin();if(WSND.a){if(!WSND.a.paused&&Date.now()-celLast<1500)return;celLast=Date.now();clearTimeout(celStop);const a=WSND.a;try{a.currentTime=0;a.volume=1;const p=a.play();if(p&&p.catch)p.catch(()=>celJingle())}catch(e){celJingle()}celStop=setTimeout(()=>{try{a.pause()}catch(e){}},wsDur()*1000+200);return}
  if(Date.now()-celLast<2500)return sWin();celLast=Date.now();celJingle()}
-function celebrate(gain){if(prefs.cel===false)return false;const c=$('#celeb'),T=celA&&!muted?Math.min(15,Math.max(2,+prefs.celDur||6)):3.4;$('#celAmt').textContent='+'+fmt(gain)+' jetons';
+function celebrate(gain){if(prefs.cel===false)return false;const c=$('#celeb'),T=WSND.a&&celSndOn()?Math.max(3,wsDur()):3.4;$('#celAmt').textContent='+'+fmt(gain)+' jetons';
  c.style.setProperty('--co',(T-.45)+'s');c.classList.remove('on');void c.offsetWidth;c.classList.add('on');clearTimeout(celT);celT=setTimeout(()=>c.classList.remove('on'),T*1000);celSound();return true}
 $('#sCel').onclick=()=>{prefs.cel=prefs.cel===false;savePrefs();renderMe();if(prefs.cel)celebrate(100)};
-$('#sCelPick').onclick=()=>$('#sCelIn').click();
-$('#sCelIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>15e6)return toast('Fichier trop lourd (15 Mo max)');
- try{await idb('readwrite',st_=>st_.put(f,'win'));celSet(f);prefs.celName=f.name.slice(0,60);savePrefs();renderMe();toast('🎵 Son de victoire enregistré sur cet appareil','w');celSound()}catch(x){console.warn(x);toast('Impossible d\'enregistrer ce son sur cet appareil')}};
-$('#sCelTest').onclick=()=>{celLast=0;celSound();const c=$('#celeb');if(prefs.cel!==false){celebrate(1000)}};
-$('#sCelDel').onclick=async()=>{try{await idb('readwrite',st_=>st_.delete('win'))}catch(e){}if(celA)try{celA.pause()}catch(e){}celSet(null);delete prefs.celName;savePrefs();renderMe();toast('Son personnalisé retiré : retour au jingle du casino')};
-$('#sCelFrom').onchange=()=>{prefs.celFrom=Math.max(0,+$('#sCelFrom').value||0);savePrefs()};$('#sCelDur').onchange=()=>{prefs.celDur=Math.min(15,Math.max(2,Math.round(+$('#sCelDur').value||6)));$('#sCelDur').value=prefs.celDur;savePrefs()};
+$('#sCelSnd').onclick=()=>{prefs.celSnd=prefs.celSnd===false;savePrefs();renderMe();if(prefs.celSnd){celLast=0;celSound()}else if(WSND.a)try{WSND.a.pause()}catch(e){}};
+// admin : choisir, découper et publier le son (WAV mono 22 kHz, 15 s max)
+let wsBuf=null,wsName='',wsPrev=null;
+function wsCur(){const box=$('#aSnCur');if(!box)return;box.innerHTML=WSND.meta?`<div class="annPv"><b>🎵 ${esc(WSND.meta.n||'Son personnalisé')}</b> <small style="color:var(--mut)">· ${(+WSND.meta.dur||0).toFixed(1).replace('.',',')} s${WSND.meta.t?' · '+annAgo(WSND.meta.t):''}</small></div><div class="row" style="margin-top:6px"><button id="aSnPlay">▶ Écouter le son actuel</button><button class="danger" id="aSnDel">Retirer (retour au jingle)</button></div>`:'<div class="sec">Aucun son choisi : les joueurs entendent le jingle du casino.</div><div class="row"><button id="aSnPlay">▶ Écouter le jingle</button></div>'}
+function wsAdm(){wsCur()}
+$('#aSnCur').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='aSnPlay'){if(WSND.a){celLast=0;try{WSND.a.currentTime=0;WSND.a.play()}catch(x){}}else celJingle();return}
+ if(b.id==='aSnDel'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer le retrait';return}try{await fb.db.ref('winSound').remove();msg('#aSnMsg','Son retiré : retour au jingle du casino',1)}catch(x){console.warn(x);msg('#aSnMsg','Refusé par Firebase — ajoute la section « winSound » aux règles')}}};
+$('#aSnPick').onclick=()=>$('#aSnIn').click();
+$('#aSnIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>60e6)return msg('#aSnMsg','Fichier trop lourd (60 Mo max)');msg('#aSnMsg','Lecture du fichier…',1);
+ try{const ab=await f.arrayBuffer();ac=ac||new(window.AudioContext||window.webkitAudioContext)();wsBuf=await new Promise((res,rej)=>{const r=ac.decodeAudioData(ab,res,rej);if(r&&r.then)r.then(res,rej)});wsName=f.name.replace(/\.[^.]+$/,'').slice(0,40);
+  $('#aSnName').textContent='🎵 '+f.name+' · '+wsBuf.duration.toFixed(1).replace('.',',')+' s';$('#aSnDur').value=Math.min(8,Math.floor(wsBuf.duration*2)/2)||1;$('#aSnFrom').value=0;$('#aSnTry').disabled=$('#aSnGo').disabled=false;msg('#aSnMsg','Choisis le début et la durée, écoute, puis publie',1)}
+ catch(x){console.warn(x);wsBuf=null;$('#aSnTry').disabled=$('#aSnGo').disabled=true;msg('#aSnMsg','Impossible de lire le son de ce fichier')}};
+async function wsCut(){const from=Math.max(0,+$('#aSnFrom').value||0),dur=Math.min(15,Math.max(1,+$('#aSnDur').value||8)),sr=22050;if(from>=wsBuf.duration)throw new Error('début');
+ const d=Math.min(dur,wsBuf.duration-from),n=Math.ceil(d*sr),oc=new(window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,n,sr),src=oc.createBufferSource();src.buffer=wsBuf;src.connect(oc.destination);src.start(0,from,d);
+ const r=await oc.startRendering(),x=r.getChannelData(0),fade=Math.min(n,sr*.25|0),fi=Math.min(n,sr*.02|0),ab=new ArrayBuffer(44+n*2),v=new DataView(ab),w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ for(let i=0;i<n;i++){let s_=Math.max(-1,Math.min(1,x[i]));if(i<fi)s_*=i/fi;if(i>n-fade)s_*=(n-i)/fade;v.setInt16(44+i*2,s_*32767,true)}return {blob:new Blob([ab],{type:'audio/wav'}),dur:Math.round(d*10)/10}}
+$('#aSnTry').onclick=async()=>{if(!wsBuf)return;try{const c=await wsCut();if(wsPrev){wsPrev.pause();URL.revokeObjectURL(wsPrev.src)}wsPrev=new Audio(URL.createObjectURL(c.blob));wsPrev.play();msg('#aSnMsg','Extrait de '+String(c.dur).replace('.',',')+' s',1)}catch(x){msg('#aSnMsg','Début trop loin : le fichier dure '+wsBuf.duration.toFixed(1)+' s')}};
+$('#aSnGo').onclick=async()=>{if(!wsBuf||!fb||!isAdmin)return;const b=$('#aSnGo');b.disabled=true;
+ try{const c=await wsCut(),data=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(c.blob)});if(data.length>1450000)throw new Error('trop lourd');
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);await fb.db.ref('winSound').set({data,meta:{id,n:wsName||'Son personnalisé',dur:c.dur,t:now_(),by:pname||''}});msg('#aSnMsg','🎵 Son publié : tous les joueurs l\'entendront à leur prochaine victoire',1)}
+ catch(x){console.warn(x);msg('#aSnMsg',x&&x.message==='début'?'Le début dépasse la fin du fichier':'Refusé par Firebase — ajoute la section « winSound » aux règles')}finally{b.disabled=false}};
 // ---------- MES GAINS ----------
 let gnWho=null,gnSt=null,gnSort='net';
 function gnOpen(sv,who){gnWho=who==null?null:who;gnSt=sv;gnR();$('#gnOv').classList.add('on')}
@@ -1926,12 +1959,12 @@ $('#mThread').onclick=async e=>{const a=e.target.closest('button')?.dataset.m;if
   else if(a==='player'){aSel=id;$('#admTabs [data-t=pl]').click()}}
  catch(x){msg('#mMsg','Refusé par Firebase — vérifie les règles (partie « support »)')}};
 $('#mThread').addEventListener('keydown',e=>{if(e.target.id==='mIn'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#mThread [data-m=send]').click()}});
-tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else if(t==='or')oLoad();else if(t==='ms')mR();else if(t==='an')annAdm();else admLoad()});
+tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else if(t==='or')oLoad();else if(t==='ms')mR();else if(t==='an')annAdm();else if(t==='sn')wsAdm();else admLoad()});
 $('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad();oLoad()};
 async function logout(force){if(anyBusy()&&!force)return msg('#pMsg','Termine la partie en cours');if(!banned)await pushNow();try{await fb.auth.signOut()}catch(e){}}
 const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.append(t)});
 async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
- firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);annListen();mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
+ firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);annListen();wsListen();mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
 if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete('v');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(st.get('lf_updDone',0)){st.set('lf_updDone',0);setTimeout(()=>toast('✨ Site mis à jour !','w'),600)}}
 renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();dUpd();hlR();bjR();crHist();mnR();pkClear();pkR();wDraw();
