@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261210144432">
+<meta name="lf-version" content="20261210154440">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -730,9 +730,12 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   <div class="pane" id="a-cd">
    <div class="sec">Créer un code</div>
    <div class="row"><input id="kName" placeholder="NOM DU CODE (lettres, chiffres, - _)" maxlength="20" style="text-transform:uppercase" aria-label="Nom du code"><button id="kRand" style="flex:.45">🎲 Générer</button></div>
-   <div class="lab"><span>Montant du code</span><span>Utilisations max (0 = illimité)</span></div>
+   <div class="lab"><span>Montant du code</span></div>
    <div class="qchips" id="kPre"><button data-v="100">100</button><button data-v="500">500</button><button data-v="1000">1 000</button><button data-v="5000">5 000</button><button data-v="10000">10 000</button><button data-v="100000">100 000</button></div>
-   <div class="row"><input id="kVal" type="number" min="1" placeholder="Jetons" aria-label="Jetons"><input id="kMax" type="number" min="0" placeholder="Utilisations max (0 = illimité)" aria-label="Utilisations max"></div>
+   <div class="row"><input id="kVal" type="number" min="1" placeholder="Jetons" aria-label="Jetons"></div>
+   <div class="lab"><span>Nombre de codes au total</span><span>Utilisations par personne</span></div>
+   <div class="row"><input id="kMax" type="number" min="0" placeholder="Total (0 = illimité)" aria-label="Nombre total d'utilisations, 0 = illimité"><input id="kPp" type="number" min="0" value="1" placeholder="Par personne (0 = illimité)" aria-label="Utilisations par personne, 0 = illimité"></div>
+   <div class="sec" style="margin:0;font-size:11.5px">0 = illimité. Exemple : 50 au total et 2 par personne → 50 utilisations en tout, chaque joueur peut l'utiliser 2 fois.</div>
    <button class="gold" id="kGo">Créer le code</button>
    <div class="msg" id="kMsg"></div>
    <div class="sec">Codes existants</div>
@@ -1639,8 +1642,8 @@ const hc=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h
 let redeemOn=0;async function redeem(){if(redeemOn)return;redeemOn=1;$('#cGo').disabled=true;try{await redeem0()}finally{redeemOn=0;$('#cGo').disabled=false}}
 async function redeem0(){const c=$('#cIn').value.trim().toUpperCase();if(!c)return;
  if(user&&fb&&/^[A-Z0-9_-]{3,20}$/.test(c)){try{const k=(await fb.db.ref('codes/'+c).get()).val();
-  if(k){if(!k.on)return msg('#cMsg','Ce code est désactivé');if(k.claims&&k.claims[user.uid])return msg('#cMsg','Tu as déjà utilisé ce code');const uses=k.uses||0;if(k.max>0&&uses>=k.max)return msg('#cMsg','Ce code a atteint sa limite d\'utilisations');
-   await fb.db.ref('codes/'+c).update({uses:uses+1,['claims/'+user.uid]:true});const v=Number(k.v)||0;usedCodes.unshift({h:'db:'+c,c,v});st.set('lf_codes',usedCodes);setBal(v);sWin();confetti();toast('Code '+c+' : +'+fmt(v)+' jetons','w');msg('#cMsg','+'+fmt(v)+' jetons ajoutés !',1);$('#cIn').value='';renderMe();return}}
+  if(k){if(!k.on)return msg('#cMsg','Ce code est désactivé');const cl0=k.claims&&k.claims[user.uid],n0=cl0===true?1:(+cl0||0),pp=k.pp==null?1:(+k.pp||0);if(pp>0&&n0>=pp)return msg('#cMsg',pp>1?'Tu as déjà utilisé ce code '+pp+' fois (maximum par personne)':'Tu as déjà utilisé ce code');const uses=k.uses||0;if(k.max>0&&uses>=k.max)return msg('#cMsg','Ce code a atteint sa limite d\'utilisations');
+   await fb.db.ref('codes/'+c).update({uses:uses+1,['claims/'+user.uid]:n0+1});const v=Number(k.v)||0;usedCodes.unshift({h:'db:'+c+(n0?':'+(n0+1):''),c,v});st.set('lf_codes',usedCodes);setBal(v);sWin();confetti();toast('Code '+c+' : +'+fmt(v)+' jetons','w');msg('#cMsg','+'+fmt(v)+' jetons ajoutés !'+(pp>1?' ('+(n0+1)+'/'+pp+' pour toi)':pp===0&&n0?' ('+(n0+1)+'e utilisation)':''),1);$('#cIn').value='';renderMe();return}}
   catch(e){console.warn(e);return msg('#cMsg','Code refusé (déjà utilisé ou limite atteinte)')}}
  const h=hc(c),v=CODES[h];
  if(!v){msg('#cMsg','Code invalide');sLose();return}if(usedCodes.some(u=>u.h===h)){msg('#cMsg','Code déjà utilisé sur cet appareil');return}
@@ -1787,11 +1790,11 @@ function dBal(){const u=aUsers[aSel],el=$('#dBal'),pe=$('#dPend');if(!u||!el||!p
  pe.innerHTML=`⏳ En attente — le joueur n'est pas connecté : ${l.join(', ')}<br>Solde prévu à sa prochaine connexion : <b>${fmt(b)}</b>`}
 $('#aSearch').oninput=admList;$('#aRefresh').onclick=admLoad;
 async function kLoad(){try{const d=(await fb.db.ref('codes').get()).val()||{};
- $('#kList').innerHTML=Object.entries(d).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([c,k])=>`<div class="krow"><span><b>${esc(c)}</b> ${k.on?'':'<span class="bad">· désactivé</span>'}<small>+${fmt(Number(k.v)||0)} jetons · ${k.uses||0}${k.max>0?' / '+k.max:''} utilisations</small></span><button data-k="${esc(c)}" data-o="copy">Copier</button><button data-k="${esc(c)}" data-o="tog">${k.on?'Désactiver':'Activer'}</button><button data-k="${esc(c)}" data-o="del" class="danger">Suppr.</button></div>`).join('')||'<div class="sec">Aucun code pour l\'instant</div>'}
+ $('#kList').innerHTML=Object.entries(d).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([c,k])=>`<div class="krow"><span><b>${esc(c)}</b> ${k.on?'':'<span class="bad">· désactivé</span>'}<small>+${fmt(Number(k.v)||0)} jetons · ${k.uses||0}${k.max>0?' / '+k.max+' utilisés · reste '+Math.max(0,k.max-(k.uses||0)):' utilisations (illimité)'} · ${k.pp==null||k.pp==1?'1 fois':+k.pp?k.pp+' fois':'illimité'} par personne · ${Object.keys(k.claims||{}).length} joueur${Object.keys(k.claims||{}).length>1?'s':''}</small></span><button data-k="${esc(c)}" data-o="copy">Copier</button><button data-k="${esc(c)}" data-o="tog">${k.on?'Désactiver':'Activer'}</button><button data-k="${esc(c)}" data-o="del" class="danger">Suppr.</button></div>`).join('')||'<div class="sec">Aucun code pour l\'instant</div>'}
  catch(e){$('#kList').innerHTML='<div class="sec bad">Accès refusé — vérifie les règles Firebase.</div>'}}
-$('#kGo').onclick=async()=>{const c=$('#kName').value.trim().toUpperCase(),v=Math.round(Number($('#kVal').value)),m=Math.max(0,Math.round(Number($('#kMax').value)||0));
+$('#kGo').onclick=async()=>{const c=$('#kName').value.trim().toUpperCase(),v=Math.round(Number($('#kVal').value)),m=Math.max(0,Math.round(Number($('#kMax').value)||0)),pp=$('#kPp').value.trim()===''?1:Math.max(0,Math.round(Number($('#kPp').value)||0));
  if(!/^[A-Z0-9_-]{3,20}$/.test(c))return msg('#kMsg','Nom : 3 à 20 lettres, chiffres, - ou _');if(!(v>0))return msg('#kMsg','Indique un nombre de jetons');
- try{if((await fb.db.ref('codes/'+c).get()).exists())return msg('#kMsg','Ce code existe déjà');await fb.db.ref('codes/'+c).set({v,max:m,uses:0,on:true,t:now_()});msg('#kMsg','Code '+c+' créé : +'+fmt(v)+' jetons'+(m?' · '+m+' utilisations':' · illimité'),1);$('#kName').value='';kLoad()}
+ try{if((await fb.db.ref('codes/'+c).get()).exists())return msg('#kMsg','Ce code existe déjà');await fb.db.ref('codes/'+c).set({v,max:m,pp,uses:0,on:true,t:now_()});msg('#kMsg','Code '+c+' créé : +'+fmt(v)+' jetons · '+(m?m+' au total':'total illimité')+' · '+(pp?pp+' fois':'illimité')+' par personne',1);$('#kName').value='';kLoad()}
  catch(e){console.warn(e);msg('#kMsg','Refusé par Firebase — vérifie les règles')}};
 $('#kRand').onclick=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';$('#kName').value='LC-'+Array.from({length:6},()=>A[Math.random()*A.length|0]).join('')};
 $('#kPre').onclick=e=>{const b=e.target.closest('button');if(b)$('#kVal').value=b.dataset.v};
