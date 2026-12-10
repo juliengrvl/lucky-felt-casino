@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261210172529">
+<meta name="lf-version" content="20261210174504">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -305,7 +305,11 @@ aside.nobet>#tsel+.lab,aside.nobet>#tsel+.lab+.row,aside.nobet>.chips{display:no
 .rls.me{border-color:var(--gold)}.rls.empty{justify-content:center;border-style:dashed;font-size:11px;padding:0 4px}
 .rc .ob{position:absolute;left:1px;bottom:1px;display:flex;flex-wrap:wrap;gap:1px;pointer-events:none;max-width:100%}.rc .ob b{min-width:10px;height:10px;padding:0 2px;border-radius:5px;font-size:7px;line-height:10px;color:#fff;box-shadow:0 0 0 1px #000b;text-shadow:0 0 2px #000}
 @media(max-width:760px){.rls i{display:none}.rls{padding:3px 5px}}
-@media(max-width:760px){.rldl{position:absolute;top:4px;right:6px;width:78px;height:44px;margin:0;z-index:3}#g-roulette .rinfo{padding-top:64px}.rldl::after{display:none}.pkdl{width:calc(var(--cw)*1.9);height:calc(var(--cw)*1.07)}#g-blackjack .rules{display:none}#g-blackjack{justify-content:space-evenly;padding:4px}.bjdlr{width:calc(var(--cw)*2.2);height:calc(var(--cw)*1.24);margin-bottom:calc(var(--cw)*-.2)}.hands.n3{--cw:clamp(26px,min(9cqw,11cqh),60px)}.hands.n5{--cw:clamp(22px,min(6.4cqw,9cqh),46px)}.hands .tag{font-size:10px;padding:2px 6px}}
+@media(max-width:760px){.rldl{position:absolute;top:4px;right:6px;width:78px;height:44px;margin:0;z-index:3}#g-roulette .rinfo{padding-top:64px}
+#g-roulette:has(#rlSeats:not([hidden])) .rinfo{padding-top:0;gap:4px}
+#g-roulette:has(#rlSeats:not([hidden])) .rinfo #rHist{display:none}
+@media(max-width:760px){#g-roulette:has(#rlSeats:not([hidden])) .rinfo{max-width:56%;gap:3px}#g-roulette:has(#rlSeats:not([hidden])) .rres{width:44px;font-size:20px;border-width:2px}#g-roulette:has(#rlSeats:not([hidden])) .rinfo .tag{font-size:12px;padding:3px 9px;line-height:1.25}#g-roulette:has(#rlSeats:not([hidden])) .rinfo{grid-template-columns:auto auto;align-items:center;column-gap:8px}#g-roulette:has(#rlSeats:not([hidden])) #rMsg{grid-column:1/-1;grid-row:2}#g-roulette:has(#rlSeats:not([hidden])) #rRes{grid-row:1}#g-roulette:has(#rlSeats:not([hidden])) #rTot{grid-row:1}}
+#g-roulette .rtop{overflow:hidden}.rldl::after{display:none}.pkdl{width:calc(var(--cw)*1.9);height:calc(var(--cw)*1.07)}#g-blackjack .rules{display:none}#g-blackjack{justify-content:space-evenly;padding:4px}.bjdlr{width:calc(var(--cw)*2.2);height:calc(var(--cw)*1.24);margin-bottom:calc(var(--cw)*-.2)}.hands.n3{--cw:clamp(26px,min(9cqw,11cqh),60px)}.hands.n5{--cw:clamp(22px,min(6.4cqw,9cqh),46px)}.hands .tag{font-size:10px;padding:2px 6px}}
 /* poker */
 .board{display:flex;gap:4px}.board .card{margin-left:0}
 #g-poker{justify-content:space-evenly}
