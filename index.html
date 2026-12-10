@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261210122557">
+<meta name="lf-version" content="20261210122829">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -384,6 +384,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:#08140f;border:1p
 body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 .dhand{position:absolute;left:0;top:0;z-index:45;pointer-events:none;opacity:0;transition:opacity .3s;transform-origin:50% 94%;filter:drop-shadow(0 12px 10px #000a) drop-shadow(0 2px 2px #0006)}.dhand.on{opacity:1}.dhand svg{display:block;width:100%;height:100%}
 .card .fov{position:absolute;inset:0;margin:0;width:auto;height:auto;z-index:3;pointer-events:none}
+@container (max-height:380px){#g-roulette .rinfo{padding-top:0!important}#g-roulette .rldl{display:none}}
 /* ===== ACCUEIL ===== */
 .lobby{display:none;grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain;padding:4px 2px 18px;scrollbar-width:thin}
 body.home .lobby{display:block}body.home main>aside,body.home main>.stage{display:none}body.home main{grid-template-columns:1fr;grid-template-rows:1fr}
