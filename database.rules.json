@@ -67,7 +67,8 @@
       ".indexOn": [
         "b",
         "g",
-        "l"
+        "l",
+        "w"
       ],
       "$uid": {
         ".write": "auth != null && ((auth.uid == $uid && !root.child('bans').child(auth.uid).exists()) || root.child('admins').child(auth.uid).val() == true)",
@@ -107,6 +108,9 @@
         },
         "ti": {
           ".validate": "newData.isString() && newData.val().length <= 20 && (!newData.val().beginsWith('p_') || root.child('owned').child($uid).child(newData.val()).val() == true)"
+        },
+        "w": {
+          ".validate": "newData.isNumber() && newData.val() >= -1000000000 && newData.val() <= 1000000000"
         }
       }
     },
