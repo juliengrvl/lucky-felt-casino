@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261210163446">
+<meta name="lf-version" content="20261210163710">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -408,18 +408,25 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 .hst.clk{cursor:pointer}.hst.clk:hover{border-color:#f2c14e66}
 @media(max-width:560px){.gnsum{grid-template-columns:1fr 1fr}.gnsum .big{grid-column:span 2}}
 #celeb{position:fixed;left:50%;bottom:0;z-index:30;pointer-events:none;display:none;transform:translateX(-50%)}#celeb.on{display:block}
-#celeb .cbx{width:min(200px,36vw);padding:7px 7px 6px;border-radius:16px;background:linear-gradient(160deg,#ffe9a8,#c8932b 45%,#8a5a1c);box-shadow:0 18px 40px #000a,0 0 0 2px #3a250a,0 0 40px #f2c14e88;text-align:center;transform-origin:50% 100%;animation:celIn .45s cubic-bezier(.3,1.6,.5,1) both,celDance .5s .45s ease-in-out var(--cn,5) alternate,celOut .4s var(--co,2.95s) ease-in both}
-#celeb .twk{display:block;width:100%;height:auto;border-radius:11px}#celeb .tw,#celeb .lg,#celeb .ey,#celeb .nt text,#celeb .spots path{transform-box:fill-box}
-#celeb.on .tw{transform-origin:50% 100%;animation:twk .2s ease-in-out infinite alternate}#celeb.on .m2 .tw{animation-delay:-.1s}
-#celeb.on .lg{transform-origin:50% 100%;animation:twl .2s ease-in-out infinite alternate}#celeb.on .m2 .lg{animation-delay:-.1s}
-#celeb.on .ey{animation:twe 1.2s steps(1) infinite}#celeb.on .nt text{animation:twn 1s ease-in-out infinite}#celeb.on .nt text:nth-child(2){animation-delay:-.33s}#celeb.on .nt text:nth-child(3){animation-delay:-.66s}
-#celeb.on .spots{transform-origin:50% 0;animation:tws 1.6s ease-in-out infinite alternate}
-@keyframes twk{from{transform:translateY(0) rotate(-9deg) scaleX(1.03)}to{transform:translateY(6px) rotate(9deg) scaleX(.97)}}@keyframes twl{from{transform:scaleY(1)}to{transform:scaleY(.86)}}@keyframes twe{0%{transform:translateX(0)}50%{transform:translateX(-3px)}}@keyframes twn{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-8px);opacity:1}}@keyframes tws{from{transform:skewX(-12deg)}to{transform:skewX(12deg)}}
-#celeb b{display:block;font:900 clamp(16px,4.4vw,22px) Cinzel,serif;color:#2a1405;letter-spacing:1px;margin-top:4px;text-shadow:0 1px 0 #fff8}#celeb span{display:block;font:800 13px Sora;color:#0d4a2a}
-@keyframes celIn{from{transform:translateY(110%) scale(.6) rotate(-8deg)}to{transform:translateY(-14px) scale(1)}}
-@keyframes celDance{0%{transform:translateY(-14px) rotate(-6deg)}50%{transform:translateY(-34px) rotate(0)}100%{transform:translateY(-14px) rotate(6deg)}}
-@keyframes celOut{to{transform:translateY(120%) rotate(4deg);opacity:.3}}
-@media (prefers-reduced-motion:reduce){#celeb .cbx{animation:celOut .3s 2.4s both;transform:translateY(-14px)}#celeb.on .tw,#celeb.on .lg,#celeb.on .spots{animation:none}}
+#celeb .cbx{width:min(270px,52vw);text-align:center;transform-origin:50% 100%;animation:celIn .4s cubic-bezier(.3,1.5,.5,1) both,celOut .45s var(--co,2.95s) ease-in both}
+#celeb .ctx{animation:celPop .5s .15s cubic-bezier(.3,1.8,.5,1) both}
+#celeb .ctx b{display:block;font:900 clamp(26px,7vw,44px)/1 Cinzel,serif;color:#ffd970;-webkit-text-stroke:2px #3a1d05;paint-order:stroke;text-shadow:0 4px 0 #3a1d05,0 0 30px #f2c14eaa;letter-spacing:1px}
+#celeb .ctx span{display:inline-block;margin-top:4px;font:800 clamp(14px,3.6vw,18px) Sora;color:#fff;background:#0d4a2aee;border:1px solid #3ddc84;border-radius:99px;padding:2px 12px}
+#celeb .chr{display:block;width:100%;height:auto;overflow:visible;filter:drop-shadow(0 10px 18px #000a)}
+#celeb .chr *{transform-box:fill-box}
+#celeb.on .hp{transform-origin:50% 0;animation:twHip .17s ease-in-out infinite alternate}
+#celeb.on .tr{transform-origin:50% 100%;animation:twTr .34s ease-in-out infinite alternate}
+#celeb.on .hd{transform-origin:50% 100%;animation:twHd .68s ease-in-out infinite alternate}
+#celeb.on .lgs{transform-origin:50% 100%;animation:twLg .17s ease-in-out infinite alternate}
+#celeb.on .flr{transform-origin:50% 50%;animation:twLg .17s ease-in-out infinite alternate}
+@keyframes twHip{from{transform:translateY(0) rotate(-14deg)}to{transform:translateY(7px) rotate(14deg)}}
+@keyframes twTr{from{transform:rotate(-3deg)}to{transform:rotate(3deg) translateY(3px)}}
+@keyframes twHd{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+@keyframes twLg{from{transform:scaleY(1)}to{transform:scaleY(.9)}}
+@keyframes celIn{from{transform:translateY(105%)}to{transform:none}}
+@keyframes celPop{from{transform:scale(.2);opacity:0}to{transform:none;opacity:1}}
+@keyframes celOut{to{transform:translateY(105%)}}
+@media (prefers-reduced-motion:reduce){#celeb .cbx{animation:celOut .3s var(--co,2.95s) both}#celeb.on .hp,#celeb.on .tr,#celeb.on .hd,#celeb.on .lgs,#celeb.on .flr{animation:none}}
 body.home .lobby{display:block}body.home main>aside,body.home main>.stage{display:none}body.home main{grid-template-columns:1fr;grid-template-rows:1fr}
 .lbwrap{max-width:1240px;margin:0 auto;display:grid;gap:18px}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;
@@ -674,7 +681,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   <div class="pane" id="t-pref">
    <div class="sec">Jeu</div>
    <div class="set"><span>Sons<small>Effets sonores des jeux</small></span><button class="sw" id="sSound" aria-label="Sons"></button></div>
-   <div class="set"><span>Célébration de victoire<small>Les mascottes du casino twerkent quand tu gagnes</small></span><button class="sw" id="sCel" aria-label="Célébration de victoire"></button></div>
+   <div class="set"><span>Célébration de victoire<small>Le perso du casino danse quand tu gagnes</small></span><button class="sw" id="sCel" aria-label="Célébration de victoire"></button></div>
    <div class="set" style="flex-wrap:wrap;gap:8px"><span style="flex:1 1 100%">Son de victoire<small id="sCelName">Jingle du casino</small></span>
     <button id="sCelPick" style="flex:1">🎵 Choisir un son</button><button id="sCelTest" style="flex:.6">▶ Tester</button><button id="sCelDel" class="ghost" style="flex:.6">Retirer</button>
     <span class="row" style="flex:1 1 100%;gap:6px;align-items:center;font-size:12px;color:var(--mut)">Début à <input id="sCelFrom" type="number" min="0" step="0.5" style="width:70px;flex:none"> s · durée <input id="sCelDur" type="number" min="2" max="15" step="1" style="width:60px;flex:none"> s</span>
@@ -773,18 +780,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   </div>
  </div>
 </div></div>
-<div id="celeb" aria-hidden="true"><div class="cbx"><svg viewBox="0 0 200 150" class="twk"><defs><radialGradient id="twBg" cx="50%" cy="30%"><stop offset="0" stop-color="#5a2a8a"/><stop offset="1" stop-color="#140826"/></radialGradient></defs>
-<rect width="200" height="150" fill="url(#twBg)"/><g class="spots"><path d="M40 0L10 150H70Z" fill="#f2c14e22"/><path d="M160 0L130 150H190Z" fill="#3ddc8422"/><path d="M100 0L80 150H120Z" fill="#e5484d1f"/></g>
-<ellipse cx="100" cy="142" rx="95" ry="7" fill="#0006"/>
-<g class="m1"><g class="lg"><path d="M44 104q-10 14-4 30M66 104q10 14 4 30" stroke="#f5d58a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="137" rx="9" ry="5" fill="#fff"/><ellipse cx="72" cy="137" rx="9" ry="5" fill="#fff"/></g>
-<g class="tw"><circle cx="55" cy="80" r="30" fill="#e5484d" stroke="#fff" stroke-width="6" stroke-dasharray="9 7"/><circle cx="55" cy="80" r="19" fill="#b8262e"/><text x="55" y="88" text-anchor="middle" font-family="Cinzel,serif" font-weight="900" font-size="22" fill="#ffd970">$</text>
-<ellipse cx="46" cy="66" rx="6" ry="7" fill="#fff"/><ellipse cx="62" cy="66" rx="6" ry="7" fill="#fff"/><circle class="ey" cx="48" cy="67" r="3" fill="#111"/><circle class="ey" cx="64" cy="67" r="3" fill="#111"/><path d="M46 96q9 6 18 0" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
-<path d="M28 84q-8 14 12 22M82 84q8 14-12 22" stroke="#f5d58a" stroke-width="5" fill="none" stroke-linecap="round"/></g>
-<g class="m2"><g class="lg"><path d="M134 104q-10 14-4 30M156 104q10 14 4 30" stroke="#f5d58a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="128" cy="137" rx="9" ry="5" fill="#fff"/><ellipse cx="162" cy="137" rx="9" ry="5" fill="#fff"/></g>
-<g class="tw"><rect x="118" y="50" width="54" height="56" rx="12" fill="#fff8e8" stroke="#c8932b" stroke-width="3"/><circle cx="132" cy="92" r="4.5" fill="#e5484d"/><circle cx="158" cy="92" r="4.5" fill="#e5484d"/><circle cx="145" cy="80" r="4.5" fill="#e5484d"/>
-<ellipse cx="136" cy="64" rx="6" ry="7" fill="#fff" stroke="#2a1405" stroke-width="1.5"/><ellipse cx="154" cy="64" rx="6" ry="7" fill="#fff" stroke="#2a1405" stroke-width="1.5"/><circle class="ey" cx="138" cy="65" r="3" fill="#111"/><circle class="ey" cx="156" cy="65" r="3" fill="#111"/></g>
-<path d="M118 84q-8 14 12 22M172 84q8 14-12 22" stroke="#f5d58a" stroke-width="5" fill="none" stroke-linecap="round"/></g>
-<g class="nt" fill="#ffd970" font-size="16" font-family="Sora"><text x="92" y="30">♪</text><text x="18" y="40">♫</text><text x="176" y="36">♪</text></g></svg><b>VICTOIRE !</b><span id="celAmt"></span></div></div>
+<div id="celeb" aria-hidden="true"><div class="cbx"><div class="ctx"><b>VICTOIRE !</b><span id="celAmt"></span></div><svg viewBox="0 0 170 230" class="chr"><ellipse class="flr" cx="85" cy="218" rx="70" ry="9" fill="#f2c14e55"/><g class="lgs"><path d="M66 146q-16 22-8 52" stroke="#c98a55" stroke-width="15" fill="none" stroke-linecap="round"/><path d="M104 146q16 22 8 52" stroke="#c98a55" stroke-width="15" fill="none" stroke-linecap="round"/><g><ellipse cx="56" cy="207" rx="19" ry="9" fill="#fff"/><path d="M42 205h26" stroke="#e5484d" stroke-width="3"/><ellipse cx="114" cy="207" rx="19" ry="9" fill="#fff"/><path d="M102 205h26" stroke="#e5484d" stroke-width="3"/></g></g><g class="tr"><path d="M58 124Q50 92 54 70Q85 56 116 70Q120 92 112 124Z" fill="#ff8a3d"/><path d="M62 70q23 14 46 0" stroke="#d96a20" stroke-width="5" fill="none"/><path d="M56 78q-16 40-6 80" stroke="#ff8a3d" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M114 78q16 40 6 80" stroke="#ff8a3d" stroke-width="14" fill="none" stroke-linecap="round"/><circle cx="50" cy="160" r="8" fill="#c98a55"/><circle cx="120" cy="160" r="8" fill="#c98a55"/><g class="hd"><circle cx="85" cy="46" r="23" fill="#c98a55"/><path d="M62 42q2-24 25-25q22 1 24 22z" fill="#e5484d"/><path d="M60 40q-9 2-14 7l15 1z" fill="#b8262e"/><rect x="68" y="42" width="15" height="9" rx="3" fill="#111"/><rect x="88" y="42" width="15" height="9" rx="3" fill="#111"/><path d="M83 46h5" stroke="#111" stroke-width="2"/><path d="M74 58q11 9 22 0" stroke="#5a2a10" stroke-width="3" fill="#fff" stroke-linecap="round"/></g></g><g class="hp"><ellipse cx="68" cy="134" rx="22" ry="21" fill="#2f6fd6"/><ellipse cx="102" cy="134" rx="22" ry="21" fill="#2f6fd6"/><rect x="50" y="116" width="70" height="10" rx="4" fill="#1d4fa8"/><path d="M85 122v30" stroke="#1d4fa8" stroke-width="2.5"/><path d="M60 124l3 8M110 124l-3 8" stroke="#fff" stroke-width="2"/></g></svg></div></div>
 <div class="ov" id="gnOv"><div class="mod" role="dialog" aria-label="Mes gains" style="width:min(620px,96vw)">
  <div class="mh"><h3 id="gnT">📊 Mes gains<small id="gnS"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
  <div class="mb"><div class="gnsum" id="gnSum"></div>
@@ -1754,7 +1750,7 @@ function celJingle(){[[523,0],[659,.12],[784,.24],[1047,.36],[784,.6],[1047,.72]
 function celSound(){if(muted)return;if(celA){if(!celA.paused&&Date.now()-celLast<1500)return;celLast=Date.now();clearTimeout(celStop);try{celA.currentTime=Math.max(0,+prefs.celFrom||0);celA.volume=1;const p=celA.play();if(p&&p.catch)p.catch(()=>celJingle())}catch(e){celJingle()}celStop=setTimeout(()=>{try{celA.pause()}catch(e){}},Math.min(15,Math.max(2,+prefs.celDur||6))*1000);return}
  if(Date.now()-celLast<2500)return sWin();celLast=Date.now();celJingle()}
 function celebrate(gain){if(prefs.cel===false)return false;const c=$('#celeb'),T=celA&&!muted?Math.min(15,Math.max(2,+prefs.celDur||6)):3.4;$('#celAmt').textContent='+'+fmt(gain)+' jetons';
- c.style.setProperty('--co',(T-.45)+'s');c.style.setProperty('--cn',Math.max(2,Math.floor((T-.9)/.5)));c.classList.remove('on');void c.offsetWidth;c.classList.add('on');clearTimeout(celT);celT=setTimeout(()=>c.classList.remove('on'),T*1000);celSound();return true}
+ c.style.setProperty('--co',(T-.45)+'s');c.classList.remove('on');void c.offsetWidth;c.classList.add('on');clearTimeout(celT);celT=setTimeout(()=>c.classList.remove('on'),T*1000);celSound();return true}
 $('#sCel').onclick=()=>{prefs.cel=prefs.cel===false;savePrefs();renderMe();if(prefs.cel)celebrate(100)};
 $('#sCelPick').onclick=()=>$('#sCelIn').click();
 $('#sCelIn').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;if(f.size>15e6)return toast('Fichier trop lourd (15 Mo max)');
