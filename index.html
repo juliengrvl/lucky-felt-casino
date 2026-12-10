@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261210154440">
+<meta name="lf-version" content="20261210155407">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -378,7 +378,7 @@ select{font:inherit;font-size:16px;color:var(--ink);background:#08140f;border:1p
 .adet .row button{min-height:40px;font-size:13px}
 .krow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px;background:#08140f;border-radius:12px}.krow>span{flex:1 1 170px}.krow small{display:block;color:var(--mut);font-size:12px}.krow button{min-height:36px;font-size:13px}
 .scope button{white-space:nowrap}
-.qchips{display:flex;flex-wrap:wrap;gap:6px}.qchips button{min-height:34px;padding:0 10px;font-size:13px;font-weight:700;background:#1d3a2c}
+.qchips{display:flex;flex-wrap:wrap;gap:6px}.qchips button{min-height:34px;padding:0 10px;font-size:13px;font-weight:700;background:#1d3a2c}.qchips button.on{background:linear-gradient(180deg,#f2c14e,#c8932b);color:#1a1205}
 .arow .rk{font-weight:800;color:var(--mut);text-align:center}
 .ulist{display:grid;gap:4px;font-size:13px}.ulist div{display:flex;justify-content:space-between;padding:6px 10px;background:#08140f;border-radius:8px}
 body.fast .card.new{animation-duration:.12s;animation-delay:0s}
@@ -398,6 +398,15 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 .annPv{border:1px solid #ffffff22;border-radius:12px;padding:10px 12px;background:#ffffff08;white-space:pre-wrap;word-break:break-word}
 #aAnnTxt{width:100%;min-height:96px;resize:vertical;font:inherit;background:#0006;color:var(--ink);border:1px solid #ffffff22;border-radius:10px;padding:10px;box-sizing:border-box}
 @media (prefers-reduced-motion:reduce){#annBar,#annBar .ai{animation:none}}
+.gnsum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.gnsum div{background:#0008;border:1px solid #ffffff14;border-radius:12px;padding:8px 10px;display:grid;gap:2px}.gnsum small{font-size:10.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.5px}.gnsum b{font-size:17px}
+.gnsum .big{grid-column:span 4;text-align:center;padding:12px}.gnsum .big b{font:900 30px Cinzel,serif}
+.gp{color:var(--grn)}.gm{color:var(--red)}
+.gnl{display:grid;gap:6px}.gnr{display:grid;grid-template-columns:34px 1fr auto;gap:4px 10px;align-items:center;background:#08140f;border:1px solid #ffffff0d;border-radius:12px;padding:8px 12px}
+.gnr i{font-style:normal;grid-row:span 2;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#ffffff0d;color:var(--gold);font-weight:800;font-size:17px}
+.gnr .nm{font-weight:700}.gnr .nt{font:800 16px Sora;text-align:right}.gnr .dt{grid-column:2/4;font-size:11.5px;color:var(--mut);display:flex;flex-wrap:wrap;gap:2px 12px}
+.gnr .bar{grid-column:1/4;height:5px;border-radius:9px;background:#ffffff0d;position:relative;overflow:hidden}.gnr .bar u{position:absolute;top:0;bottom:0;left:50%;border-radius:9px}
+.hst.clk{cursor:pointer}.hst.clk:hover{border-color:#f2c14e66}
+@media(max-width:560px){.gnsum{grid-template-columns:1fr 1fr}.gnsum .big{grid-column:span 2}}
 body.home .lobby{display:block}body.home main>aside,body.home main>.stage{display:none}body.home main{grid-template-columns:1fr;grid-template-rows:1fr}
 .lbwrap{max-width:1240px;margin:0 auto;display:grid;gap:18px}
 .hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;
@@ -561,8 +570,8 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
  <section class="lobby" id="lobby"><div class="lbwrap">
   <div class="hero">
    <div><h1 id="hmHi">Bienvenue au Lucky Cuck</h1><p>Blackjack, roulette, poker, machine à sous… 9 jeux en jetons virtuels, seul ou à plusieurs autour des tables en direct.</p>
-    <div class="hstats"><div class="hst bal"><small>Solde</small><b id="hmBal"></b></div><div class="hst"><small id="hmLvl">Niveau 1</small><b style="font-size:13px;color:var(--mut)">Progression</b><span class="lvb"><i id="hmLvb"></i></span></div><div class="hst"><small>Parties</small><b id="hmN">0</b></div><div class="hst"><small>Meilleur gain</small><b id="hmBest" style="color:var(--grn)">+0</b></div></div>
-    <div class="hcta"><button class="gold" id="hmGift">🎁 Cadeau</button><button data-go="blackjack">♠ Jouer au blackjack</button></div></div>
+    <div class="hstats"><div class="hst bal"><small>Solde</small><b id="hmBal"></b></div><div class="hst"><small id="hmLvl">Niveau 1</small><b style="font-size:13px;color:var(--mut)">Progression</b><span class="lvb"><i id="hmLvb"></i></span></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Parties</small><b id="hmN">0</b></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Meilleur gain</small><b id="hmBest" style="color:var(--grn)">+0</b></div></div>
+    <div class="hcta"><button class="gold" id="hmGift">🎁 Cadeau</button><button data-gn="1">📊 Mes gains</button><button data-go="blackjack">♠ Jouer au blackjack</button></div></div>
    <div class="hjp"><small>JACKPOT PROGRESSIF</small><div class="jt">Lucky Sevens Deluxe</div><b id="hmJp">10 000</b><div class="bulbs"></div><button class="gold" data-go="slots">Tenter le jackpot</button></div>
   </div>
   <div class="lsec"><h2>Les jeux</h2><span>Clique pour jouer</span></div>
@@ -644,7 +653,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
    <div class="sec">Photo de profil</div>
    <div class="row" style="align-items:center"><span class="av" id="phPrev" style="width:60px;height:60px;flex:none;font-size:24px"></span><button class="gold" id="phPick">Choisir une photo</button><button class="ghost" id="phDel" style="flex:.6">Retirer</button><input type="file" id="phIn" accept="image/*" hidden></div>
    <div class="sec">Couleur de l'avatar</div><div class="cols" id="pCols"></div>
-   <div class="sec">Statistiques</div><div class="ulist" id="pStats"></div>
+   <div class="sec">Statistiques</div><div class="ulist" id="pStats"></div><button data-gn="1">📊 Voir tous mes gains par jeu</button>
    <div class="sec">Changer de joueur sur cet appareil</div>
    <div class="row"><input id="pSwitch" maxlength="30" placeholder="Pseudo du joueur" aria-label="Pseudo du joueur"><button id="pGo" style="flex:.5">Jouer</button></div>
    <div class="msg" id="pMsg"></div>
@@ -733,9 +742,12 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
    <div class="lab"><span>Montant du code</span></div>
    <div class="qchips" id="kPre"><button data-v="100">100</button><button data-v="500">500</button><button data-v="1000">1 000</button><button data-v="5000">5 000</button><button data-v="10000">10 000</button><button data-v="100000">100 000</button></div>
    <div class="row"><input id="kVal" type="number" min="1" placeholder="Jetons" aria-label="Jetons"></div>
-   <div class="lab"><span>Nombre de codes au total</span><span>Utilisations par personne</span></div>
-   <div class="row"><input id="kMax" type="number" min="0" placeholder="Total (0 = illimité)" aria-label="Nombre total d'utilisations, 0 = illimité"><input id="kPp" type="number" min="0" value="1" placeholder="Par personne (0 = illimité)" aria-label="Utilisations par personne, 0 = illimité"></div>
-   <div class="sec" style="margin:0;font-size:11.5px">0 = illimité. Exemple : 50 au total et 2 par personne → 50 utilisations en tout, chaque joueur peut l'utiliser 2 fois.</div>
+   <div class="lab"><span>👤 Chaque joueur peut l'utiliser</span><b id="kPpL" style="color:var(--gold)">1 fois</b></div>
+   <div class="qchips" id="kPpPre"><button data-v="1" class="on">1 fois</button><button data-v="2">2 fois</button><button data-v="3">3 fois</button><button data-v="5">5 fois</button><button data-v="10">10 fois</button><button data-v="0">Illimité</button></div>
+   <div class="row"><input id="kPp" type="number" min="0" value="1" placeholder="Autre nombre (0 = illimité)" aria-label="Nombre de fois par joueur, 0 = illimité"></div>
+   <div class="lab"><span>👥 Nombre d'utilisations au total (tous joueurs)</span></div>
+   <div class="row"><input id="kMax" type="number" min="0" placeholder="0 ou vide = illimité" aria-label="Nombre total d'utilisations, 0 = illimité"></div>
+   <div class="sec" style="margin:0;font-size:11.5px">Exemple : 2 fois par joueur et 50 au total → chaque joueur peut l'utiliser 2 fois, et le code s'arrête après 50 utilisations en tout.</div>
    <button class="gold" id="kGo">Créer le code</button>
    <div class="msg" id="kMsg"></div>
    <div class="sec">Codes existants</div>
@@ -743,6 +755,11 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   </div>
  </div>
 </div></div>
+<div class="ov" id="gnOv"><div class="mod" role="dialog" aria-label="Mes gains" style="width:min(620px,96vw)">
+ <div class="mh"><h3 id="gnT">📊 Mes gains<small id="gnS"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div>
+ <div class="mb"><div class="gnsum" id="gnSum"></div>
+  <div class="scope" id="gnSort" style="margin:0"><button data-s="net" class="on">Bilan</button><button data-s="n">Parties</button><button data-s="m">Misé</button><button data-s="b">Record</button></div>
+  <div class="gnl" id="gnL"></div><div class="sec" id="gnNote" style="margin:0;font-size:11.5px"></div></div></div></div>
 <div class="ov" id="annOv" style="z-index:45"><div class="mod" role="dialog" aria-label="Annonce"><div class="annH"><i id="annOi"></i><h3 id="annOh"></h3></div><div class="mb"><p class="annT" id="annOt"></p><small id="annOd"></small><button class="gold" data-close>J'ai compris</button></div></div></div>
 <div class="ov" id="banOv" style="z-index:60"><div class="mod" style="text-align:center"><div class="mb" style="justify-items:center;padding:30px">
  <h3 style="font:800 24px Cinzel,serif;color:var(--red);margin:0">Compte suspendu</h3><p style="margin:0;color:var(--mut)">Un administrateur a suspendu ton compte. Tu ne peux plus jouer avec.</p><button class="gold" id="banOut">Se déconnecter</button>
@@ -881,7 +898,11 @@ function renderBal(){$('#bal').textContent=fmt(bal);$('#maxl').textContent='Sold
 function setBal(d){bal=Math.round((bal+d)*100)/100;st.set('lf_bal',bal);saveProf();renderBal();const b=$('#balb');b.className='balb';void b.offsetWidth;b.classList.add(d>0?'up':'dn');checkBonus()}
 function lvl(){const L=Math.floor(Math.sqrt(xp/200))+1,a=200*(L-1)**2,b=200*L**2;$('#lvlt').textContent='Niveau '+L;$('#lvlb').style.width=((xp-a)/(b-a)*100)+'%';return L}
 function addXp(n){const before=lvl();xp+=n;st.set('lf_xp',xp);const L=lvl();if(L>before){toast('Niveau '+L+' ! +'+L*50+' jetons','w');setBal(L*50);confetti()}}
-function log(name,stake,pay){hist.unshift([name,Math.round((pay-stake)*100)/100]);hist=hist.slice(0,7);st.set('lf_hist',hist);stats.n++;if(pay-stake>stats.best)stats.best=Math.round((pay-stake)*100)/100;st.set('lf_stats',stats);saveProf();renderHist()}
+const GN={blackjack:['♠','Blackjack'],roulette:['◎','Roulette'],slots:['7','Machine à sous'],poker:['♣','Poker'],crash:['↗','Crash'],mines:['◆','Mines'],plinko:['▾','Plinko'],dice:['⚄','Dés'],hilo:['⇅','Hi-Lo']};
+function gKey(n){n=String(n).toLowerCase();return n.startsWith('blackjack')?'blackjack':n.startsWith('roulette')?'roulette':/^(poker|roue)/.test(n)?'poker':/^(machine|tours gratuits|jackpot)/.test(n)?'slots':n.startsWith('crash')?'crash':n.startsWith('mines')?'mines':n.startsWith('plinko')?'plinko':n.startsWith('dés')?'dice':n.startsWith('hi-lo')?'hilo':'autre'}
+const r2=x=>Math.round(x*100)/100;
+function log(name,stake,pay){hist.unshift([name,Math.round((pay-stake)*100)/100]);hist=hist.slice(0,7);st.set('lf_hist',hist);stats.n++;if(pay-stake>stats.best)stats.best=Math.round((pay-stake)*100)/100;
+ if(!stats.g||typeof stats.g!=='object')stats.g={};if(!stats.since)stats.since=Date.now();const gs=stats.g[gKey(name)]||(stats.g[gKey(name)]={n:0,m:0,p:0,b:0,v:0});gs.n++;gs.m=r2(gs.m+stake);gs.p=r2(gs.p+pay);if(pay>stake)gs.v++;if(pay-stake>gs.b)gs.b=r2(pay-stake);if($('#gnOv').classList.contains('on')&&gnWho===null)gnR();st.set('lf_stats',stats);saveProf();renderHist()}
 function renderHist(){$('#hist').innerHTML='<div class="lab" style="background:none;padding:0"><span>Dernières parties</span></div>'+hist.map(h=>`<div><span>${h[0]}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join('');$('#stat').textContent=`· ${stats.n} parties · meilleur gain +${fmt(stats.best)}`}
 function settle(name,stake,pay,quiet){if(pay>0)setBal(pay);log(name,stake,pay);if(quiet&&pay<stake*4)return;if(pay>stake){sWin();toast('+'+fmt(pay-stake)+' jetons','w');if(pay>=stake*5)confetti()}else if(pay<stake)sLose()}
 function getBet(){const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0)){bad('Mise invalide');return 0}if(prefs.limit>0&&b>prefs.limit){bad('Limite de mise : '+fmt(prefs.limit)+' (Paramètres)');return 0}if(b>bal){bad(bal<1?'Solde vide — récupère ton cadeau 🎁 (1 000 jetons toutes les heures)':'Solde insuffisant');return 0}return b}
@@ -1693,6 +1714,22 @@ async function onUser(u){const first=firstAuth;firstAuth=false;
  const cloudCodes=Array.isArray(d.codes)?d.codes:[];usedCodes=[...cloudCodes,...usedCodes.filter(x=>!cloudCodes.some(y=>y.h===x.h))];st.set('lf_codes',usedCodes);
  user=u;pid=u.uid;pendingName=null;acctDel=0;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);
  if(MT.tid){mtSeats();setTimeout(mtAuto,800)}$('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
+// ---------- MES GAINS ----------
+let gnWho=null,gnSt=null,gnSort='net';
+function gnOpen(sv,who){gnWho=who==null?null:who;gnSt=sv;gnR();$('#gnOv').classList.add('on')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-gn]');if(!b)return;document.querySelectorAll('.ov.on').forEach(o=>{if(o.id!=='gnOv')o.classList.remove('on')});gnOpen(null,null)});
+$('#gnSort').onclick=e=>{const b=e.target.closest('button');if(!b)return;gnSort=b.dataset.s;$('#gnSort').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));gnR()};
+function gnR(){const S=gnWho===null?stats:(gnSt||{}),G=S.g&&typeof S.g==='object'?S.g:{},sg=v=>(v>0?'+':v<0?'−':'')+fmt(Math.abs(v)),cl_=v=>v>0?'gp':v<0?'gm':'';
+ $('#gnT').firstChild.textContent=gnWho===null?'📊 Mes gains':'📊 Gains de '+gnWho;
+ const rows=Object.entries(G).filter(([k,v])=>v&&v.n>0).map(([k,v])=>({k,n:+v.n||0,m:+v.m||0,p:+v.p||0,b:+v.b||0,v:+v.v||0,net:r2((+v.p||0)-(+v.m||0))}));
+ const T=rows.reduce((a,r)=>({n:a.n+r.n,m:a.m+r.m,p:a.p+r.p,v:a.v+r.v}),{n:0,m:0,p:0,v:0}),net=r2(T.p-T.m);
+ $('#gnS').textContent=S.since?'Depuis le '+new Date(S.since).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}):'Aucune partie suivie pour l\'instant';
+ $('#gnSum').innerHTML=`<div class="big"><small>Bilan total</small><b class="${cl_(net)}">${sg(net)}</b></div><div><small>Total misé</small><b>${fmt(r2(T.m))}</b></div><div><small>Total gagné</small><b>${fmt(r2(T.p))}</b></div><div><small>Parties</small><b>${fmt(T.n)}</b></div><div><small>Gagnées</small><b>${T.n?Math.round(T.v/T.n*100):0} %</b></div>`;
+ rows.sort((a,b)=>gnSort==='net'?b.net-a.net:b[gnSort]-a[gnSort]);const mx=Math.max(1,...rows.map(r=>Math.abs(r.net)));
+ $('#gnL').innerHTML=rows.length?rows.map(r=>{const g=GN[r.k]||['•','Autres'],w=Math.abs(r.net)/mx*50;return`<div class="gnr"><i>${g[0]}</i><span class="nm">${g[1]}</span><b class="nt ${cl_(r.net)}">${sg(r.net)}</b>
+  <span class="dt"><span>${fmt(r.n)} partie${r.n>1?'s':''} · ${Math.round(r.v/r.n*100)} % gagnées</span><span>Misé ${fmt(r.m)}</span><span>Gagné ${fmt(r.p)}</span><span>Plus gros gain +${fmt(r.b)}</span></span>
+  <span class="bar"><u style="${r.net>=0?'left:50%':'left:'+(50-w)+'%'};width:${w}%;background:${r.net>=0?'var(--grn)':'var(--red)'}"></u></span></div>`}).join(''):'<div class="sec">Joue une partie et tes gains apparaîtront ici, jeu par jeu.</div>';
+ const old=(+S.n||0)-T.n;$('#gnNote').textContent=(old>0?old+' partie'+(old>1?'s':'')+' jouée'+(old>1?'s':'')+' avant l\'arrivée de ce suivi ne sont pas détaillées. ':'')+'« Gagné » = jetons rendus par le jeu (mise comprise) ; bilan = gagné − misé. Les bonus, cadeaux et codes ne comptent pas.'}
 // ---------- ANNONCES ----------
 const ANNK={info:['📢','Info'],event:['🎉','Événement'],alert:['⚠️','Important']};let ann=null;
 const annAgo=t=>{const m=Math.max(0,Math.round((Date.now()-(t||0))/60000));return m<1?"à l'instant":m<60?'il y a '+m+' min':m<1440?'il y a '+Math.round(m/60)+' h':'le '+new Date(t).toLocaleDateString('fr-FR')};
@@ -1757,10 +1794,11 @@ function admDetail(){const u=aUsers[aSel],keepAmt=$('#dAmt')?$('#dAmt').value:''
  <div class="row"><button data-a="giveall" class="gold">🎁 Offrir tous les premium</button><button data-a="takeall">Tout retirer</button></div>
  <div class="row"><button data-a="reset">Réinitialiser</button><button data-a="unrank">Retirer du classement</button></div>
  <div class="row">${me?'':`<button data-a="ban" class="${aBans[aSel]?'':'danger'}">${aBans[aSel]?'Débannir':'Bannir'}</button><button data-a="admin">${aAdmins[aSel]?'Retirer admin':'Rendre admin'}</button>`}</div>
+ <div class="row"><button data-a="gains">📊 Gains par jeu</button></div>
  ${me?'':`<div class="row"><button data-a="delu" class="danger">🗑️ Supprimer le joueur</button></div>`}
  <div class="msg" id="dAdmMsg"></div></div>`;if(keepAmt)$('#dAmt').value=keepAmt;admWatch(aSel);dBal()}
 $('#aList').onclick=e=>{const r=e.target.closest('.arow');if(r){aSel=r.dataset.id;admList()}};
-$('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!aSel)return;const id=aSel,G=(k,v)=>fb.db.ref('grants/'+id).push({k,v:v===undefined?null:v,t:now_()});
+$('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!aSel)return;if(a==='gains'){const u=aUsers[aSel];if(u)gnOpen(u.stats||{},u.n);return}const id=aSel,G=(k,v)=>fb.db.ref('grants/'+id).push({k,v:v===undefined?null:v,t:now_()});
  const M=(t,ok)=>{msg('#dAdmMsg',t,ok);toast(t,ok?'w':'')};
  const amt=Math.round(Number($('#dAmt')?.value)||0);
  const opt=(f)=>{if(aUsers[id]){aUsers[id].bal=Math.max(0,f(Number(aUsers[id].bal)||0));admList()}};
@@ -1797,6 +1835,8 @@ $('#kGo').onclick=async()=>{const c=$('#kName').value.trim().toUpperCase(),v=Mat
  try{if((await fb.db.ref('codes/'+c).get()).exists())return msg('#kMsg','Ce code existe déjà');await fb.db.ref('codes/'+c).set({v,max:m,pp,uses:0,on:true,t:now_()});msg('#kMsg','Code '+c+' créé : +'+fmt(v)+' jetons · '+(m?m+' au total':'total illimité')+' · '+(pp?pp+' fois':'illimité')+' par personne',1);$('#kName').value='';kLoad()}
  catch(e){console.warn(e);msg('#kMsg','Refusé par Firebase — vérifie les règles')}};
 $('#kRand').onclick=()=>{const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';$('#kName').value='LC-'+Array.from({length:6},()=>A[Math.random()*A.length|0]).join('')};
+function kPpSync(){const v=$('#kPp').value.trim()===''?1:Math.max(0,Math.round(+$('#kPp').value||0));$('#kPpL').textContent=v?v+' fois':'Illimité';$('#kPpPre').querySelectorAll('button').forEach(b=>b.classList.toggle('on',+b.dataset.v===v))}
+$('#kPpPre').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('#kPp').value=b.dataset.v;kPpSync()};$('#kPp').oninput=kPpSync;
 $('#kPre').onclick=e=>{const b=e.target.closest('button');if(b)$('#kVal').value=b.dataset.v};
 $('#kList').onclick=async e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.o==='copy'){navigator.clipboard.writeText(b.dataset.k).then(()=>toast('Code '+b.dataset.k+' copié'),()=>toast('Copie impossible'));return}const r=fb.db.ref('codes/'+b.dataset.k);
  try{if(b.dataset.o==='del'){if(b.dataset.arm!=='1'){b.dataset.arm='1';b.textContent='Confirmer';return}await r.remove()}else{const on=(await r.child('on').get()).val();await r.child('on').set(!on)}kLoad()}catch(x){msg('#kMsg','Refusé par Firebase')}};
