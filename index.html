@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261209153801">
+<meta name="lf-version" content="20261210095118">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,46 +14,50 @@
    PICTURE: the live table (cards, rising curve, gem grid, prize wheel) fills the stage.
    COLOUR and TYPE: deep felt green + brass gold + one card red; Cinzel for the house, Sora for play.
    LAYOUT: one 100dvh screen, betting rail left (bottom on phones), table right; no scrolling. */
-:root{color-scheme:dark;--bg:#07120d;--pan:#0f1f18;--pan2:#152a20;--line:#24402f;--ink:#f4efe2;--mut:#9fb3a6;--gold:#f2c14e;--gold2:#c8932b;--red:#e5484d;--grn:#3ddc84;--felt:#0e5a3a}
+:root{color-scheme:dark;--bg:#050e0a;--pan:#0e1c16;--pan2:#16291f;--line:#223b2e;--ink:#f4efe2;--mut:#9fb3a6;--gold:#f2c14e;--gold2:#c8932b;--red:#e5484d;--grn:#3ddc84;--felt:#0e5a3a}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 80% at 50% -10%,#163626,var(--bg) 60%);color:var(--ink);font:14px/1.4 Sora,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:10px;min-height:40px;padding:0 12px;background:var(--pan2);transition:transform .08s,filter .15s,background .15s}
+body{margin:0;background:radial-gradient(90% 60% at 50% -12%,#1c4a33 0%,#0000 62%),radial-gradient(50% 45% at 100% 105%,#3a1a0a66,#0000 70%),radial-gradient(45% 40% at 0% 100%,#0e3a2855,#0000 70%),repeating-linear-gradient(45deg,#ffffff04 0 1px,#0000 1px 24px),repeating-linear-gradient(-45deg,#ffffff04 0 1px,#0000 1px 24px),var(--bg);color:var(--ink);font:14px/1.4 Sora,system-ui,sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100dvh;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:11px;min-height:40px;padding:0 12px;background:linear-gradient(180deg,#1b3328,#132519);box-shadow:inset 0 1px 0 #ffffff12,inset 0 0 0 1px #ffffff0a,0 2px 4px #0005;transition:transform .08s,filter .15s,background .15s,box-shadow .2s}
+*{scrollbar-width:thin;scrollbar-color:#2c4a3a #0000}
 button:hover:not(:disabled){filter:brightness(1.15)}button:active:not(:disabled){transform:translateY(1px) scale(.98)}
 button:disabled{opacity:.4;cursor:not-allowed}
 button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-input{font:inherit;font-size:16px;color:var(--ink);background:#08140f;border:1px solid var(--line);border-radius:10px;height:40px;padding:0 10px;width:100%}
-header{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);background:#0a1712cc}
-.logo{font:800 20px Cinzel,serif;color:var(--gold);letter-spacing:.02em;white-space:nowrap}
+input:focus{border-color:var(--gold2);box-shadow:0 0 0 3px #f2c14e22}
+input{font:inherit;font-size:16px;color:var(--ink);background:linear-gradient(180deg,#050c09,#0a1712);border:1px solid var(--line);border-radius:11px;box-shadow:inset 0 2px 4px #0006;transition:border-color .15s,box-shadow .15s;height:40px;padding:0 10px;width:100%}
+header{position:relative;z-index:5;display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid #c8932b44;background:linear-gradient(180deg,#0d1f17f2,#08140ff0);backdrop-filter:blur(10px);box-shadow:0 1px 0 #000,0 10px 30px #0007}
+header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,#0000,#f2c14e99,#0000);pointer-events:none}
+.logo{font:800 21px Cinzel,serif;color:var(--gold);letter-spacing:.03em;white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:9px;text-shadow:0 0 18px #f2c14e44}
+.logo::before{content:'';flex:none;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle,#f2c14e 0 30%,#0000 31%),repeating-conic-gradient(#f2c14e 0 22.5deg,#7a1820 0 45deg);box-shadow:inset 0 0 0 3px #f2c14e,inset 0 0 0 6px #3a0a0e,0 0 14px #f2c14e55,0 2px 4px #000}
 .logo span{color:var(--ink)}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
-nav button{background:transparent;color:var(--mut);white-space:nowrap;font-weight:600;flex:0 0 auto}
+nav button{background:transparent;box-shadow:none;border-radius:999px;color:var(--mut);white-space:nowrap;font-weight:600;flex:0 0 auto;transition:color .15s,background .2s,box-shadow .2s}nav button:hover:not(.on){color:var(--ink);background:#ffffff08;filter:none}
 @media(min-width:761px) and (max-width:1560px){header{flex-wrap:wrap;row-gap:4px}nav{order:3;flex-basis:100%;padding-top:2px}nav button{flex:1 0 auto;min-height:34px}.wal{margin-left:auto}}
-nav button.on{background:var(--pan2);color:var(--gold);box-shadow:inset 0 -2px 0 var(--gold)}
+nav button.on{background:linear-gradient(180deg,#f2c14e2e,#f2c14e0f);color:#ffd970;box-shadow:inset 0 0 0 1px #f2c14e77,0 0 18px #f2c14e22;text-shadow:0 0 10px #f2c14e55}
 .wal{display:flex;align-items:center;gap:6px}
-.balb{display:flex;align-items:center;gap:8px;background:#08140f;border:1px solid var(--gold2);border-radius:999px;padding:4px 12px 4px 6px;font-weight:800;white-space:nowrap}
+.balb{display:flex;align-items:center;gap:8px;background:linear-gradient(180deg,#050c09,#0d1a14);border:1px solid var(--gold2);border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;white-space:nowrap;color:#ffe7a8;font-variant-numeric:tabular-nums;box-shadow:inset 0 1px 3px #000,0 0 14px #f2c14e1f}
 .chipi{width:22px;height:22px;border-radius:50%;background:repeating-conic-gradient(var(--gold) 0 30deg,#7a5410 0 60deg);box-shadow:inset 0 0 0 4px var(--gold)}
 .balb.up{animation:up .6s}.balb.dn{animation:dn .4s}
 @keyframes up{40%{box-shadow:0 0 18px var(--grn);color:var(--grn)}}@keyframes dn{40%{color:var(--red)}}
 .lvl{display:grid;gap:2px;font-size:11px;color:var(--mut);width:84px}
 .lvl i{display:block;height:5px;border-radius:9px;background:#08140f;overflow:hidden}.lvl i b{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold));width:0;transition:width .4s}
-.gold{background:linear-gradient(180deg,#ffd970,var(--gold2));color:#2a1a00;font-weight:800}
-.ghost{background:transparent;border:1px solid var(--line)}
+.gold{background:linear-gradient(180deg,#ffe48f,#f2c14e 48%,#c8932b);color:#2a1a00;font-weight:800;box-shadow:inset 0 1px 0 #fff9,inset 0 -2px 0 #0003,0 4px 14px #f2c14e2e;text-shadow:0 1px 0 #ffffff55}
+.ghost{background:#ffffff05;box-shadow:inset 0 0 0 1px var(--line)}.ghost:hover:not(:disabled){box-shadow:inset 0 0 0 1px #f2c14e66}
 main{display:grid;grid-template-columns:260px minmax(0,1fr);gap:10px;padding:10px;min-height:0}
-aside{background:var(--pan);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+aside{background:linear-gradient(180deg,#11221bf0,#0a1611f0);border:1px solid #c8932b2e;box-shadow:inset 0 1px 0 #ffffff0d,0 14px 34px #0007;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:auto}
 .lab{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
 .row{display:flex;gap:6px}.row>*{flex:1}
 .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.chips button{border-radius:50%;aspect-ratio:1;min-height:0;padding:0;font-size:11px;font-weight:800;background:radial-gradient(circle,var(--c) 52%,#fff 53% 58%,var(--c) 59%);box-shadow:0 2px 0 #0006}
+.chips button{border-radius:50%;aspect-ratio:1;min-height:0;padding:0;font-size:11px;font-weight:800;text-shadow:0 1px 1px #0007;background:radial-gradient(circle,var(--c) 0 46%,#ffffffcc 47% 50%,var(--c) 51% 62%,#0000 63%),repeating-conic-gradient(var(--c) 0 20deg,#fff 0 40deg);box-shadow:inset 0 0 0 1.5px #0004,inset 0 0 0 4px var(--c),0 3px 0 #0008,0 4px 8px #0006;transition:transform .12s}.chips button:hover:not(:disabled){transform:translateY(-2px)}
 .act{display:none;flex-direction:column;gap:6px}.act.on{display:flex}
 .big{min-height:50px;font-size:16px}
 .act .row button{min-height:44px}
 kbd{font:10px Sora;opacity:.55;margin-left:4px}
 .hist{margin-top:auto;font-size:12px;display:grid;gap:3px}
-.hist div{display:flex;justify-content:space-between;padding:4px 8px;border-radius:7px;background:#08140f}
+.hist div{display:flex;justify-content:space-between;padding:5px 9px;border-radius:8px;background:#ffffff06;border:1px solid #ffffff08}
 .hist .w{color:var(--grn)}.hist .l{color:var(--mut)}
-.stage{position:relative;border-radius:22px;overflow:hidden;container-type:size;background:radial-gradient(ellipse at 50% 35%,var(--f1,#16794f),var(--f2,#0e5a3a) 45%,var(--f3,#073522));box-shadow:inset 0 0 0 6px #4a2c12,inset 0 0 0 8px var(--gold2),inset 0 0 80px #0009}
+.stage{position:relative;border-radius:22px;overflow:hidden;container-type:size;background:radial-gradient(ellipse at 50% 35%,var(--f1,#16794f),var(--f2,#0e5a3a) 45%,var(--f3,#073522));box-shadow:inset 0 0 0 4px #2a1405,inset 0 0 0 7px #6b3d17,inset 0 0 0 8px #e0b04a,inset 0 0 0 9px #8a5a1c,inset 0 0 0 10px #2a1405,inset 0 0 90px #000a,0 14px 40px #0008}
 .game{position:absolute;inset:8px;display:none;flex-direction:column;align-items:center;justify-content:space-around;padding:10px}
 .game.on{display:flex}
 .stage{--cw:clamp(38px,min(11cqw,14cqh),86px)}
@@ -149,7 +153,7 @@ input[type=range]{height:28px;padding:0;accent-color:var(--gold);background:none
 .rc i{position:absolute;right:-4px;top:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:99px;background:radial-gradient(circle,#ffd970 55%,#a66b00 57%);color:#2a1a00;font:800 10px/20px Sora;font-style:normal;box-shadow:0 2px 3px #0008;z-index:3}
 /* slots */
 #g-slots{gap:8px}
-.slot{position:relative;background:radial-gradient(120% 80% at 50% 0,#7a1820,#3a080c 60%,#22050a);border-radius:24px;padding:10px 14px 12px;box-shadow:0 0 0 3px var(--gold2),0 0 0 7px #2a0508,0 0 0 9px #c8932b88,0 14px 40px #000c,inset 0 2px 0 #ff9a9a55;display:grid;gap:7px;width:min(96cqw,calc((100cqh - 170px)*1.85),860px)}
+.slot{position:relative;background:radial-gradient(120% 80% at 50% 0,#7a1820,#3a080c 60%,#22050a);border-radius:24px;padding:10px 14px 12px;box-shadow:0 0 0 3px var(--gold2),0 0 0 7px #2a0508,0 0 0 9px #c8932b88,0 14px 40px #000c,inset 0 2px 0 #ff9a9a55;display:grid;gap:7px;width:min(92cqw,calc((100cqh - 170px)*1.85),860px)}
 .slhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
 .sltop{font:800 clamp(16px,4.4cqh,32px)/1 Cinzel,serif;color:var(--gold);text-align:center;text-shadow:0 0 14px #f2c14e88;white-space:nowrap}.sltop small{display:block;font:700 .38em Sora;letter-spacing:.5em;color:#ffd9a0;text-shadow:none;margin-top:3px}
 .sljp{justify-self:end;text-align:center;background:linear-gradient(#1a0306,#320a0e);border:1px solid #f2c14e88;border-radius:10px;padding:3px 10px;box-shadow:inset 0 0 12px #000}
@@ -330,7 +334,7 @@ aside.nobet>#tsel+.lab,aside.nobet>#tsel+.lab+.row,aside.nobet>.chips{display:no
 .wwrap canvas{width:100%;height:100%}
 .wwrap:after{content:"";position:absolute;left:50%;top:-4px;transform:translateX(-50%);border:14px solid transparent;border-top:26px solid var(--gold);filter:drop-shadow(0 2px 3px #000)}
 #toasts{position:fixed;top:60px;left:50%;transform:translateX(-50%);display:grid;gap:6px;z-index:20;pointer-events:none}
-.toast{background:#0f1f18;border:1px solid var(--gold2);padding:8px 16px;border-radius:999px;font-weight:600;animation:tin .3s,tout .4s 2.3s forwards;text-align:center}
+.toast{background:linear-gradient(180deg,#14281ef5,#0b1712f5);backdrop-filter:blur(8px);border:1px solid var(--gold2);box-shadow:0 10px 30px #000a,0 0 20px #f2c14e1a;padding:9px 18px;border-radius:999px;font-weight:600;animation:tin .3s,tout .4s 2.3s forwards;text-align:center}
 .toast.w{border-color:var(--grn);color:var(--grn);font-size:18px}
 @keyframes tin{from{transform:translateY(-12px);opacity:0}}@keyframes tout{to{opacity:0;transform:translateY(-8px)}}
 .conf{position:fixed;top:-10px;width:8px;height:14px;z-index:30;pointer-events:none;animation:fall linear forwards}
@@ -338,10 +342,10 @@ aside.nobet>#tsel+.lab,aside.nobet>#tsel+.lab+.row,aside.nobet>.chips{display:no
 footer{font-size:11px;color:var(--mut);text-align:center;padding:4px 8px 6px}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .av{background-size:cover!important;background-position:center!important;display:inline-grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border-radius:50%;background:var(--avc,#c8932b);color:#1a1100;font-weight:800;font-size:16px;box-shadow:0 0 0 2px #0a1712,0 0 0 3px var(--gold2)}
-.ov{position:fixed;inset:0;background:#000b;display:none;z-index:40}.ov.on{display:flex}
+.ov{position:fixed;inset:0;background:#000b;backdrop-filter:blur(5px);display:none;z-index:40}.ov.on{display:flex}
 .drawer{margin-left:auto;width:min(400px,100%);height:100%;background:var(--pan);border-left:1px solid var(--line);display:flex;flex-direction:column;animation:slide .25s}
 @keyframes slide{from{transform:translateX(40px);opacity:0}}
-.mod{margin:auto;width:min(520px,94vw);max-height:90dvh;background:var(--pan);border:1px solid var(--line);border-radius:18px;display:flex;flex-direction:column;animation:tin .25s}
+.mod{margin:auto;width:min(520px,94vw);max-height:90dvh;background:linear-gradient(180deg,#12251c,#0a1611);border:1px solid #c8932b55;box-shadow:0 30px 80px #000d,inset 0 1px 0 #ffffff12;border-radius:20px;display:flex;flex-direction:column;animation:tin .25s}
 .mh{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .mh h3{font:800 24px Cinzel,serif;overflow-wrap:anywhere;color:var(--gold);margin:0;flex:1}.mh small{display:block;color:var(--mut);font:12px Sora}
 .tabs{display:flex;gap:4px;padding:8px 12px 0;border-bottom:1px solid var(--line)}
@@ -378,6 +382,51 @@ select{font:inherit;font-size:16px;color:var(--ink);background:#08140f;border:1p
 .arow .rk{font-weight:800;color:var(--mut);text-align:center}
 .ulist{display:grid;gap:4px;font-size:13px}.ulist div{display:flex;justify-content:space-between;padding:6px 10px;background:#08140f;border-radius:8px}
 body.fast .card.new{animation-duration:.12s;animation-delay:0s}
+/* ===== ACCUEIL ===== */
+.lobby{display:none;grid-column:1/-1;overflow-y:auto;overscroll-behavior:contain;padding:4px 2px 18px;scrollbar-width:thin}
+body.home .lobby{display:block}body.home main>aside,body.home main>.stage{display:none}body.home main{grid-template-columns:1fr;grid-template-rows:1fr}
+.lbwrap{max-width:1240px;margin:0 auto;display:grid;gap:18px}
+.hero{position:relative;overflow:hidden;border-radius:24px;padding:clamp(18px,3vw,34px);display:grid;grid-template-columns:1.3fr 1fr;gap:20px;align-items:center;
+ background:radial-gradient(70% 120% at 0% 0%,#1f5a3f,transparent 60%),radial-gradient(60% 100% at 100% 100%,#5a1218aa,transparent 70%),linear-gradient(135deg,#0f2a1f,#08150f);
+ border:1px solid #c8932b55;box-shadow:0 20px 50px #0008,inset 0 1px 0 #ffffff14}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,#f2c14e07 0 1px,transparent 1px 18px),repeating-linear-gradient(-45deg,#f2c14e07 0 1px,transparent 1px 18px);pointer-events:none}
+.hero>*{position:relative}
+.hero h1{margin:0;font:800 clamp(24px,4.2vw,46px)/1.05 Cinzel,serif;background:linear-gradient(#fff6d8,#f2c14e 55%,#c8932b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #0008)}
+.hero p{margin:8px 0 0;color:#cfe0d5;max-width:46ch;line-height:1.5}
+.hstats{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.hst{background:#0008;border:1px solid #ffffff14;border-radius:14px;padding:8px 14px;display:grid;gap:2px;min-width:110px}.hst small{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}.hst b{font-size:18px;font-variant-numeric:tabular-nums}
+.hst.bal b{color:var(--gold);display:flex;align-items:center;gap:8px}.hst .lvb{height:5px;border-radius:9px;background:#ffffff14;overflow:hidden;margin-top:3px}.hst .lvb i{display:block;height:100%;background:linear-gradient(90deg,var(--gold2),var(--gold))}
+.hcta{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.hcta button{min-height:46px;padding:0 20px;font-size:15px;border-radius:12px}
+.hjp{justify-self:end;text-align:center;padding:18px 22px;border-radius:20px;background:radial-gradient(circle at 50% 0,#7a1820,#2c070a);border:1px solid #f2c14e88;box-shadow:0 0 0 4px #2a0508,0 0 0 5px #c8932b66,0 18px 40px #000a;min-width:min(300px,100%)}
+.hjp small{display:block;font:800 11px Sora;letter-spacing:.3em;color:#ffb3b3}.hjp .jt{font:800 clamp(14px,1.8vw,18px) Cinzel,serif;color:#ffd9a0;margin:2px 0 6px}
+.hjp b{display:block;font:800 clamp(30px,4.4vw,48px)/1.1 Sora;color:#ffd970;text-shadow:0 0 22px #ffb300aa;font-variant-numeric:tabular-nums}
+.hjp .bulbs{height:8px;margin:10px 0 12px;border-radius:9px;background:radial-gradient(circle,#ffe08a 2px,#ffe08a00 3.4px) 0 50%/12px 8px repeat-x;animation:bulb 1s steps(2) infinite}
+.hjp button{width:100%}
+.lsec{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:4px 2px -6px}.lsec h2{margin:0;font:800 clamp(18px,2.2vw,24px) Cinzel,serif;color:var(--gold)}.lsec span{color:var(--mut);font-size:12px}
+.ggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.gcard{position:relative;display:flex;flex-direction:column;text-align:left;padding:0;min-height:0;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#132a1f,#0c1913);border:1px solid #ffffff12;box-shadow:0 10px 26px #0007;transition:transform .2s,box-shadow .2s,border-color .2s}
+.gcard:hover:not(:disabled){transform:translateY(-4px);filter:none;border-color:#f2c14e88;box-shadow:0 16px 36px #000a,0 0 0 1px #f2c14e44,0 0 30px #f2c14e22}
+.gart{position:relative;aspect-ratio:16/10;background:var(--ga);overflow:hidden}.gart svg{position:absolute;inset:0;width:100%;height:100%}
+.gart::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,#0000 55%,#0c1913)}
+.gcard .gb{padding:10px 52px 14px 14px;display:grid;gap:4px}.gcard h3{margin:0;font:800 17px Cinzel,serif;color:var(--ink)}.gcard p{margin:0;font-size:12px;color:var(--mut);line-height:1.4}
+.gtags{position:absolute;top:10px;left:10px;display:flex;gap:5px;z-index:2}.gtags i{font:800 10px Sora;font-style:normal;letter-spacing:.05em;padding:3px 8px;border-radius:99px;background:#000a;border:1px solid #ffffff30;color:#fff;backdrop-filter:blur(4px)}
+.gtags i.g{background:linear-gradient(#ffd970,#c8932b);color:#2a1a00;border:0}.gtags i.m{border-color:#3ddc84aa;color:#9dffc6}
+.gplay{position:absolute;right:12px;bottom:12px;z-index:2;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffd970,#c8932b);color:#2a1a00;font-weight:800;box-shadow:0 4px 12px #0008;transform:scale(.85);opacity:.85;transition:.2s}
+.gcard:hover .gplay{transform:scale(1);opacity:1}
+.gcard:hover .spin{animation:wspin 2.4s linear infinite}@keyframes wspin{to{transform:rotate(360deg)}}.spin{transform-origin:80px 50px;transform-box:view-box}
+.gcard:hover .bob{animation:bob .9s ease-in-out infinite alternate}@keyframes bob{to{transform:translateY(-4px)}}
+.lrow{display:grid;grid-template-columns:1.4fr 1fr;gap:14px}
+.lbox{background:linear-gradient(180deg,#11231b,#0b1712);border:1px solid #ffffff12;border-radius:18px;padding:14px;display:grid;gap:10px;align-content:start;box-shadow:0 10px 26px #0006}
+.lbox h3{margin:0;font:800 16px Cinzel,serif;color:var(--gold);display:flex;justify-content:space-between;align-items:center}.lbox h3 small{font:600 11px Sora;color:var(--mut)}
+.ltab{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.ltb{display:grid;gap:6px;text-align:left;padding:10px 12px;min-height:0;border-radius:14px;background:#0a1511;border:1px solid #ffffff10}
+.ltb b{font-size:14px}.ltb small{color:var(--mut);font-size:11px}.ltb .seats{display:flex;gap:4px}.ltb .seats i{width:14px;height:14px;border-radius:50%;background:#ffffff14;box-shadow:inset 0 0 0 1px #ffffff22}.ltb .seats i.on{background:var(--grn);box-shadow:0 0 8px #3ddc8499}
+.ltb .go{justify-self:start;font-size:12px;font-weight:800;color:var(--gold)}
+.lhist{display:grid;gap:4px;font-size:13px}.lhist div{display:flex;justify-content:space-between;padding:6px 10px;border-radius:9px;background:#0a1511}.lhist .w{color:var(--grn)}.lhist .l{color:var(--mut)}
+.lempty{color:var(--mut);font-size:13px;padding:8px 0}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.hjp{justify-self:stretch}.lrow{grid-template-columns:1fr}}
+@media(max-width:760px){.hero p,.hcta button[data-go]{display:none}.hstats{gap:6px;margin-top:12px}.hst{padding:6px 10px}.hst b{font-size:16px}.hcta{margin-top:12px}.hjp{padding:10px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:2px 10px;box-shadow:0 0 0 3px #2a0508,0 0 0 4px #c8932b66}.hjp .jt,.hjp .bulbs{display:none}.hjp b{font-size:26px}.hjp button{grid-row:1/3;grid-column:2;width:auto;padding:0 12px}
+ .ggrid{grid-template-columns:repeat(2,1fr);gap:10px}.gcard .gb{padding:8px 40px 10px 10px}.gcard h3{font-size:15px}.gcard p{display:none}.gplay{width:30px;height:30px;right:8px;bottom:8px;font-size:12px}.hst{min-width:0;flex:1 1 40%}.lbwrap{gap:14px}.hero{padding:16px;border-radius:18px}.hcta button{flex:1}}
 @media(max-width:760px){
  #tsel button{min-height:40px;padding:4px}.mtinfo small{display:none}.sbal,.mtt{display:none}
  header{flex-wrap:wrap;gap:6px;padding:6px 8px}.logo{font-size:16px}nav{order:3;flex-basis:100%}nav button{flex:1 0 auto;min-height:36px;padding:0 9px;font-size:13px}.lvl{display:none}
@@ -407,7 +456,7 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
 <header>
  <div class="logo">Lucky <span>Cuck</span></div>
  <nav id="nav">
-  <button data-g="blackjack">♠ Blackjack</button><button data-g="roulette">◎ Roulette</button><button data-g="slots">7 Machine à sous</button><button data-g="plinko">▾ Plinko</button><button data-g="dice">⚄ Dés</button><button data-g="hilo">⇅ Hi-Lo</button><button data-g="crash">↗ Crash</button><button data-g="mines">◆ Mines</button><button data-g="poker">♣ Poker</button>
+  <button data-g="home">🏠 Accueil</button><button data-g="blackjack">♠ Blackjack</button><button data-g="roulette">◎ Roulette</button><button data-g="slots">7 Machine à sous</button><button data-g="plinko">▾ Plinko</button><button data-g="dice">⚄ Dés</button><button data-g="hilo">⇅ Hi-Lo</button><button data-g="crash">↗ Crash</button><button data-g="mines">◆ Mines</button><button data-g="poker">♣ Poker</button>
  </nav>
  <div class="wal">
   <div class="lvl"><span id="lvlt">Niveau 1</span><i><b id="lvlb"></b></i></div>
@@ -493,6 +542,20 @@ body.fast .card.new{animation-duration:.12s;animation-delay:0s}
   </div>
   <div class="hist" id="hist"></div>
  </aside>
+ <section class="lobby" id="lobby"><div class="lbwrap">
+  <div class="hero">
+   <div><h1 id="hmHi">Bienvenue au Lucky Cuck</h1><p>Blackjack, roulette, poker, machine à sous… 9 jeux en jetons virtuels, seul ou à plusieurs autour des tables en direct.</p>
+    <div class="hstats"><div class="hst bal"><small>Solde</small><b id="hmBal"></b></div><div class="hst"><small id="hmLvl">Niveau 1</small><b style="font-size:13px;color:var(--mut)">Progression</b><span class="lvb"><i id="hmLvb"></i></span></div><div class="hst"><small>Parties</small><b id="hmN">0</b></div><div class="hst"><small>Meilleur gain</small><b id="hmBest" style="color:var(--grn)">+0</b></div></div>
+    <div class="hcta"><button class="gold" id="hmGift">🎁 Cadeau</button><button data-go="blackjack">♠ Jouer au blackjack</button></div></div>
+   <div class="hjp"><small>JACKPOT PROGRESSIF</small><div class="jt">Lucky Sevens Deluxe</div><b id="hmJp">10 000</b><div class="bulbs"></div><button class="gold" data-go="slots">Tenter le jackpot</button></div>
+  </div>
+  <div class="lsec"><h2>Les jeux</h2><span>Clique pour jouer</span></div>
+  <div class="ggrid" id="hmGames"></div>
+  <div class="lrow">
+   <div class="lbox"><h3>Tables en direct<small>jusqu'à 5 joueurs par table</small></h3><div class="ltab" id="hmTables"></div></div>
+   <div class="lbox"><h3>Dernières parties</h3><div class="lhist" id="hmHist"></div></div>
+  </div>
+ </div></section>
  <section class="stage" id="stage">
   <div class="game" id="g-multi"></div>
   <div class="game" id="g-blackjack">
@@ -709,7 +772,7 @@ const $=s=>document.querySelector(s);
 const st={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let bal=st.get('lf_bal',1000),xp=st.get('lf_xp',0),stats=st.get('lf_stats',{best:0,n:0}),hist=st.get('lf_hist',[]),muted=st.get('lf_mute',false);
 const fmt=n=>(Math.round(n*100)/100).toLocaleString('fr-FR',{maximumFractionDigits:2});
-const busy={blackjack:false,roulette:false,slots:false,plinko:false,dice:false,hilo:false,crash:false,mines:false,poker:false};
+const busy={home:false,blackjack:false,roulette:false,slots:false,plinko:false,dice:false,hilo:false,crash:false,mines:false,poker:false};
 let game='blackjack';
 let pname=st.get('lf_name','Joueur'),pcol=st.get('lf_color','#c8932b'),prefs=Object.assign({fast:false,limit:0,def:10,brk:0},st.get('lf_prefs',{})),profiles=st.get('lf_profiles',{}),usedCodes=st.get('lf_codes',[]);
 const PHRE=/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/;
@@ -783,7 +846,7 @@ const sLose=()=>tone(160,.3,'sawtooth',.04);
 const sCard=()=>tone(900,.04,'square',.02);
 function toast(t,k=''){const d=document.createElement('div');d.className='toast '+k;d.textContent=t;$('#toasts').append(d);setTimeout(()=>d.remove(),2800)}
 function confetti(){const c=['#f2c14e','#3ddc84','#e5484d','#fff','#2f6fd6'];for(let i=0;i<50;i++){const e=document.createElement('div');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=c[i%5];e.style.animationDuration=1.5+Math.random()*1.5+'s';e.style.animationDelay=Math.random()*.4+'s';document.body.append(e);setTimeout(()=>e.remove(),3600)}}
-function renderBal(){$('#bal').textContent=fmt(bal);$('#maxl').textContent='Solde '+fmt(bal)}
+function renderBal(){$('#bal').textContent=fmt(bal);$('#maxl').textContent='Solde '+fmt(bal);if(game==='home')hmR()}
 function setBal(d){bal=Math.round((bal+d)*100)/100;st.set('lf_bal',bal);saveProf();renderBal();const b=$('#balb');b.className='balb';void b.offsetWidth;b.classList.add(d>0?'up':'dn');checkBonus()}
 function lvl(){const L=Math.floor(Math.sqrt(xp/200))+1,a=200*(L-1)**2,b=200*L**2;$('#lvlt').textContent='Niveau '+L;$('#lvlb').style.width=((xp-a)/(b-a)*100)+'%';return L}
 function addXp(n){const before=lvl();xp+=n;st.set('lf_xp',xp);const L=lvl();if(L>before){toast('Niveau '+L+' ! +'+L*50+' jetons','w');setBal(L*50);confetti()}}
@@ -806,7 +869,7 @@ $('#bonus').onclick=()=>{if(!bonusReady())return toast('Prochain cadeau dans '+M
 setInterval(checkBonus,15000);
 
 // navigation
-function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'});if(typeof mtView==='function')mtView()}
+function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;document.body.classList.toggle('home',g==='home');if(g==='home')hmR();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'});if(typeof mtView==='function')mtView()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.g));
 // cards
 const SU=['♠','♥','♦','♣'],RK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -1246,7 +1309,7 @@ let led=st.get('lf_led',{});const ledSave=()=>{const ks=Object.keys(led);if(ks.l
 // salle : nombre de joueurs par table
 function mtLobby(){Object.keys(TBL).forEach(t=>fb.db.ref('tables/'+t+'/seats').on('value',s=>{MT.lob[t]=seatList(s.val());if(t===MT.tid){MT.seats=MT.lob[t];mtSeats()}tselR()},()=>{}));
  fb.db.ref('.info/serverTimeOffset').on('value',s=>{MT.off=Number(s.val())||0},()=>{});setInterval(tselR,10000)}
-function tselR(){const g=game,box=$('#tsel');const on=MTG.includes(g);box.hidden=!on;if(!on)return;const cur=fb?tsel[g]:'solo';
+function tselR(){if(game==='home')hmTables();const g=game,box=$('#tsel');const on=MTG.includes(g);box.hidden=!on;if(!on)return;const cur=fb?tsel[g]:'solo';
  box.innerHTML=`<button data-t="solo" class="${cur==='solo'?'on':''}">🎩 Solo<small>Contre le croupier</small></button>`+Object.keys(TBL).filter(t=>TBL[t].g===g).map(t=>{const n=Object.values(MT.lob[t]||{}).filter(fresh).length;
   return`<button data-t="${t}" class="${cur===t?'on':''}">${TBL[t].n.replace('Table ','')}<small>${fb?`👤 ${n}/5${n>=5?' · complet':''}`:'hors ligne'}</small></button>`}).join('')}
 $('#tsel').onclick=e=>{const b=e.target.closest('button');if(b)mtPick(b.dataset.t)};
@@ -1453,7 +1516,7 @@ $('#mtCall').onclick=()=>mtSend('call');$('#mtRaise').onclick=()=>{if(!$('#mtRai
 function mtKey(k,e){const pk=mtG()==='poker',c=id=>{const b=$(id);if(b&&!b.hidden&&!b.disabled)b.click()};if(k===' '||k==='enter'){e.preventDefault();if(!pk)c('#mtBet')}
  if(pk){if(k==='c')c('#mtCall');if(k==='r')c('#mtRaise');if(k==='f')c('#mtFold')}else{if(k==='h')c('#mtHit');if(k==='s')c('#mtStand');if(k==='d')c('#mtDbl')}}
 // keyboard
-addEventListener('keydown',e=>{if(document.querySelector('.ov.on'))return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.repeat){if(e.key===' ')e.preventDefault();return}if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&(e.key!=='Enter'||e.target.type==='range'))return;const k=e.key.toLowerCase();if(mtOn()){mtKey(k,e);return}
+addEventListener('keydown',e=>{if(document.querySelector('.ov.on')||game==='home')return;if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.repeat){if(e.key===' ')e.preventDefault();return}if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&(e.key!=='Enter'||e.target.type==='range'))return;const k=e.key.toLowerCase();if(mtOn()){mtKey(k,e);return}
  if(k===' '||k==='enter'){e.preventDefault();({blackjack:bjDeal,roulette:rlSpin,slots:slSpin,plinko:plDrop,dice:dRoll,hilo:()=>HL.on?hlCash():hlStart(),crash:crGo,mines:mnGo,poker:()=>PK.ph==='wheel'?$('#spin').click():pkDeal()})[game]()}
  if(game==='crash'&&k==='2'&&CR.ph==='run')crCash(1,CR.m);
  if(game==='blackjack'){if(k==='h')bjHit();if(k==='s')bjStand();if(k==='d')bjDouble();if(k==='p')bjSplit()}
@@ -1709,7 +1772,44 @@ async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https:/
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
 if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete('v');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(st.get('lf_updDone',0)){st.set('lf_updDone',0);setTimeout(()=>toast('✨ Site mis à jour !','w'),600)}}
 renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();dUpd();hlR();bjR();crHist();mnR();pkClear();pkR();wDraw();
-const start=()=>{const h=location.hash.slice(1);show(busy[h]!==undefined?h:'blackjack')};addEventListener('hashchange',start);start();
+// ---------- ACCUEIL ----------
+const HCARD=(x,y,r,v,s,red)=>`<g transform="rotate(${r} ${x+20} ${y+28})"><rect x="${x}" y="${y}" width="40" height="56" rx="5" fill="#fffdf6" stroke="#0003"/><text x="${x+5}" y="${y+14}" font-family="Sora" font-weight="800" font-size="12" fill="${red?'#d32f2f':'#151515'}">${v}</text><text x="${x+20}" y="${y+38}" font-size="22" text-anchor="middle" fill="${red?'#d32f2f':'#151515'}">${s}</text></g>`;
+const HCHIP=(x,y,c,r=12)=>`<g><circle cx="${x}" cy="${y+2}" r="${r}" fill="#0006"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r-2}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="4 4.5"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="${c}" stroke="#ffffff88" stroke-width="1"/></g>`;
+const HART={
+ blackjack:`${HCARD(46,20,-14,'A','♠')}${HCARD(76,18,10,'K','♥',1)}${HCHIP(124,74,'#e5484d')}${HCHIP(132,64,'#2f6fd6',11)}<text x="20" y="88" font-family="Cinzel" font-weight="800" font-size="16" fill="#f2c14e">21</text>`,
+ roulette:`<circle cx="80" cy="50" r="42" fill="#5a3412"/><circle cx="80" cy="50" r="39" fill="#c8932b"/><g class="spin"><circle cx="80" cy="50" r="32" fill="none" stroke="#1b1b1b" stroke-width="12"/><circle cx="80" cy="50" r="32" fill="none" stroke="#b3171d" stroke-width="12" stroke-dasharray="10.6 10.6"/><circle cx="80" cy="50" r="32" fill="none" stroke="#108a4b" stroke-width="12" stroke-dasharray="6 195"/><circle cx="80" cy="50" r="25" fill="#4a2a0e"/>${[0,45,90,135].map(a=>`<rect x="78.5" y="30" width="3" height="40" rx="1.5" fill="#e0b04a" transform="rotate(${a} 80 50)"/>`).join('')}<circle cx="80" cy="50" r="6" fill="#f2c14e"/></g><circle cx="80" cy="15" r="3.6" fill="#fff"/>`,
+ slots:`<rect x="34" y="12" width="92" height="76" rx="12" fill="#7a1820" stroke="#f2c14e" stroke-width="2.5"/><rect x="42" y="30" width="76" height="40" rx="6" fill="#1a0406"/>${[0,1,2].map(i=>`<rect x="${45+i*25}" y="33" width="22" height="34" rx="4" fill="#fffdf6"/><text x="${56+i*25}" y="60" font-family="Cinzel" font-weight="800" font-size="24" text-anchor="middle" fill="#e5484d" stroke="#7a0f12" stroke-width=".8">7</text>`).join('')}<rect x="128" y="34" width="5" height="30" rx="2.5" fill="#c8932b"/><circle class="bob" cx="130.5" cy="30" r="7" fill="#e5484d" stroke="#7a0f12"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${44+i*10.3}" cy="80" r="2" fill="#ffe08a"/>`).join('')}`,
+ plinko:`${[1,2,3,4,5,6].map(r=>Array.from({length:r+1},(_,i)=>`<circle cx="${80+(i-r/2)*16}" cy="${10+r*11}" r="2.6" fill="#e9f5ee"/>`).join('')).join('')}${['#e5484d','#ff9f43','#ffd970','#3ddc84','#ffd970','#ff9f43','#e5484d'].map((c,i)=>`<rect x="${26+i*16}" y="84" width="13" height="9" rx="2" fill="${c}"/>`).join('')}<circle class="bob" cx="88" cy="38" r="5.5" fill="#f2c14e" stroke="#fff6"/>`,
+ dice:`<g transform="rotate(-14 58 52)"><rect x="34" y="28" width="46" height="46" rx="9" fill="#fffdf6" stroke="#0003"/>${[[45,39],[57,51],[69,63]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.2" fill="#b3171d"/>`).join('')}</g><g transform="rotate(12 104 46)" class="bob"><rect x="82" y="22" width="46" height="46" rx="9" fill="#fffdf6" stroke="#0003"/>${[[93,33],[117,33],[93,57],[117,57],[105,45]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4.2" fill="#151515"/>`).join('')}</g>`,
+ hilo:`${HCARD(60,20,0,'Q','♦',1)}<g class="bob"><path d="M30 46l12-16 12 16h-7v14h-10V46z" fill="#3ddc84"/></g><path d="M106 54l12 16 12-16h-7V40h-10v14z" fill="#e5484d"/>`,
+ crash:`${[25,45,65].map(y=>`<line x1="14" y1="${y}" x2="150" y2="${y}" stroke="#ffffff14"/>`).join('')}<path d="M14 88 C70 86 105 70 136 18 L136 88 Z" fill="#f2c14e33"/><path d="M14 88 C70 86 105 70 136 18" fill="none" stroke="#f2c14e" stroke-width="4" stroke-linecap="round"/><circle class="bob" cx="136" cy="18" r="6" fill="#ffd970" stroke="#fff" stroke-width="1.5"/><text x="22" y="66" font-family="Sora" font-weight="800" font-size="17" fill="#fff">×2.47</text>`,
+ mines:`${Array.from({length:15},(_,i)=>{const c=i%5,r=i/5|0,x=28+c*22,y=14+r*25,k=[2,8,13].includes(i)?'g':i===6?'b':'';return`<rect x="${x}" y="${y}" width="19" height="21" rx="4" fill="${k?'#0a2a1c':'#2a5a44'}" stroke="${k==='b'?'#e5484d':k?'#3ddc84':'#ffffff22'}"/>`+(k==='g'?`<use href="#gem" x="${x+2.5}" y="${y+3.5}" width="14" height="14"/>`:k==='b'?`<use href="#bomb" x="${x+2.5}" y="${y+3.5}" width="14" height="14"/>`:'')}).join('')}`,
+ poker:`${['10','J','Q','K','A'].map((v,i)=>HCARD(30+i*16,22+Math.abs(i-2)*3,(i-2)*9,v,'♠')).join('')}${HCHIP(28,80,'#1e9e57',10)}${HCHIP(134,80,'#222',10)}`};
+const HG=[['blackjack','Blackjack','Bats le croupier sans dépasser 21 · sabot de 6 jeux',['m:Multijoueur'],'radial-gradient(circle at 50% 30%,#1a8a5a,#0b4a30)'],
+ ['roulette','Roulette','Européenne · pleins, chevaux, carrés, sixains…',['m:Multijoueur'],'radial-gradient(circle at 50% 50%,#1a6a48,#07301f)'],
+ ['slots','Lucky Sevens','5 rouleaux, 20 lignes, tours gratuits ×2',['g:Jackpot','Nouveau'],'radial-gradient(circle at 50% 20%,#5a1218,#22050a)'],
+ ['poker','Poker','Texas Hold\'em · solo ou à la table',['m:Multijoueur'],'radial-gradient(circle at 50% 40%,#1d3f8a,#0a1838)'],
+ ['crash','Crash','Encaisse avant que la courbe explose',['Populaire'],'linear-gradient(160deg,#1a1430,#0a0814)'],
+ ['mines','Mines','Trouve les diamants, évite les bombes',[],'radial-gradient(circle at 50% 50%,#174634,#081a12)'],
+ ['plinko','Plinko','Lâche la bille et vise les bords',[],'radial-gradient(circle at 50% 0,#3a2a6a,#120c26)'],
+ ['dice','Dés','Choisis ta chance et ton multiplicateur',[],'radial-gradient(circle at 50% 40%,#6a1a1a,#250808)'],
+ ['hilo','Hi-Lo','Plus haut ou plus bas ? Enchaîne les cartes',[],'radial-gradient(circle at 50% 40%,#5a3a10,#1f1305)']];
+function hmBuild(){$('#hmGames').innerHTML=HG.map(([g,n,d,tags,bg])=>`<button class="gcard" data-go="${g}" style="--ga:${bg}"><div class="gart"><div class="gtags">${tags.map(t=>{const[k,v]=t.includes(':')?t.split(':'):['',t];return`<i class="${k}">${v}</i>`}).join('')}</div><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${HART[g]}</svg></div><div class="gb"><h3>${n}</h3><p>${d}</p></div><span class="gplay">▶</span></button>`).join('')}
+function hmTables(){const box=$('#hmTables');if(!box)return;if(!fb){box.innerHTML='<div class="lempty">Connecte-toi pour rejoindre les tables multijoueurs en direct.</div>';return}
+ box.innerHTML=Object.entries(TBL).map(([t,T])=>{const n=Object.values(MT.lob[t]||{}).filter(fresh).length,lim=T.g==='poker'?`blindes ${fmt(T.sb)}/${fmt(T.bb)}`:`mise ${fmt(T.min)} – ${fmt(T.max)}`;
+  return`<button class="ltb" data-tb="${t}"><b>${{poker:'♣ Poker',blackjack:'♠ Blackjack',roulette:'◎ Roulette'}[T.g]} · ${T.n.replace('Table ','')}</b><small>${lim}</small><span class="seats">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</span><span class="go">${n>=5?'Complet':n?n+' joueur'+(n>1?'s':'')+' · Rejoindre →':'Table libre · S\'asseoir →'}</span></button>`}).join('')}
+function hmR(){if(!$('#lobby'))return;const L=lvl(),a=200*(L-1)**2,b2=200*L**2;
+ $('#hmHi').textContent=user?'Bienvenue, '+pname:'Bienvenue au Lucky Cuck';
+ $('#hmBal').innerHTML='<span class="chipi"></span>'+fmt(bal);$('#hmLvl').textContent='Niveau '+L;$('#hmLvb').style.width=Math.max(0,Math.min(100,(xp-a)/(b2-a)*100))+'%';
+ $('#hmN').textContent=fmt(stats.n||0);$('#hmBest').textContent='+'+fmt(stats.best||0);
+ const l=bonusLeft();$('#hmGift').disabled=l>0;$('#hmGift').textContent=l>0?'🎁 Cadeau dans '+Math.ceil(l/60000)+' min':'🎁 Récupérer '+fmt(BONUS_V)+' jetons';
+ $('#hmJp').textContent=fmt(Math.floor(SL.jp));
+ $('#hmHist').innerHTML=hist.length?hist.map(h=>`<div><span>${esc(h[0])}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join(''):'<div class="lempty" style="background:none">Aucune partie pour l\'instant — choisis un jeu !</div>';hmTables()}
+$('#lobby').onclick=e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}const t=e.target.closest('[data-tb]');if(t){const T=TBL[t.dataset.tb];show(T.g);if(game===T.g)mtPick(t.dataset.tb)}};
+$('#hmGift').onclick=()=>{$('#bonus').click();hmR()};
+$('.logo').onclick=()=>show('home');
+hmBuild();setInterval(()=>{if(game==='home')hmR()},5000);
+const start=()=>{const h=location.hash.slice(1);show(busy[h]!==undefined?h:'home')};addEventListener('hashchange',start);start();
 }
 </script>
 </body>
