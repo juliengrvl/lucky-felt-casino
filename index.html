@@ -3,7 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261211095358">
+<meta name="theme-color" content="#050e0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Lucky Cuck">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
+<meta name="lf-version" content="20261211100147">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -614,7 +622,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   <div class="hero">
    <div><h1 id="hmHi">Bienvenue au Lucky Cuck</h1><p>Blackjack, roulette, poker, machine à sous… 9 jeux en jetons virtuels, seul ou à plusieurs autour des tables en direct.</p>
     <div class="hstats"><div class="hst bal"><small>Solde</small><b id="hmBal"></b></div><div class="hst"><small id="hmLvl">Niveau 1</small><b style="font-size:13px;color:var(--mut)">Progression</b><span class="lvb"><i id="hmLvb"></i></span></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Parties</small><b id="hmN">0</b></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Meilleur gain</small><b id="hmBest" style="color:var(--grn)">+0</b></div></div>
-    <div class="hcta"><button class="gold" id="hmGift">🎁 Cadeau</button><button data-gn="1">📊 Mes gains</button><button data-go="blackjack">♠ Jouer au blackjack</button></div></div>
+    <div class="hcta"><button class="gold" id="hmGift">🎁 Cadeau</button><button data-gn="1">📊 Mes gains</button><button class="instB" hidden>📲 Installer l'appli</button><button data-go="blackjack">♠ Jouer au blackjack</button></div></div>
    <div class="hjp"><small>JACKPOT PROGRESSIF</small><div class="jt">Lucky Sevens Deluxe</div><b id="hmJp">10 000</b><div class="bulbs"></div><button class="gold" data-go="slots">Tenter le jackpot</button></div>
   </div>
   <div class="lsec"><h2>Les jeux</h2><span>Clique pour jouer</span></div>
@@ -706,6 +714,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
    <div class="set"><span>Sons<small>Effets sonores des jeux</small></span><button class="sw" id="sSound" aria-label="Sons"></button></div>
    <div class="set"><span>Célébration de victoire<small>Le perso du casino danse quand tu gagnes</small></span><button class="sw" id="sCel" aria-label="Célébration de victoire"></button></div>
    <div class="set"><span>Son de victoire<small id="sCelName">Jingle du casino</small></span><button class="sw" id="sCelSnd" aria-label="Son de victoire"></button></div>
+   <div class="set instRow" hidden><span>Appli sur l'écran d'accueil<small>Ouvre le casino en plein écran, comme une vraie appli</small></span><button class="instB" style="flex:none">📲 Installer</button></div>
    <div class="set"><span>Animations rapides<small>Distribution et roue plus rapides</small></span><button class="sw" id="sFast" aria-label="Animations rapides"></button></div>
    <div class="set"><span>Mise par défaut<small>Au chargement du site</small></span><input id="sDef" type="number" min="1" aria-label="Mise par défaut"></div>
    <div class="sec">Jeu responsable</div>
@@ -818,6 +827,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
  <div class="mb"><div class="gnsum" id="gnSum"></div>
   <div class="scope" id="gnSort" style="margin:0"><button data-s="net" class="on">Bilan</button><button data-s="n">Parties</button><button data-s="m">Misé</button><button data-s="b">Record</button></div>
   <div class="gnl" id="gnL"></div><div class="sec" id="gnNote" style="margin:0;font-size:11.5px"></div></div></div></div>
+<div class="ov" id="instOv" style="z-index:46"><div class="mod" role="dialog" aria-label="Installer l'appli"><div class="mh"><h3>📲 Installer Lucky Cuck</h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb" id="instB"></div></div></div>
 <div class="ov" id="annOv" style="z-index:45"><div class="mod" role="dialog" aria-label="Annonce"><div class="annH"><i id="annOi"></i><h3 id="annOh"></h3></div><div class="mb"><p class="annT" id="annOt"></p><small id="annOd"></small><button class="gold" data-close>J'ai compris</button></div></div></div>
 <div class="ov" id="banOv" style="z-index:60"><div class="mod" style="text-align:center"><div class="mb" style="justify-items:center;padding:30px">
  <h3 style="font:800 24px Cinzel,serif;color:var(--red);margin:0">Compte suspendu</h3><p style="margin:0;color:var(--mut)">Un administrateur a suspendu ton compte. Tu ne peux plus jouer avec.</p><button class="gold" id="banOut">Se déconnecter</button>
@@ -2089,6 +2099,23 @@ $('#hmGift').onclick=()=>{$('#bonus').click();hmR()};
 $('.logo').onclick=()=>show('home');
 hmBuild();setInterval(()=>{if(game==='home')hmR()},5000);
 const start=()=>{const h=location.hash.slice(1);show(busy[h]!==undefined?h:'home')};addEventListener('hashchange',start);start();
+
+// ---------- APPLI INSTALLABLE ----------
+const isApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;let instEv=null;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function instUI(){const show=!isApp()&&/^https?:$/.test(location.protocol);document.querySelectorAll('.instB').forEach(b=>b.hidden=!show);document.querySelectorAll('.instRow').forEach(b=>b.hidden=!show)}
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEv=e;instUI()});
+addEventListener('appinstalled',()=>{instEv=null;instUI();toast('Appli installée ! Retrouve Lucky Cuck sur ton écran d\'accueil 🎉')});
+const stp=(n,t)=>`<div style="display:flex;gap:10px;align-items:flex-start;margin:8px 0"><b style="flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:#1a1205;display:grid;place-items:center">${n}</b><span style="line-height:1.4">${t}</span></div>`;
+async function instGo(){if(instEv){instEv.prompt();const r=await instEv.userChoice.catch(()=>({}));instEv=null;if(r&&r.outcome==='accepted')return;}
+ const b=$('#instB');const and=/Android/.test(navigator.userAgent);
+ b.innerHTML=`<div style="display:flex;gap:12px;align-items:center;margin-bottom:8px"><img src="app/icon-192.png" alt="" width="56" height="56" style="border-radius:14px;flex:none"><p style="margin:0;color:var(--mut)">Ajoute le casino sur ton écran d'accueil : il s'ouvre en plein écran comme une vraie appli, avec son icône. C'est gratuit.</p></div>`+
+ (isIOS?stp(1,'Ouvre ce site dans <b>Safari</b>.')+stp(2,'Touche le bouton <b>Partager</b> <span style="font-size:18px">⬆️</span> (en bas de l\'écran, ou en haut sur iPad).')+stp(3,'Fais défiler et choisis <b>« Sur l\'écran d\'accueil »</b>.')+stp(4,'Touche <b>Ajouter</b>. C\'est fini !')
+ :and?stp(1,'Ouvre ce site dans <b>Chrome</b>.')+stp(2,'Touche le menu <b>⋮</b> en haut à droite.')+stp(3,'Choisis <b>« Installer l\'application »</b> (ou « Ajouter à l\'écran d\'accueil »).')
+ :stp(1,'Dans Chrome ou Edge, clique sur l\'icône <b>Installer</b> ⊕ à droite de la barre d\'adresse.')+stp(2,'Ou ouvre le menu <b>⋮</b> → <b>« Installer Lucky Cuck »</b>.'))+
+ `<button class="gold" data-close style="width:100%;margin-top:10px">J'ai compris</button>`;openOv('#instOv')}
+document.addEventListener('click',e=>{if(e.target.closest('.instB'))instGo()});
+instUI();if('serviceWorker' in navigator&&/^https:$/.test(location.protocol)&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>

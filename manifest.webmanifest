@@ -1,0 +1,17 @@
+{
+  "name": "Lucky Cuck Casino",
+  "short_name": "Lucky Cuck",
+  "description": "Casino en jetons virtuels : blackjack, roulette, machine à sous, poker, crash, mines et plus.",
+  "lang": "fr",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050e0a",
+  "theme_color": "#050e0a",
+  "icons": [
+    {"src": "app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
