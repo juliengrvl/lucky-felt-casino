@@ -52,7 +52,7 @@
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
         },
         "bal": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000000"
         },
         "xp": {
           ".validate": "newData.isNumber() && newData.val() >= 0"
@@ -77,10 +77,10 @@
           ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30"
         },
         "b": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000000"
         },
         "g": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000000"
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000000000"
         },
         "l": {
           ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 1000"
@@ -110,7 +110,7 @@
           ".validate": "newData.isString() && newData.val().length <= 20 && (!newData.val().beginsWith('p_') || root.child('owned').child($uid).child(newData.val()).val() == true)"
         },
         "w": {
-          ".validate": "newData.isNumber() && newData.val() >= -1000000000 && newData.val() <= 1000000000"
+          ".validate": "newData.isNumber() && newData.val() >= -1000000000000 && newData.val() <= 1000000000000"
         }
       }
     },
@@ -188,6 +188,35 @@
       },
       "meta": {
         ".validate": "newData.hasChildren(['id','dur']) && newData.child('dur').isNumber() && newData.child('dur').val() <= 15"
+      }
+    },
+    "presence": {
+      ".read": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.hasChildren(['on','t'])",
+        "on": {
+          ".validate": "newData.isBoolean()"
+        },
+        "t": {
+          ".validate": "newData.isNumber()"
+        },
+        "n": {
+          ".validate": "newData.isString() && newData.val().length <= 40"
+        },
+        "g": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "lbHide": {
+      ".read": true,
+      ".write": "auth != null && root.child('admins').child(auth.uid).val() == true",
+      "$uid": {
+        ".validate": "newData.isBoolean()"
       }
     }
   }

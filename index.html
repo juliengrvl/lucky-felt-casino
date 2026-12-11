@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
-<meta name="lf-version" content="20261211100147">
+<meta name="lf-version" content="20261211124615">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -61,6 +61,26 @@ aside{background:linear-gradient(180deg,#11221bf0,#0a1611f0);border:1px solid #c
 .act{display:none;flex-direction:column;gap:6px}.act.on{display:flex}
 .big{min-height:50px;font-size:16px}
 .act .row button{min-height:44px}
+#bet{min-height:54px;font:800 24px Sora;text-align:center;padding:0 8px;border-width:2px;border-color:#f2c14e66}
+#bet:focus{border-color:var(--gold);box-shadow:0 0 0 3px #f2c14e33}
+.bjacts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bjacts.b3{grid-template-columns:repeat(3,1fr)}
+.ba{--c:#9fb3a6;position:relative;display:grid;justify-items:center;align-content:center;gap:1px;min-height:64px;padding:8px 4px;border-radius:14px;border:2px solid color-mix(in srgb,var(--c) 70%,transparent);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 26%,#0e1c16),color-mix(in srgb,var(--c) 10%,#0e1c16));color:#fff;transition:transform .12s,box-shadow .2s,opacity .2s}
+.ba i{font-style:normal;font-size:20px;line-height:1.1;font-weight:900;color:var(--c)}
+.ba b{font:800 15px Sora}
+.ba small{font-size:10.5px;color:#ffffffb0;line-height:1.15;text-align:center}
+.ba kbd{position:absolute;top:5px;right:7px;margin:0}
+.ba:not(:disabled):active{transform:scale(.95)}
+.ba:disabled{opacity:.28;filter:grayscale(.6)}
+.ba.hit{--c:#3ddc84}.ba.stand{--c:#ff6166}.ba.dbl{--c:#f2c14e}.ba.split{--c:#5aa9ff}
+.ba.tip{box-shadow:0 0 0 2px var(--c),0 0 22px color-mix(in srgb,var(--c) 60%,transparent);animation:baTip 1.2s ease-in-out infinite}
+.ba.tip::after{content:'💡 conseillé';position:absolute;top:-9px;left:50%;transform:translateX(-50%);font:800 9.5px Sora;background:var(--c);color:#10180f;border-radius:99px;padding:1px 7px;white-space:nowrap}
+@keyframes baTip{50%{transform:translateY(-2px)}}
+.bjhint{font-size:13px;text-align:center;background:#0008;border:1px solid var(--line);border-radius:12px;padding:6px 8px;line-height:1.35}
+.bjhint b{color:var(--gold)}
+.pres{font-weight:700}.pres.on{color:var(--grn)}
+@media(pointer:coarse){.ba kbd,#bjDeal kbd{display:none}}
+@media(max-width:760px){.bjacts.b3 .ba small{display:none}.ba{min-height:56px}}
 kbd{font:10px Sora;opacity:.55;margin-left:4px}
 .hist{margin-top:auto;font-size:12px;display:grid;gap:3px}
 .hist div{display:flex;justify-content:space-between;padding:5px 9px;border-radius:8px;background:#ffffff06;border:1px solid #ffffff08}
@@ -547,16 +567,16 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
  <aside>
   <div id="tsel" hidden></div>
   <div class="lab"><span>Mise</span><span id="maxl"></span></div>
-  <div class="row"><input id="bet" type="number" min="1" step="1" value="10" inputmode="decimal" aria-label="Mise"><button id="half" style="flex:.5">½</button><button id="dbl" style="flex:.5">×2</button><button id="max" style="flex:.6">Max</button></div>
+  <div class="row"><input id="bet" type="number" min="1" step="1" value="10" inputmode="decimal" aria-label="Mise" style="flex:2"><button id="half" style="flex:.5">½</button><button id="dbl" style="flex:.5">×2</button><button id="max" style="flex:.6">Max</button></div>
   <div class="chips">
    <button style="--c:#e5e5e5;color:#222" data-v="1">1</button><button style="--c:#e5484d" data-v="5">5</button><button style="--c:#2f6fd6" data-v="25">25</button><button style="--c:#1e9e57" data-v="100">100</button><button style="--c:#222" data-v="500">500</button>
   </div>
   <div class="act" data-g="blackjack">
    <div class="lab"><span>Nombre de mains</span><span id="bjTot"></span></div>
    <div class="bjnh" id="bjNh"><button data-n="1">1 main</button><button data-n="2">2 mains</button><button data-n="3">3 mains</button></div>
-   <button class="gold big" id="bjDeal">Distribuer <kbd>Espace</kbd></button>
-   <div class="row"><button id="bjHit">Tirer <kbd>H</kbd></button><button id="bjStand">Rester <kbd>S</kbd></button></div>
-   <div class="row"><button id="bjDouble">Doubler <kbd>D</kbd></button><button id="bjSplit">Séparer <kbd>P</kbd></button></div>
+   <button class="gold big" id="bjDeal">🃏 Distribuer <kbd>Espace</kbd></button>
+   <div class="bjhint" id="bjHint" hidden></div>
+   <div class="bjacts" id="bjActs"><button id="bjHit" class="ba hit"><i>➕</i><b>Tirer</b><small>Prendre une carte</small><kbd>H</kbd></button><button id="bjStand" class="ba stand"><i>✋</i><b>Rester</b><small>Garder ma main</small><kbd>S</kbd></button><button id="bjDouble" class="ba dbl"><i>×2</i><b>Doubler</b><small>Mise ×2 + 1 carte</small><kbd>D</kbd></button><button id="bjSplit" class="ba split"><i>✂️</i><b>Séparer</b><small>Faire 2 mains</small><kbd>P</kbd></button></div>
   </div>
   <div class="act" data-g="crash">
    <div class="lab"><span>Nombre de mises</span><span id="crTot"></span></div>
@@ -611,7 +631,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   <div class="act" data-g="multi">
    <div class="mtinfo"><span id="mtInfo"></span><button id="mtLeave" hidden>Quitter ma place</button></div>
    <button class="gold big" id="mtBet" hidden>Miser <kbd>Espace</kbd></button>
-   <div class="row mtrow" id="mtBjR" hidden><button id="mtHit">Tirer <kbd>H</kbd></button><button id="mtStand">Rester <kbd>S</kbd></button><button id="mtDbl">Doubler <kbd>D</kbd></button></div>
+   <div class="bjhint" id="mtBjHint" hidden></div><div class="bjacts b3" id="mtBjR" hidden><button id="mtHit" class="ba hit"><i>➕</i><b>Tirer</b><small>Prendre une carte</small><kbd>H</kbd></button><button id="mtStand" class="ba stand"><i>✋</i><b>Rester</b><small>Garder ma main</small><kbd>S</kbd></button><button id="mtDbl" class="ba dbl"><i>×2</i><b>Doubler</b><small>Mise ×2 + 1 carte</small><kbd>D</kbd></button></div>
    <div class="row mtrow" id="mtAllR" hidden><button id="mtRebet" class="gold">🔁 Remiser partout <kbd>R</kbd></button><button id="mtBetAll">Même mise partout</button></div>
    <div class="row mtrow" id="mtRlR" hidden><button id="mtRlUndo">Annuler ma dernière mise</button><button id="mtRlClear">Tout effacer</button></div>
    <div class="row mtrow" id="mtPkR" hidden><button id="mtFold">Se coucher <kbd>F</kbd></button><button id="mtCall">Checker <kbd>C</kbd></button><button id="mtRaise">Miser <kbd>R</kbd></button></div>
@@ -715,6 +735,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
    <div class="set"><span>Célébration de victoire<small>Le perso du casino danse quand tu gagnes</small></span><button class="sw" id="sCel" aria-label="Célébration de victoire"></button></div>
    <div class="set"><span>Son de victoire<small id="sCelName">Jingle du casino</small></span><button class="sw" id="sCelSnd" aria-label="Son de victoire"></button></div>
    <div class="set instRow" hidden><span>Appli sur l'écran d'accueil<small>Ouvre le casino en plein écran, comme une vraie appli</small></span><button class="instB" style="flex:none">📲 Installer</button></div>
+   <div class="set"><span>Conseils au blackjack<small>Montre le meilleur coup à jouer</small></span><button class="sw" id="sTips" aria-label="Conseils au blackjack"></button></div>
    <div class="set"><span>Animations rapides<small>Distribution et roue plus rapides</small></span><button class="sw" id="sFast" aria-label="Animations rapides"></button></div>
    <div class="set"><span>Mise par défaut<small>Au chargement du site</small></span><input id="sDef" type="number" min="1" aria-label="Mise par défaut"></div>
    <div class="sec">Jeu responsable</div>
@@ -765,7 +786,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
  <div class="mb">
   <div class="pane on" id="a-pl">
    <div class="row"><input id="aSearch" placeholder="Rechercher un joueur" aria-label="Rechercher un joueur"><button id="aRefresh" style="flex:.4">Actualiser</button></div>
-   <div class="scope" id="aSort" style="margin:0"><button data-s="bal" class="on">Solde</button><button data-s="lvl">Niveau</button><button data-s="best">Gain max</button><button data-s="n">Parties</button></div>
+   <div class="scope" id="aSort" style="margin:0"><button data-s="on">🟢 En ligne</button><button data-s="bal" class="on">Solde</button><button data-s="lvl">Niveau</button><button data-s="best">Gain max</button><button data-s="n">Parties</button></div>
    <div class="sec" id="aSum" style="margin:0"></div>
    <div id="aDetail"></div>
    <div style="display:grid;gap:6px" id="aList"></div>
@@ -950,8 +971,8 @@ let fb=null,user=null,pendingName=null,firstAuth=true;
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,10);
 let pid=(profiles[pname]&&profiles[pname].id)||newId(),pushT=0,acctDel=0;
 function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,photo:pphoto,inv,eq,t:Date.now()};st.set('lf_profiles',profiles);if(user){clearTimeout(pushT);pushT=setTimeout(pushNow,2000)}}
-async function pushNow(){if(!user||!fb||acctDel)return;clearTimeout(pushT);const now=firebase.database.ServerValue.TIMESTAMP,u=user.uid;
- try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,p:pphoto||null,inv,eq,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,bt:st.get('lf_bonus',0),t:now}),
+let pushWarned=0;async function pushNow(){if(!user||!fb||acctDel)return;clearTimeout(pushT);const now=firebase.database.ServerValue.TIMESTAMP,u=user.uid;
+ try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,p:pphoto||null,inv,eq,bal:Math.max(0,bal),xp,stats,hist,codes:usedCodes,bt:st.get('lf_bonus',0),t:now}).catch(e=>{if(!pushWarned){pushWarned=1;toast('⚠️ Sauvegarde en ligne refusée — préviens un admin (règles Firebase à mettre à jour ?)')}throw e}),
   (()=>{const sc={n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,...(pphoto?{p:pphoto}:{}),...(eqv('frame')?{f:eqv('frame')}:{}),...(eqv('name')?{nc:eqv('name')}:{}),...(eqv('badge')?{bd:eqv('badge')}:{}),...(eqv('title')?{ti:eqv('title')}:{}),t:now},r=fb.db.ref('scores/'+u);return r.set({...sc,w:Math.round(gNet(stats))}).catch(()=>r.set(sc))})()])}catch(e){console.warn(e)}}
 addEventListener('pagehide',()=>{pushNow()});
 function savePrefs(){st.set('lf_prefs',prefs);document.body.classList.toggle('fast',prefs.fast)}
@@ -963,9 +984,9 @@ const sCard=()=>tone(900,.04,'square',.02);
 function toast(t,k=''){const d=document.createElement('div');d.className='toast '+k;d.textContent=t;$('#toasts').append(d);setTimeout(()=>d.remove(),2800)}
 function confetti(){const c=['#f2c14e','#3ddc84','#e5484d','#fff','#2f6fd6'];for(let i=0;i<50;i++){const e=document.createElement('div');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=c[i%5];e.style.animationDuration=1.5+Math.random()*1.5+'s';e.style.animationDelay=Math.random()*.4+'s';document.body.append(e);setTimeout(()=>e.remove(),3600)}}
 function renderBal(){$('#bal').textContent=fmt(bal);$('#maxl').textContent='Solde '+fmt(bal);if(game==='home')hmR()}
-function setBal(d){bal=Math.round((bal+d)*100)/100;st.set('lf_bal',bal);saveProf();renderBal();const b=$('#balb');b.className='balb';void b.offsetWidth;b.classList.add(d>0?'up':'dn');checkBonus()}
+const BAL_MAX=1e12;function setBal(d){bal=Math.min(BAL_MAX,Math.max(0,Math.round((bal+d)*100)/100));st.set('lf_bal',bal);saveProf();renderBal();const b=$('#balb');b.className='balb';void b.offsetWidth;b.classList.add(d>0?'up':'dn');checkBonus()}
 function lvl(){const L=Math.floor(Math.sqrt(xp/200))+1,a=200*(L-1)**2,b=200*L**2;$('#lvlt').textContent='Niveau '+L;$('#lvlb').style.width=((xp-a)/(b-a)*100)+'%';return L}
-function addXp(n){const before=lvl();xp+=n;st.set('lf_xp',xp);const L=lvl();if(L>before){toast('Niveau '+L+' ! +'+L*50+' jetons','w');setBal(L*50);confetti()}}
+function addXp(n){const before=lvl();xp+=n;st.set('lf_xp',xp);const L=lvl();if(L>before){let g=0;for(let k=before+1;k<=Math.min(L,30);k++)g+=k*50;if(g>0){toast('Niveau '+L+' ! +'+fmt(g)+' jetons','w');setBal(g)}else toast('Niveau '+L+' !','w');confetti()}}
 const GN={blackjack:['♠','Blackjack'],roulette:['◎','Roulette'],slots:['7','Machine à sous'],poker:['♣','Poker'],crash:['↗','Crash'],mines:['◆','Mines'],plinko:['▾','Plinko'],dice:['⚄','Dés'],hilo:['⇅','Hi-Lo']};
 function gKey(n){n=String(n).toLowerCase();return n.startsWith('blackjack')?'blackjack':n.startsWith('roulette')?'roulette':/^(poker|roue)/.test(n)?'poker':/^(machine|tours gratuits|jackpot)/.test(n)?'slots':n.startsWith('crash')?'crash':n.startsWith('mines')?'mines':n.startsWith('plinko')?'plinko':n.startsWith('dés')?'dice':n.startsWith('hi-lo')?'hilo':'autre'}
 const r2=x=>Math.round(x*100)/100;
@@ -990,7 +1011,7 @@ $('#bonus').onclick=()=>{if(!bonusReady())return toast('Prochain cadeau dans '+M
 setInterval(checkBonus,15000);
 
 // navigation
-function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;document.body.classList.toggle('home',g==='home');if(g==='home')hmR();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'});if(typeof mtView==='function')mtView()}
+function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;presGame();document.body.classList.toggle('home',g==='home');if(g==='home')hmR();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&nb.scrollIntoView({block:'nearest',inline:'center'});if(typeof mtView==='function')mtView()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.g));
 // cards
 const SU=['♠','♥','♦','♣'],RK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -1020,7 +1041,15 @@ function bjR(){const hide=BJ.ph==='play';bjShoeR();$('#bjD').innerHTML=BJ.dl.map
  bjTotR();
  $('#bjP').innerHTML=BJ.hands.length?BJ.hands.map((h,k)=>`<div class="ph ${BJ.ph==='play'&&k===BJ.cur&&BJ.hands.length>1?'cur':''}"><div class="hand">${h.c.map((c,i)=>cardH(c,i)).join('')}</div><span class="tag ${h.res?(h.pay>h.bet?'w':h.pay===h.bet?'p':'l'):''}">${bv(h.c)} · ${fmt(h.bet)}${h.res?' · '+h.res:''}</span></div>`).join(''):Array.from({length:BJ.nh},(_,i)=>`<div class="bjspot">${BJ.nh>1?'Main '+(i+1):'Ta<br>mise'}</div>`).join('');
  const h=BJ.hands[BJ.cur],p=BJ.ph==='play'&&!BJ.lk;$('#bjDeal').disabled=BJ.ph!=='bet';$('#bjHit').disabled=!p;$('#bjStand').disabled=!p;
- $('#bjDouble').disabled=!(p&&h.c.length===2&&bal>=h.bet);$('#bjSplit').disabled=!(p&&!h.sp&&BJ.hands.length<6&&h.c.length===2&&Math.min(10,h.c[0].r)===Math.min(10,h.c[1].r)&&bal>=h.bet)}
+ $('#bjDouble').disabled=!(p&&h.c.length===2&&bal>=h.bet);$('#bjSplit').disabled=!(p&&!h.sp&&BJ.hands.length<6&&h.c.length===2&&Math.min(10,h.c[0].r)===Math.min(10,h.c[1].r)&&bal>=h.bet);
+ $('#bjDeal').hidden=BJ.ph==='play';$('#bjActs').hidden=BJ.ph==='bet';bjHintR('#bjHint',{H:$('#bjHit'),S:$('#bjStand'),D:$('#bjDouble'),P:$('#bjSplit')},p?h.c:null,p?BJ.dl[0]:null,!$('#bjDouble').disabled,!$('#bjSplit').disabled)}
+function bjTip(cs,up,canD,canP){const r=c=>c.r===14?11:Math.min(10,c.r),u=r(up);let h=0,a=0;for(const c of cs){h+=c.r===14?1:Math.min(10,c.r);if(c.r===14)a++}const soft=a>0&&h+10<=21,t=soft?h+10:h,D=(x,e)=>canD?'D':e||'H',in_=(x,y)=>u>=x&&u<=y;
+ if(canP&&cs.length===2&&r(cs[0])===r(cs[1])){const p=r(cs[0]);if(p===11||p===8)return 'P';if(p===9&&(in_(2,6)||u===8||u===9))return 'P';if(p===7&&u<=7)return 'P';if(p===6&&u<=6)return 'P';if(p===4&&in_(5,6))return 'P';if((p===2||p===3)&&u<=7)return 'P'}
+ if(soft){if(t>=19)return 'S';if(t===18)return in_(3,6)?D(0,'S'):u<=8?'S':'H';if(t===17)return in_(3,6)?D():'H';if(t>=15)return in_(4,6)?D():'H';return in_(5,6)?D():'H'}
+ if(t>=17)return 'S';if(t>=13)return u<=6?'S':'H';if(t===12)return in_(4,6)?'S':'H';if(t===11)return D();if(t===10)return u<=9?D():'H';if(t===9)return in_(3,6)?D():'H';return 'H'}
+const TIPN={H:'Tirer',S:'Rester',D:'Doubler',P:'Séparer'};
+function bjHintR(box,btns,cs,up,canD,canP){const on=cs&&up&&prefs.tips!==false;Object.values(btns).forEach(b=>b&&b.classList.remove('tip'));if(!cs||!up){$(box).hidden=true;return}
+ const t=bv(cs);let html=`Ta main : <b>${t}</b> · Croupier : <b>${bv([up])}</b>`;if(on&&t<21){const k=bjTip(cs,up,canD,canP);if(btns[k])btns[k].classList.add('tip');html+=` · 💡 <b>${TIPN[k]}</b>`}$(box).innerHTML=html;$(box).hidden=false}
 function bjDeal(){if(busy.blackjack||BJ.ph==='shuffle')return;const b=getBet();if(!b)return;const n=BJ.nh;if(b*n>bal+1e-9)return bad(`Solde insuffisant pour ${n} mains (${fmt(b*n)})`);setBal(-b*n);addXp(b*n);busy.blackjack=true;lockBet();BJ.dl=[];BJ.hands=[];
  // ordre du casino : une carte à chaque main, carte visible du croupier, deuxième carte à chaque main, carte cachée
  const H=Array.from({length:n},()=>({c:[bd()],bet:b})),d1=bd();H.forEach(h=>h.c.push(bd()));const d2=bd(1);BJ.hole=1;BJ.dl=[d1,d2];BJ.hands=H;BJ.cur=0;BJ.ph='play';bjR();
@@ -1600,9 +1629,9 @@ function mtC(){const T=TBL[MT.tid],g=MT.g||{},pk=T.g==='poker',me=MT.me,m=mtMine
  const N=MT.mine.length;$('#mtInfo').innerHTML=!user?'Connecte-toi pour t\'asseoir à cette table.':me<0?`Choisis une place libre sur la table.<br><small>${pk?'Solde minimum : '+fmt(pkMin(MT.tid))+' par place':'Mise de '+fmt(T.min)+' à '+fmt(T.max)}</small>`:
   (N>1?`Tu occupes ${N} places. Tu joues la place :<span class="mtpick">${MT.mine.map(i=>`<button data-pick="${i}" class="${i===me?'on':''}">${i+1}</button>`).join('')}</span>`:`Tu es assis à la place ${me+1}.<br><small>Tu peux prendre d'autres places libres.</small>`)+(MT.host?'<br><small>C\'est ton appareil qui distribue pour la table.</small>':'');
  $('#mtLeave').textContent=N>1?'Libérer la place '+(me+1):'Quitter ma place';
- const rl=T.g==='roulette',bj=T.g==='blackjack',vis=(id,v)=>$(id).hidden=!v;vis('#mtBet',bj&&me>=0);vis('#mtBjR',bj&&me>=0);vis('#mtPkR',pk&&me>=0);vis('#mtRlR',rl&&me>=0);vis('#mtLeave',me>=0);
+ const rl=T.g==='roulette',bj=T.g==='blackjack',vis=(id,v)=>$(id).hidden=!v;vis('#mtBet',bj&&me>=0);vis('#mtBjR',bj&&me>=0);if(!(bj&&me>=0))vis('#mtBjHint',false);vis('#mtPkR',pk&&me>=0);vis('#mtRlR',rl&&me>=0);vis('#mtLeave',me>=0);
  if(rl){const ob=g.ph==='bet';$('#mtRlUndo').disabled=!ob||!RL.stack.length;$('#mtRlClear').disabled=!ob||!rTotal()}
- else if(bj){const ob=g.ph==='bet';$('#mtBet').disabled=!ob;$('#mtBet').innerHTML=(m&&ob?'Changer ma mise':'Miser')+' <kbd>Espace</kbd>';const pl=my&&g.ph==='play';$('#mtHit').disabled=!pl;$('#mtStand').disabled=!pl;$('#mtDbl').disabled=!(pl&&m&&m.c&&m.c.length===2&&bal>=m.b)}
+ else if(bj){const ob=g.ph==='bet';$('#mtBet').disabled=!ob;$('#mtBet').innerHTML=(m&&ob?'Changer ma mise':'Miser')+' <kbd>Espace</kbd>';const pl=my&&g.ph==='play';$('#mtHit').disabled=!pl;$('#mtStand').disabled=!pl;$('#mtDbl').disabled=!(pl&&m&&m.c&&m.c.length===2&&bal>=m.b);bjHintR('#mtBjHint',{H:$('#mtHit'),S:$('#mtStand'),D:$('#mtDbl')},pl&&m&&m.c&&m.c.length?m.c:null,pl&&g.dl&&g.dl[0]?g.dl[0]:null,!$('#mtDbl').disabled,false)}
  else if(pk){const bt=my&&['pre','flop','turn','river'].includes(g.ph),tc=m?(g.bet||0)-(m.sb||0):0,big=(g.ph==='turn'||g.ph==='river'?2:1)*T.bb;
   $('#mtCall').disabled=!bt;$('#mtRaise').disabled=!bt||g.rz>=4;$('#mtFold').disabled=!bt;$('#mtCall').innerHTML=(tc>0?'Suivre '+fmt(tc):'Checker')+' <kbd>C</kbd>';$('#mtRaise').innerHTML=(g.bet?'Relancer à '+fmt(g.bet+big):'Miser '+fmt(big))+' <kbd>R</kbd>'}
  $('#mtLeave').disabled=me<0||seatBusy(me);mtAllR()}
@@ -1715,7 +1744,7 @@ function renderMe(){renderAuth();renderAdmSet();['#accBtn','#accAv','#phPrev'].f
  $('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';$('#pName').value=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
  $('#pStats').innerHTML=[['Solde',fmt(bal)],['Niveau',L_(xp)],['Parties jouées',stats.n],['Plus gros gain','+'+fmt(stats.best)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
- $('#sSound').setAttribute('aria-pressed',!muted);$('#sCel').setAttribute('aria-pressed',prefs.cel!==false);$('#sCelSnd').setAttribute('aria-pressed',prefs.celSnd!==false);$('#sCelName').textContent=typeof WSND!=='undefined'&&WSND&&WSND.a?'🎵 Son choisi par les admins':'Jingle du casino';$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sDef').value=prefs.def;$('#sLim').value=prefs.limit;$('#sBreak').value=prefs.brk;
+ $('#sSound').setAttribute('aria-pressed',!muted);$('#sCel').setAttribute('aria-pressed',prefs.cel!==false);$('#sCelSnd').setAttribute('aria-pressed',prefs.celSnd!==false);$('#sCelName').textContent=typeof WSND!=='undefined'&&WSND&&WSND.a?'🎵 Son choisi par les admins':'Jingle du casino';$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sTips').setAttribute('aria-pressed',prefs.tips!==false);$('#sDef').value=prefs.def;$('#sLim').value=prefs.limit;$('#sBreak').value=prefs.brk;
  $('#cList').innerHTML=usedCodes.length?usedCodes.map(u=>`<div><span>${esc(u.c)}</span><b style="color:var(--grn)">+${fmt(u.v)}</b></div>`).join(''):'<div><span>Aucun code utilisé</span></div>'}
 $('#accBtn').onclick=()=>{renderMe();openOv('#accOv')};
 function openShop(c){renderMe();openOv('#accOv');$('#accTabs [data-t=shop]').click();if(c){const b=$('#shCat [data-c='+c+']');if(b)b.click()}}
@@ -1735,7 +1764,7 @@ $('#pGo').onclick=()=>{if(user)return msg('#pMsg','Déconnecte-toi pour changer 
  saveProf();const p=profiles[n]||{bal:1000,xp:0,stats:{best:0,n:0},hist:[],color:COLS[Object.keys(profiles).length%COLS.length]};pname=n;pid=p.id||newId();bal=p.bal;xp=p.xp;stats=p.stats;hist=p.hist;pcol=p.color;pphoto=okPh(p.photo)?p.photo:'';st.set('lf_photo',pphoto);inv=Array.isArray(p.inv)?p.inv:[];eq=Object.assign({},EQ0,p.eq||{});st.set('lf_inv',inv);applyEq();
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);saveProf();renderBal();lvl();renderHist();renderMe();$('#pSwitch').value='';msg('#pMsg','Bienvenue '+n+' !',1)};
 $('#sSound').onclick=()=>{muted=!muted;st.set('lf_mute',muted);renderMe()};
-$('#sFast').onclick=()=>{prefs.fast=!prefs.fast;savePrefs();renderMe()};
+$('#sFast').onclick=()=>{prefs.fast=!prefs.fast;savePrefs();renderMe()};$('#sTips').onclick=()=>{prefs.tips=prefs.tips===false;savePrefs();renderMe();bjR()};
 $('#sDef').onchange=e=>{prefs.def=Math.max(1,+e.target.value||10);savePrefs();$('#bet').value=prefs.def};
 $('#sLim').onchange=e=>{prefs.limit=Math.max(0,+e.target.value||0);savePrefs();msg('#sMsg',prefs.limit?'Limite fixée à '+fmt(prefs.limit):'Limite retirée',1)};
 $('#sBreak').onchange=e=>{prefs.brk=+e.target.value;savePrefs()};
@@ -1768,8 +1797,8 @@ async function renderLb(){saveProf();$('#lbScope').hidden=!FB;document.querySele
   const rows=Object.entries(profiles).map(([n,p])=>({n,v:v(p),c:p.color,p:p.photo,f:n===pname?eqv('frame'):p.eq&&p.eq.frame,nc:n===pname?eqv('name'):p.eq&&p.eq.name,bd:n===pname?eqv('badge'):p.eq&&p.eq.badge,ti:n===pname?eqv('title'):p.eq&&p.eq.title,x:p.xp,me:n===pname})).sort((a,b)=>b.v-a.v||b.x-a.x);
   return lbDraw(rows,rows.length<2?'Ajoute d\'autres joueurs depuis Mon compte → Profil → Changer de joueur.':'')}
  $('#lbSub').textContent='Tous les joueurs du site, en direct';const req=++lbReq;$('#lbPod').innerHTML='';$('#lbList').innerHTML='<div class="sec">Chargement du classement…</div>';
- try{if(!fb)throw 0;await pushNow();const k=KF[lbKey],d=(await fb.db.ref('scores').orderByChild(k).limitToLast(50).get()).val()||{};if(req!==lbReq)return;
-  const rows=Object.entries(d).filter(([,e])=>e&&typeof e.n==='string'&&(k!=='w'||typeof e.w==='number')).map(([id,e])=>({n:e.n,v:Number(e[k])||0,c:e.c,p:e.p,f:e.f,nc:e.nc,bd:e.bd,ti:e.ti,me:!!user&&id===user.uid})).sort((a,b)=>b.v-a.v);
+ try{if(!fb)throw 0;await pushNow();const k=KF[lbKey],[d0,hd]=await Promise.all([fb.db.ref('scores').orderByChild(k).limitToLast(60).get(),fb.db.ref('lbHide').get().catch(()=>null)]),d=d0.val()||{},hide=(hd&&hd.val())||{};if(req!==lbReq)return;
+  const rows=Object.entries(d).filter(([id,e])=>e&&!hide[id]&&typeof e.n==='string'&&(k!=='w'||typeof e.w==='number')).map(([id,e])=>({n:e.n,v:Number(e[k])||0,c:e.c,p:e.p,f:e.f,nc:e.nc,bd:e.bd,ti:e.ti,me:!!user&&id===user.uid})).sort((a,b)=>b.v-a.v).slice(0,50);
   lbDraw(rows,(lbKey==='net'?'Gains = total gagné − total misé sur tous les jeux (bonus et codes non comptés). ':'')+(!user?'Connecte-toi pour apparaître dans le classement en ligne. ':'')+(pname==='Joueur'?'Astuce : choisis ton pseudo dans Mon compte → Profil pour qu\'on te reconnaisse. ':'')+(rows.length?'Top 50 · mis à jour pendant que tu joues':'Personne encore — joue une partie pour apparaître !'))}
  catch(e){if(req===lbReq)lbDraw([],'Classement en ligne indisponible pour le moment. Vérifie ta connexion.')}}
 $('#lbScope').onclick=e=>{const b=e.target.closest('button');if(b){lbScope=b.dataset.s;renderLb()}};
@@ -1792,12 +1821,12 @@ function applyState(d){st.set('lf_bonus',Math.max(st.get('lf_bonus',0),Number(d.
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);renderBal();lvl();renderHist();renderMe();checkBonus()}
 function restoreGuest(){const g=st.get('lf_guest',null);if(g)applyState(g);st.set('lf_guest',null);st.set('lf_uid',null)}
 async function onUser(u){const first=firstAuth;firstAuth=false;
- if(!u){if(MT.sitting)mtLeave(true);if(st.get('lf_uid',null)){restoreGuest();location.reload();return}user=null;renderMe();if(first&&!st.get('lf_guestok',false))openLogin();return}
+ if(!u){presOff(true);presRef=null;presCon=null;if(MT.sitting)mtLeave(true);if(st.get('lf_uid',null)){restoreGuest();location.reload();return}user=null;renderMe();if(first&&!st.get('lf_guestok',false))openLogin();return}
  if(st.get('lf_uid',null)!==u.uid&&!st.get('lf_guest',null))st.set('lf_guest',{n:pname,c:pcol,p:pphoto,inv,eq,bal,xp,stats,hist});
  let d=null;try{d=(await fb.db.ref('users/'+u.uid).get()).val()}catch(e){toast('Impossible de charger ton compte');console.warn(e)}
  const isNew=!d;if(isNew)d={n:pendingName||u.displayName||pname,c:pcol,p:pphoto,inv,eq,bal,xp,stats,hist};
  const cloudCodes=Array.isArray(d.codes)?d.codes:[];usedCodes=[...cloudCodes,...usedCodes.filter(x=>!cloudCodes.some(y=>y.h===x.h))];st.set('lf_codes',usedCodes);
- user=u;pid=u.uid;pendingName=null;acctDel=0;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);
+ user=u;pid=u.uid;pendingName=null;acctDel=0;st.set('lf_uid',u.uid);applyState(d);saveProf();await pushNow();listenAdmin(u.uid);presOn(u.uid);
  if(MT.tid){mtSeats();setTimeout(mtAuto,800)}$('#logOv').classList.remove('on');toast(isNew?'Compte créé — bienvenue '+pname+' !':'Content de te revoir '+pname+' !','w');if(isNew)sWin()}
 // ---------- CÉLÉBRATION DE VICTOIRE ----------
 let celT=0,celStop=0,celLast=0;
@@ -1896,19 +1925,30 @@ function listenAdmin(uid){
   renderMe();s.ref.remove().catch(()=>{});pushNow()},()=>{})}
 $('#banOut').onclick=()=>logout(true);
 const now_=()=>firebase.database.ServerValue.TIMESTAMP;
-let aUsers={},aBans={},aAdmins={},aSel=null;
+let aUsers={},aBans={},aAdmins={},aSel=null,aPres={},aPresOn=false;
+// ---------- PRÉSENCE (qui est connecté) ----------
+let presRef=null,presCon=null;
+const presVal=on=>({on,t:firebase.database.ServerValue.TIMESTAMP,n:String(pname||'').slice(0,40),g:String(game||'').slice(0,20)});
+function presOn(uid){try{presOff(true);presRef=fb.db.ref('presence/'+uid);presCon=fb.db.ref('.info/connected');presCon.on('value',x=>{if(x.val()!==true||!presRef)return;const r=presRef;r.onDisconnect().set(presVal(false)).then(()=>r.set(presVal(true))).catch(()=>{})})}catch(e){}}
+function presOff(quiet){try{if(presCon)presCon.off();if(presRef){const r=presRef;r.onDisconnect().cancel().catch(()=>{});if(!quiet)return r.set(presVal(false)).catch(()=>{})}}catch(e){}finally{if(!quiet){presRef=null;presCon=null}}}
+function presGame(){try{if(presRef)presRef.set(presVal(true)).catch(()=>{})}catch(e){}}
+const agoTxt=t=>{const d=Math.max(0,Date.now()-t)/1000;return d<60?'à l\'instant':d<3600?'il y a '+Math.floor(d/60)+' min':d<86400?'il y a '+Math.floor(d/3600)+' h':'il y a '+Math.floor(d/86400)+' j'};
+function presTxt(id){const x=aPres[id];if(!x)return '<span class="pres">⚪ jamais vu</span>';if(x.on)return `<span class="pres on">🟢 En ligne${x.g&&GN[x.g]?' · '+GN[x.g][1]:x.g==='home'?' · Accueil':''}</span>`;return `<span class="pres">⚫ vu ${agoTxt(x.t)}</span>`}
+setInterval(()=>{if(aPresOn&&$('#admOv')&&$('#admOv').classList.contains('on'))admList()},30000);
 async function admLoad(){$('#aList').innerHTML='<div class="sec">Chargement…</div>';
- try{const [u,b,a]=await Promise.all(['users','bans','admins'].map(k=>fb.db.ref(k).get()));aUsers=u.val()||{};aBans=b.val()||{};aAdmins=a.val()||{};admList()}
+ try{const [u,b,a]=await Promise.all(['users','bans','admins'].map(k=>fb.db.ref(k).get()));aUsers=u.val()||{};aBans=b.val()||{};aAdmins=a.val()||{};admList();if(!aPresOn){aPresOn=true;fb.db.ref('presence').on('value',x=>{aPres=x.val()||{};admList()},e=>{aPresOn=false;$('#aSum').insertAdjacentHTML('beforeend',' · <span class="bad">présence : mets à jour les règles Firebase</span>')})}}
  catch(e){$('#aList').innerHTML='<div class="sec bad">Accès refusé — vérifie que les règles Firebase sont à jour.</div>'}}
 let aSort='bal';
-const aVal=(u,k)=>k==='bal'?Number(u.bal)||0:k==='lvl'?Number(u.xp)||0:k==='best'?Number(u.stats&&u.stats.best)||0:Number(u.stats&&u.stats.n)||0;
-const aLab=(u,k)=>k==='bal'?fmt(aVal(u,k)):k==='lvl'?'Niv. '+L_(aVal(u,k)):k==='best'?'+'+fmt(aVal(u,k)):aVal(u,k)+' parties';
+const aVal=(u,k,id)=>k==='on'?((aPres[id]&&aPres[id].on?2e13:0)+((aPres[id]&&aPres[id].t)||0)):k==='bal'?Number(u.bal)||0:k==='lvl'?Number(u.xp)||0:k==='best'?Number(u.stats&&u.stats.best)||0:Number(u.stats&&u.stats.n)||0;
+const aLab=(u,k)=>k==='on'?'':k==='bal'?fmt(aVal(u,k)):k==='lvl'?'Niv. '+L_(aVal(u,k)):k==='best'?'+'+fmt(aVal(u,k)):aVal(u,k)+' parties';
 $('#aSort').onclick=e=>{const b=e.target.closest('button');if(!b)return;aSort=b.dataset.s;$('#aSort').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));admList()};
 function admList(){const q=$('#aSearch').value.trim().toLowerCase(),all=Object.values(aUsers);
- $('#aSum').textContent=`${all.length} comptes · ${fmt(all.reduce((t,u)=>t+(Number(u.bal)||0),0))} jetons en circulation · ${Object.keys(aBans).length} banni(s)`;
- const rows=Object.entries(aUsers).sort((a,b)=>aVal(b[1],aSort)-aVal(a[1],aSort)).map((r,i)=>[...r,i+1]).filter(([id,u])=>!q||String(u.n).toLowerCase().includes(q)||String(u.e||'').toLowerCase().includes(q));
- $('#aList').innerHTML=rows.map(([id,u,rk])=>`<button class="arow ${id===aSel?'sel':''}" data-id="${esc(id)}" style="grid-template-columns:26px 36px 1fr auto"><span class="rk">${rk}</span>${avH(u.n,u.c,u.p)}<span>${esc(u.n)}${aAdmins[id]?' 🛡️':''}${aBans[id]?' <span class="bad">· banni</span>':''}<small>${esc(u.e||'')} · Niv. ${L_(Number(u.xp)||0)}</small></span><b>${aLab(u,aSort)}</b></button>`).join('')||'<div class="sec">Aucun joueur</div>';admDetail()}
+ $('#aSum').textContent=`${all.length} comptes · ${fmt(all.reduce((t,u)=>t+(Number(u.bal)||0),0))} jetons en circulation · ${Object.keys(aBans).length} banni(s) · 🟢 ${Object.values(aPres).filter(x=>x&&x.on).length} en ligne`;
+ const rows=Object.entries(aUsers).sort((a,b)=>aVal(b[1],aSort,b[0])-aVal(a[1],aSort,a[0])).map((r,i)=>[...r,i+1]).filter(([id,u])=>!q||String(u.n).toLowerCase().includes(q)||String(u.e||'').toLowerCase().includes(q));
+ $('#aList').innerHTML=rows.map(([id,u,rk])=>`<button class="arow ${id===aSel?'sel':''}" data-id="${esc(id)}" style="grid-template-columns:26px 36px 1fr auto"><span class="rk">${rk}</span>${avH(u.n,u.c,u.p)}<span>${esc(u.n)}${aAdmins[id]?' 🛡️':''}${aBans[id]?' <span class="bad">· banni</span>':''}<small>${presTxt(id)}${u.e?' · '+esc(u.e):''} · Niv. ${L_(Number(u.xp)||0)}</small></span><b>${aLab(u,aSort)}</b></button>`).join('')||'<div class="sec">Aucun joueur</div>';admDetail()}
 async function dOwn(){const id=aSel,el=$('#dOwn');if(!el||!id)return;try{const o=(await fb.db.ref('owned/'+id).get()).val()||{};if(aSel!==id||!$('#dOwn'))return;const l=PREM.filter(k=>o[k]).map(k=>SHI[k].n);$('#dOwn').innerHTML='Premium possédés : '+(l.length?'<b style="color:var(--gold)">'+l.map(esc).join(', ')+'</b>':'aucun')}catch(e){$('#dOwn').innerHTML='<span class="bad">Premium : accès refusé — les règles Firebase (partie « owned ») ne sont pas publiées</span>'}}
+function dLbSet(h){const b=$('#dLb');if(!b)return;b.textContent=h?'🏆 Remettre au classement':'🚫 Retirer du classement';b.classList.toggle('gold',h)}
+async function dLbR(){const id=aSel,b=$('#dLb');if(!b||!id)return;try{const h=(await fb.db.ref('lbHide/'+id).get()).val()===true;if(aSel!==id||!$('#dLb'))return;dLbSet(h)}catch(e){b.textContent='🏆 Classement : mets à jour les règles Firebase';b.disabled=true}}
 function admDetail(){const u=aUsers[aSel],keepAmt=$('#dAmt')?$('#dAmt').value:'';if(!u){admUnwatch();$('#aDetail').innerHTML='';return}setTimeout(dOwn,0);const me=aSel===(user&&user.uid);
  $('#aDetail').innerHTML=`<div class="adet"><b style="font-size:17px">${esc(u.n)}</b><span class="sec" style="margin:0">Solde <b id="dBal" style="color:var(--gold)">${fmt(Number(u.bal)||0)}</b> · Niv. ${L_(Number(u.xp)||0)} · ${Number(u.stats&&u.stats.n)||0} parties · meilleur gain +${fmt(Number(u.stats&&u.stats.best)||0)}<br>${esc(u.e||'')}</span>
  <div class="sec" id="dPend" style="margin:0;color:var(--gold)"></div>
@@ -1918,15 +1958,15 @@ function admDetail(){const u=aUsers[aSel],keepAmt=$('#dAmt')?$('#dAmt').value:''
  <div class="sec" id="dOwn" style="margin:0">Premium possédés : …</div>
  <div class="row"><select id="dItem" aria-label="Article premium" style="flex:1.4">${SHOP.filter(i=>i.eur).map(i=>`<option value="${i.id}">${esc(i.n)} (${i.eur})</option>`).join('')}</select><button data-a="give">Offrir</button><button data-a="take">Retirer</button></div>
  <div class="row"><button data-a="giveall" class="gold">🎁 Offrir tous les premium</button><button data-a="takeall">Tout retirer</button></div>
- <div class="row"><button data-a="reset">Réinitialiser</button><button data-a="unrank">Retirer du classement</button></div>
+ <div class="row"><button data-a="reset">Réinitialiser</button><button data-a="lbtog" id="dLb">🏆 Classement…</button></div>
  <div class="row">${me?'':`<button data-a="ban" class="${aBans[aSel]?'':'danger'}">${aBans[aSel]?'Débannir':'Bannir'}</button><button data-a="admin">${aAdmins[aSel]?'Retirer admin':'Rendre admin'}</button>`}</div>
  <div class="row"><button data-a="gains">📊 Gains par jeu</button></div>
  ${me?'':`<div class="row"><button data-a="delu" class="danger">🗑️ Supprimer le joueur</button></div>`}
- <div class="msg" id="dAdmMsg"></div></div>`;if(keepAmt)$('#dAmt').value=keepAmt;admWatch(aSel);dBal()}
+ <div class="msg" id="dAdmMsg"></div></div>`;if(keepAmt)$('#dAmt').value=keepAmt;admWatch(aSel);dBal();dLbR()}
 $('#aList').onclick=e=>{const r=e.target.closest('.arow');if(r){aSel=r.dataset.id;admList()}};
 $('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if(!a||!aSel)return;if(a==='gains'){const u=aUsers[aSel];if(u)gnOpen(u.stats||{},u.n);return}const id=aSel,G=(k,v)=>fb.db.ref('grants/'+id).push({k,v:v===undefined?null:v,t:now_()});
  const M=(t,ok)=>{msg('#dAdmMsg',t,ok);toast(t,ok?'w':'')};
- const amt=Math.round(Number($('#dAmt')?.value)||0);
+ const amt=Math.round(Number($('#dAmt')?.value)||0);const tooBig=['add','sub','set'].includes(a)&&amt>BAL_MAX;if(tooBig)return M('Maximum '+fmt(BAL_MAX)+' jetons (1 000 milliards)');
  const opt=(f)=>{if(aUsers[id]){aUsers[id].bal=Math.max(0,f(Number(aUsers[id].bal)||0));admList()}};
  try{if(a==='q'){const v=Number(e.target.closest('button').dataset.v);await G('add',v);M((v>0?'+':'')+fmt(v)+' envoyé',1);return}
   if(a==='zero'){await G('set',0);M('Solde mis à 0',1);return}
@@ -1934,7 +1974,7 @@ $('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if
   else if(a==='set'){if(amt<0||$('#dAmt').value==='')return M('Entre un montant');await G('set',amt);M('Solde fixé à '+fmt(amt),1)}
   else if(a==='name'){const n=$('#dName').value.trim();if(n.length<2)return M('2 caractères minimum');await G('name',n);M('Renommé en '+n,1)}
   else if(a==='reset'){await G('reset',true);M('Réinitialisation envoyée',1)}
-  else if(a==='unrank'){await fb.db.ref('scores/'+id).remove();M('Retiré du classement',1)}
+  else if(a==='lbtog'){const r=fb.db.ref('lbHide/'+id),h=(await r.get()).val()===true;h?await r.remove():await r.set(true);M(h?'Remis dans le classement':'Retiré du classement (il n\'y apparaîtra plus)',1);dLbSet(!h)}
   else if(a==='ban'){if(aBans[id]){await fb.db.ref('bans/'+id).remove();delete aBans[id]}else{await fb.db.ref('bans/'+id).set({t:now_()});await fb.db.ref('scores/'+id).remove();aBans[id]=1}admList();M(aBans[id]?'Joueur banni':'Joueur débanni',1)}
   else if(a==='giveall'||a==='takeall'){const all=Object.fromEntries(PREM.map(k=>[k,true]));const r=fb.db.ref('owned/'+id);a==='giveall'?await r.update(all):await r.remove();M(a==='giveall'?'Tous les articles premium offerts':'Tous les articles premium retirés',1);dOwn()}
   else if(a==='give'||a==='take'){const it=$('#dItem').value,r=fb.db.ref('owned/'+id+'/'+it);a==='give'?await r.set(true):await r.remove();if(a==='give')fb.db.ref('orders/'+id+'/'+it).remove().catch(()=>{});M((a==='give'?'Article offert : ':'Article retiré : ')+SHI[it].n,1);dOwn()}
@@ -2010,7 +2050,7 @@ $('#mThread').onclick=async e=>{const a=e.target.closest('button')?.dataset.m;if
 $('#mThread').addEventListener('keydown',e=>{if(e.target.id==='mIn'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#mThread [data-m=send]').click()}});
 tabs('#admTabs',t=>{document.querySelectorAll('#admOv .pane').forEach(p=>p.classList.toggle('on',p.id==='a-'+t));if(t==='cd')kLoad();else if(t==='or')oLoad();else if(t==='ms')mR();else if(t==='an')annAdm();else if(t==='sn')wsAdm();else admLoad()});
 $('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad();oLoad()};
-async function logout(force){if(anyBusy()&&!force)return msg('#pMsg','Termine la partie en cours');if(!banned)await pushNow();try{await fb.auth.signOut()}catch(e){}}
+async function logout(force){if(anyBusy()&&!force)return msg('#pMsg','Termine la partie en cours');if(!banned)await pushNow();await presOff();try{await fb.auth.signOut()}catch(e){}}
 const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.append(t)});
 async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
  firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);annListen();wsListen();mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
