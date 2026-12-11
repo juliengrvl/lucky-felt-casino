@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="lf-version" content="20261211090403">
+<meta name="lf-version" content="20261211095358">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -635,7 +635,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   </div>
   <div class="game" id="g-crash">
    <div class="chist" id="chist"></div>
-   <div class="cbox"><canvas id="cc"></canvas><div class="cm" id="cm"><b>×0.00</b><small>Place ta mise et décolle</small></div></div>
+   <div class="cbox"><canvas id="cc"></canvas><div class="cm" id="cm"><b>×1.00</b><small>Place ta mise et décolle</small></div></div>
   </div>
   <div class="game" id="g-mines">
    <div class="mstat" id="mstat"></div>
@@ -1032,22 +1032,22 @@ function bjSettle(){const dv=bv(BJ.dl),dbj=BJ.dl.length===2&&dv===21;let pay=0,s
 $('#bjDeal').onclick=bjDeal;$('#bjNh').onclick=e=>{const b=e.target.closest('button');if(!b||BJ.ph!=='bet')return;BJ.nh=+b.dataset.n;st.set('lf_bjnh',BJ.nh);BJ.dl=[];BJ.hands=[];bjR()};function bjTotR(){const v=parseFloat($('#bet').value)||0;$('#bjTot').textContent=BJ.nh>1?'Total '+fmt(v*BJ.nh):''}
 $('#bet').addEventListener('input',bjTotR);document.addEventListener('click',()=>setTimeout(bjTotR,0));$('#bjHit').onclick=bjHit;$('#bjStand').onclick=bjStand;$('#bjDouble').onclick=bjDouble;$('#bjSplit').onclick=bjSplit;
 // ---------- CRASH ----------
-const CR={nb:st.get('lf_crnb',1)===2?2:1,b:[],ph:'idle',h:st.get('lf_ch',[]),t:0,m:0};
+const CR={nb:st.get('lf_crnb',1)===2?2:1,b:[],ph:'idle',h:st.get('lf_ch',[]),t:0,m:1};
 const cc=$('#cc'),cx=cc.getContext('2d');
-const CR0=1.2,mAt=t=>t<CR0?t/CR0:Math.exp(.085*(t-CR0));
+const mAt=t=>Math.exp(.085*t);
 function crSize(){const r=cc.getBoundingClientRect(),d=devicePixelRatio||1;cc.width=r.width*d;cc.height=r.height*d;cx.setTransform(d,0,0,d,0,0);crDraw()}
 const CRS=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),z:.3+Math.random()*.7})),CRP=[];
 function crCol(m){return m>=10?'#c77dff':m>=5?'#3ddc84':m>=2?'#f2c14e':'#ffffff'}
-function crDraw(){const W=cc.clientWidth,H=cc.clientHeight;if(!W)return;cx.clearRect(0,0,W,H);const p=30,t=CR.t,xm=Math.max(8,t*1.15),ym=Math.max(2,CR.m*1.15),run=CR.ph==='run';
+function crDraw(){const W=cc.clientWidth,H=cc.clientHeight;if(!W)return;cx.clearRect(0,0,W,H);const p=30,t=CR.t,xm=Math.max(8,t*1.15),ym=Math.max(2,1+(CR.m-1)*1.15),run=CR.ph==='run';
  const k=Math.min(1,Math.log(Math.max(1,CR.m))/Math.log(20)),bg=cx.createLinearGradient(0,0,0,H);bg.addColorStop(0,`rgb(${8+10*(1-k)|0},${14+16*(1-k)|0},${40-12*k|0})`);bg.addColorStop(1,`rgb(${12+30*(1-k)|0},${30+40*(1-k)|0},${40+20*(1-k)|0})`);cx.fillStyle=bg;cx.fillRect(0,0,W,H);
  const sp=run?.0015+.004*Math.min(3,Math.log(1+CR.m)):.0002;for(const st_ of CRS){{st_.x-=sp*st_.z;st_.y+=sp*.6*st_.z;if(st_.x<0){st_.x+=1;st_.y=Math.random()}if(st_.y>1)st_.y-=1}cx.globalAlpha=(.25+.6*st_.z)*(.4+.6*k);cx.fillStyle='#fff';cx.fillRect(st_.x*W,st_.y*H,1.6*st_.z,1.6*st_.z)}cx.globalAlpha=1;
  cx.strokeStyle='#ffffff12';cx.fillStyle='#ffffff70';cx.font='600 11px Sora';cx.lineWidth=1;
- for(let i=1;i<=4;i++){const v=ym*i/4,y=H-p-v/ym*(H-2*p);cx.beginPath();cx.moveTo(p,y);cx.lineTo(W-6,y);cx.stroke();cx.fillText('×'+v.toFixed(1),4,y-3)}
+ for(let i=0;i<=4;i++){const v=1+(ym-1)*i/4,y=H-p-(v-1)/(ym-1)*(H-2*p);cx.beginPath();cx.moveTo(p,y);cx.lineTo(W-6,y);cx.stroke();cx.fillText('×'+v.toFixed(1),4,y-3)}
  for(let i=1;i<=4;i++){const v=xm*i/4,x=p+v/xm*(W-p-10);cx.fillText(Math.round(v)+'s',x-10,H-10)}
  if(CR.ph==='idle'&&!CR.last){crRocket(p+20,H-p-20,-Math.PI/4,0,false);return}
- const boom=CR.ph==='boom'||(CR.ph==='idle'&&CR.last),col=boom?'#e5484d':crCol(CR.m),X=s=>p+s/xm*(W-p-10),Y=m=>H-p-m/ym*(H-2*p);
- cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=1;i<=80;i++){const s=t*i/80;cx.lineTo(X(s),Y(mAt(s)))}
- cx.save();cx.strokeStyle=col;cx.lineWidth=4;cx.lineJoin='round';cx.shadowColor=col;cx.shadowBlur=14;cx.stroke();cx.restore();cx.lineTo(X(t),Y(0));cx.closePath();const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,col+'55');g.addColorStop(1,col+'00');cx.fillStyle=g;cx.fill();
+ const boom=CR.ph==='boom'||(CR.ph==='idle'&&CR.last),col=boom?'#e5484d':crCol(CR.m),X=s=>p+s/xm*(W-p-10),Y=m=>H-p-(m-1)/(ym-1)*(H-2*p);
+ cx.beginPath();cx.moveTo(X(0),Y(1));for(let i=1;i<=80;i++){const s=t*i/80;cx.lineTo(X(s),Y(mAt(s)))}
+ cx.save();cx.strokeStyle=col;cx.lineWidth=4;cx.lineJoin='round';cx.shadowColor=col;cx.shadowBlur=14;cx.stroke();cx.restore();cx.lineTo(X(t),Y(1));cx.lineTo(X(0),Y(1));cx.closePath();const g=cx.createLinearGradient(0,0,0,H);g.addColorStop(0,col+'55');g.addColorStop(1,col+'00');cx.fillStyle=g;cx.fill();
  for(const x of CR.b)if(x.out&&x.ct!=null){const px=X(x.ct),py=Y(x.cash);cx.beginPath();cx.arc(px,py,6,0,7);cx.fillStyle='#3ddc84';cx.fill();cx.strokeStyle='#fff';cx.lineWidth=2;cx.stroke();const tx='+'+fmt(x.bet*x.cash-x.bet);cx.font='800 12px Sora';const w=cx.measureText(tx).width+12,lx=Math.min(W-w-4,px-w/2),ly=py-26;cx.fillStyle='#0d4a2aee';cx.beginPath();cx.roundRect(lx,ly,w,18,9);cx.fill();cx.fillStyle='#3ddc84';cx.fillText(tx,lx+6,ly+13)}
  const s2=Math.max(0,t-.05),ang=Math.atan2(Y(mAt(t))-Y(mAt(s2)),X(t)-X(s2)||1);
  if(!boom){crRocket(X(t),Y(CR.m),ang,Math.min(1,.4+CR.m/6),true);if(Math.random()<.9)CRP.push({x:X(t)-Math.cos(ang)*18,y:Y(CR.m)-Math.sin(ang)*18,vx:-Math.cos(ang)*1.5+(Math.random()-.5),vy:-Math.sin(ang)*1.5+(Math.random()-.5),l:1,c:Math.random()<.5?'#ffb347':'#ffe27a',r:2+Math.random()*3})}
@@ -1069,13 +1069,13 @@ function crBtn(){const two=CR.nb===2,B=[$('#crBtn'),$('#crBtn2')];$('#auto2').hi
 function crGo(){if(CR.ph==='run'){const x=CR.b.find(x=>!x.out);if(x)crCash(x.i,CR.m);return}if(CR.ph!=='idle')return;const b=getBet();if(!b)return;const n=CR.nb;
  if(b*n>bal+1e-9)return bad(`Solde insuffisant pour ${n} mises (${fmt(b*n)})`);setBal(-b*n);addXp(b*n);
  CR.b=Array.from({length:n},(_,i)=>({i,bet:b,out:false,cash:0,auto:parseFloat($(i?'#auto2':'#auto').value)||0}));
- const r=Math.random();CR.at=Math.min(5000,Math.max(1,Math.floor(99/(1-r))/100));CR.t0=performance.now();CR.m=0;CR.t=0;CRP.length=0;CR.ph='run';CR.last=1;busy.crash=true;lockBet();$('#cm').className='cm';requestAnimationFrame(crLoop)}
+ const r=Math.random();CR.at=Math.min(5000,Math.max(1,Math.floor(99/(1-r))/100));CR.t0=performance.now();CR.m=1;CR.t=0;CRP.length=0;CR.ph='run';CR.last=1;busy.crash=true;lockBet();$('#cm').className='cm';requestAnimationFrame(crLoop)}
 function crLoop(now){if(CR.ph!=='run')return;CR.t=(now-CR.t0)/1000;CR.m=Math.floor(mAt(CR.t)*100)/100;
  if(CR.m>=CR.at){CR.m=CR.at;return crBoom()}CR.b.forEach(x=>{if(!x.out&&x.auto>=1.01&&CR.m>=x.auto)crCash(x.i,x.auto)});
  $('#cm').innerHTML=`<b style="color:${crCol(CR.m)}">×${CR.m.toFixed(2)}</b><small>${CR.b.map(x=>`<i>${crPot(x)}</i>`).join('')}</small>`;
  if(Math.floor(CR.m*10)!==CR.tk){CR.tk=Math.floor(CR.m*10);tone(300+CR.m*60,.03,'sine',.015)}crBtn();crDraw();requestAnimationFrame(crLoop)}
 function crCash(i,m){const x=CR.b[i];if(!x||x.out||CR.ph!=='run')return;x.out=true;x.cash=m;x.ct=CR.t;if(CR.b.every(y=>y.out))$('#cm').className='cm out';settle('Crash ×'+m.toFixed(2),x.bet,x.bet*m);crBtn()}
-function crBoom(){CR.ph='boom';tone(90,.5,'sawtooth',.06);{const W=cc.clientWidth,H=cc.clientHeight,p=30,xm=Math.max(8,CR.t*1.15),ym=Math.max(2,CR.m*1.15),ex=p+CR.t/xm*(W-p-10),ey=H-p-CR.m/ym*(H-2*p);for(let i=0;i<60;i++){const a=Math.random()*7,v=1+Math.random()*5;CRP.push({x:ex,y:ey,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.06,d:.015+Math.random()*.02,l:1,r:2+Math.random()*4,c:['#ff4d2d','#ffb347','#ffe27a','#fff','#888'][i%5]})}const bx=document.querySelector('#g-crash .cbox');bx.classList.remove('shk');void bx.offsetWidth;bx.classList.add('shk');tone(60,.7,'square',.05);if(navigator.vibrate)navigator.vibrate(120)}requestAnimationFrame(crFx);$('#cm').className='cm boom';const outs=CR.b.filter(x=>x.out);
+function crBoom(){CR.ph='boom';tone(90,.5,'sawtooth',.06);{const W=cc.clientWidth,H=cc.clientHeight,p=30,xm=Math.max(8,CR.t*1.15),ym=Math.max(2,1+(CR.m-1)*1.15),ex=p+CR.t/xm*(W-p-10),ey=H-p-(CR.m-1)/(ym-1)*(H-2*p);for(let i=0;i<60;i++){const a=Math.random()*7,v=1+Math.random()*5;CRP.push({x:ex,y:ey,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:.06,d:.015+Math.random()*.02,l:1,r:2+Math.random()*4,c:['#ff4d2d','#ffb347','#ffe27a','#fff','#888'][i%5]})}const bx=document.querySelector('#g-crash .cbox');bx.classList.remove('shk');void bx.offsetWidth;bx.classList.add('shk');tone(60,.7,'square',.05);if(navigator.vibrate)navigator.vibrate(120)}requestAnimationFrame(crFx);$('#cm').className='cm boom';const outs=CR.b.filter(x=>x.out);
  $('#cm').innerHTML=`<b>Crash ×${CR.at.toFixed(2)}</b><small>${outs.length===CR.b.length?'Bien joué, tu étais sorti à temps':outs.length?'Une mise sauvée à ×'+outs[0].cash.toFixed(2):'Perdu — sors plus tôt la prochaine fois'}</small>`;
  CR.b.forEach(x=>{if(!x.out)log('Crash',x.bet,0)});CR.h.unshift(CR.at);CR.h=CR.h.slice(0,20);st.set('lf_ch',CR.h);crHist();crDraw();crBtn();busy.crash=false;lockBet();setTimeout(()=>{CR.ph='idle';crBtn()},1200)}
 $('#crBtn').onclick=()=>CR.ph==='run'?crCash(0,CR.m):crGo();$('#crBtn2').onclick=()=>crCash(1,CR.m);
