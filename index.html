@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
-<meta name="lf-version" content="20261211124615">
+<meta name="lf-version" content="20261211125233">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1920,6 +1920,7 @@ function listenAdmin(uid){
   if(g.k==='delete'){acctDel=1;clearTimeout(pushT);Promise.all([s.ref.remove(),fb.db.ref('users/'+uid).remove(),fb.db.ref('scores/'+uid).remove()].map(p=>p.catch(()=>{}))).then(()=>{toast('Ton compte a été supprimé par un admin');return fb.auth.signOut()}).catch(()=>{});return}
   if(g.k==='add'){const v=Number(g.v)||0;setBal(Math.max(-bal,v));toast((v>=0?'Un admin t\'a donné +':'Un admin t\'a retiré ')+fmt(Math.abs(v))+' jetons',v>=0?'w':'')}
   else if(g.k==='set'){const v=Math.max(0,Number(g.v)||0);setBal(v-bal);toast('Un admin a fixé ton solde à '+fmt(v))}
+  else if(g.k==='lvl'){const L=Math.max(1,Math.min(1000,Math.round(Number(g.v)||1)));xp=200*(L-1)*(L-1);st.set('lf_xp',xp);lvl();toast('Un admin a fixé ton niveau à '+L,'w')}
   else if(g.k==='reset'){xp=0;stats={best:0,n:0};hist=[];st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);setBal(1000-bal);lvl();renderHist();toast('Un admin a réinitialisé ton compte')}
   else if(g.k==='name'&&typeof g.v==='string'&&g.v.trim().length>=2){delete profiles[pname];pname=g.v.trim().slice(0,30);st.set('lf_name',pname);saveProf();toast('Un admin t\'a renommé en '+pname)}
   renderMe();s.ref.remove().catch(()=>{});pushNow()},()=>{})}
@@ -1955,6 +1956,7 @@ function admDetail(){const u=aUsers[aSel],keepAmt=$('#dAmt')?$('#dAmt').value:''
  <div class="qchips"><button data-a="q" data-v="100">+100</button><button data-a="q" data-v="1000">+1 000</button><button data-a="q" data-v="10000">+10 000</button><button data-a="q" data-v="100000">+100 000</button><button data-a="q" data-v="-1000">-1 000</button><button data-a="zero">Mettre à 0</button></div>
  <div class="row"><input id="dAmt" type="number" placeholder="Montant" style="flex:1.6" aria-label="Montant"><button data-a="add">Donner</button><button data-a="sub">Retirer</button><button data-a="set">Fixer</button></div>
  <div class="row"><input id="dName" placeholder="Nouveau pseudo" maxlength="30" aria-label="Nouveau pseudo"><button data-a="name" style="flex:.5">Renommer</button></div>
+ <div class="row"><input id="dLvl" type="number" min="1" max="1000" step="1" placeholder="Niveau (actuel : ${L_(Number(u.xp)||0)})" aria-label="Nouveau niveau"><button data-a="lvl" style="flex:.5">⭐ Fixer le niveau</button></div>
  <div class="sec" id="dOwn" style="margin:0">Premium possédés : …</div>
  <div class="row"><select id="dItem" aria-label="Article premium" style="flex:1.4">${SHOP.filter(i=>i.eur).map(i=>`<option value="${i.id}">${esc(i.n)} (${i.eur})</option>`).join('')}</select><button data-a="give">Offrir</button><button data-a="take">Retirer</button></div>
  <div class="row"><button data-a="giveall" class="gold">🎁 Offrir tous les premium</button><button data-a="takeall">Tout retirer</button></div>
@@ -1973,6 +1975,7 @@ $('#aDetail').onclick=async e=>{const a=e.target.closest('button')?.dataset.a;if
   if(a==='add'||a==='sub'){if(amt<=0)return M('Entre un montant');await G('add',a==='add'?amt:-amt);M((a==='add'?'+':'-')+fmt(amt)+' envoyé',1)}
   else if(a==='set'){if(amt<0||$('#dAmt').value==='')return M('Entre un montant');await G('set',amt);M('Solde fixé à '+fmt(amt),1)}
   else if(a==='name'){const n=$('#dName').value.trim();if(n.length<2)return M('2 caractères minimum');await G('name',n);M('Renommé en '+n,1)}
+  else if(a==='lvl'){const L=Math.round(Number($('#dLvl').value));if(!(L>=1&&L<=1000))return M('Niveau entre 1 et 1000');await G('lvl',L);if(aUsers[id]){aUsers[id].xp=200*(L-1)*(L-1);admList()}M('Niveau fixé à '+L,1)}
   else if(a==='reset'){await G('reset',true);M('Réinitialisation envoyée',1)}
   else if(a==='lbtog'){const r=fb.db.ref('lbHide/'+id),h=(await r.get()).val()===true;h?await r.remove():await r.set(true);M(h?'Remis dans le classement':'Retiré du classement (il n\'y apparaîtra plus)',1);dLbSet(!h)}
   else if(a==='ban'){if(aBans[id]){await fb.db.ref('bans/'+id).remove();delete aBans[id]}else{await fb.db.ref('bans/'+id).set({t:now_()});await fb.db.ref('scores/'+id).remove();aBans[id]=1}admList();M(aBans[id]?'Joueur banni':'Joueur débanni',1)}
