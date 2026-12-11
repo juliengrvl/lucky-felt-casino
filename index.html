@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
-<meta name="lf-version" content="20261211130506">
+<meta name="lf-version" content="20261211131837">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -79,6 +79,13 @@ aside{background:linear-gradient(180deg,#11221bf0,#0a1611f0);border:1px solid #c
 .bjhint{font-size:13px;text-align:center;background:#0008;border:1px solid var(--line);border-radius:12px;padding:6px 8px;line-height:1.35}
 .bjhint b{color:var(--gold)}
 .pres{font-weight:700}.pres.on{color:var(--grn)}
+.odot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--grn);box-shadow:0 0 8px var(--grn);margin-right:6px;vertical-align:middle;animation:odp 2s ease-in-out infinite}
+@keyframes odp{50%{opacity:.45}}
+.onlB{color:var(--grn)!important;border-color:#3ddc8466!important}
+.onl{display:flex;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line)}
+.onl b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onl small{color:var(--mut);white-space:nowrap}
+.onl.off{opacity:.55}
 @media(pointer:coarse){.ba kbd,#bjDeal kbd{display:none}}
 @media(max-width:760px){.bjacts.b3 .ba small{display:none}.ba{min-height:56px}}
 kbd{font:10px Sora;opacity:.55;margin-left:4px}
@@ -642,7 +649,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   <div class="hero">
    <div><h1 id="hmHi">Bienvenue au Lucky Cuck</h1><p>Blackjack, roulette, poker, machine à sous… 9 jeux en jetons virtuels, seul ou à plusieurs autour des tables en direct.</p>
     <div class="hstats"><div class="hst bal"><small>Solde</small><b id="hmBal"></b></div><div class="hst"><small id="hmLvl">Niveau 1</small><b style="font-size:13px;color:var(--mut)">Progression</b><span class="lvb"><i id="hmLvb"></i></span></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Parties</small><b id="hmN">0</b></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Meilleur gain</small><b id="hmBest" style="color:var(--grn)">+0</b></div></div>
-    <div class="hcta"><button class="gold" id="hmGift">🎁 Cadeau</button><button data-gn="1">📊 Mes gains</button><button class="instB" hidden>📲 Installer l'appli</button><button data-go="blackjack">♠ Jouer au blackjack</button></div></div>
+    <div class="hcta"><button class="gold" id="hmGift">🎁 Cadeau</button><button data-gn="1">📊 Mes gains</button><button class="instB" hidden>📲 Installer l'appli</button><button class="onlB" id="onlB" hidden>🟢 <span>0</span> en ligne</button><button data-go="blackjack">♠ Jouer au blackjack</button></div></div>
    <div class="hjp"><small>JACKPOT PROGRESSIF</small><div class="jt">Lucky Sevens Deluxe</div><b id="hmJp">10 000</b><div class="bulbs"></div><button class="gold" data-go="slots">Tenter le jackpot</button></div>
   </div>
   <div class="lsec"><h2>Les jeux</h2><span>Clique pour jouer</span></div>
@@ -849,6 +856,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
   <div class="scope" id="gnSort" style="margin:0"><button data-s="net" class="on">Bilan</button><button data-s="n">Parties</button><button data-s="m">Misé</button><button data-s="b">Record</button></div>
   <div class="gnl" id="gnL"></div><div class="sec" id="gnNote" style="margin:0;font-size:11.5px"></div></div></div></div>
 <div class="ov" id="instOv" style="z-index:46"><div class="mod" role="dialog" aria-label="Installer l'appli"><div class="mh"><h3>📲 Installer Lucky Cuck</h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb" id="instB"></div></div></div>
+<div class="ov" id="onlOv" style="z-index:44"><div class="mod" role="dialog" aria-label="Joueurs en ligne"><div class="mh"><h3>🟢 Joueurs en ligne<small id="onlSub"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb" id="onlList"></div></div></div>
 <div class="ov" id="annOv" style="z-index:45"><div class="mod" role="dialog" aria-label="Annonce"><div class="annH"><i id="annOi"></i><h3 id="annOh"></h3></div><div class="mb"><p class="annT" id="annOt"></p><small id="annOd"></small><button class="gold" data-close>J'ai compris</button></div></div></div>
 <div class="ov" id="banOv" style="z-index:60"><div class="mod" style="text-align:center"><div class="mb" style="justify-items:center;padding:30px">
  <h3 style="font:800 24px Cinzel,serif;color:var(--red);margin:0">Compte suspendu</h3><p style="margin:0;color:var(--mut)">Un administrateur a suspendu ton compte. Tu ne peux plus jouer avec.</p><button class="gold" id="banOut">Se déconnecter</button>
@@ -1792,14 +1800,14 @@ const safeCol=c=>/^#[0-9a-f]{6}$/i.test(c)?c:'#c8932b';
 const lbLab=v=>lbKey==='lvl'?'Niv. '+v:lbKey==='net'?`<span style="color:var(--${v>0?'grn':v<0?'red':'mut'})">${v>0?'+':v<0?'−':''}${fmt(Math.abs(v))}</span>`:(lbKey==='best'?'+':'')+fmt(v);
 function lbDraw(rows,note){const av=r=>avH(r.n,r.c,r.p,r.f);
  const pod=[rows[1],rows[0],rows[2]];$('#lbPod').innerHTML=rows.length?pod.map((r,i)=>r?`<div style="min-height:${[100,124,92][i]}px">${av(r)}<strong>${nmH(r.n,r.nc,r.bd,r.ti)}</strong><span>${lbLab(r.v)}</span></div>`:'<div style="opacity:.3;min-height:60px">—</div>').join(''):'';
- $('#lbList').innerHTML=rows.map((r,i)=>`<div class="lbr ${r.me?'me':''}"><span class="rk">${i+1}</span>${av(r)}<span>${nmH(r.n,r.nc,r.bd)}${r.me?' (toi)':''}${okIt(r.ti,'title')?`<span class="ttl">${esc(SHI[r.ti].n)}</span>`:''}</span><b>${lbLab(r.v)}</b></div>`).join('')+(note?`<div class="sec">${note}</div>`:'')}
+ $('#lbList').innerHTML=rows.map((r,i)=>`<div class="lbr ${r.me?'me':''}"><span class="rk">${i+1}</span>${av(r)}<span>${r.id&&PRES[r.id]&&PRES[r.id].on?'<i class="odot" title="En ligne"></i>':''}${nmH(r.n,r.nc,r.bd)}${r.me?' (toi)':''}${okIt(r.ti,'title')?`<span class="ttl">${esc(SHI[r.ti].n)}</span>`:''}</span><b>${lbLab(r.v)}</b></div>`).join('')+(note?`<div class="sec">${note}</div>`:'')}
 async function renderLb(){saveProf();$('#lbScope').hidden=!FB;document.querySelectorAll('#lbScope button').forEach(b=>b.classList.toggle('on',b.dataset.s===lbScope));
  if(lbScope==='dev'){$('#lbSub').textContent='Joueurs enregistrés sur cet appareil';const v=p=>lbKey==='bal'?p.bal:lbKey==='best'?p.stats.best:lbKey==='net'?gNet(p.stats):L_(p.xp);
   const rows=Object.entries(profiles).map(([n,p])=>({n,v:v(p),c:p.color,p:p.photo,f:n===pname?eqv('frame'):p.eq&&p.eq.frame,nc:n===pname?eqv('name'):p.eq&&p.eq.name,bd:n===pname?eqv('badge'):p.eq&&p.eq.badge,ti:n===pname?eqv('title'):p.eq&&p.eq.title,x:p.xp,me:n===pname})).sort((a,b)=>b.v-a.v||b.x-a.x);
   return lbDraw(rows,rows.length<2?'Ajoute d\'autres joueurs depuis Mon compte → Profil → Changer de joueur.':'')}
  $('#lbSub').textContent='Tous les joueurs du site, en direct';const req=++lbReq;$('#lbPod').innerHTML='';$('#lbList').innerHTML='<div class="sec">Chargement du classement…</div>';
  try{if(!fb)throw 0;await pushNow();const k=KF[lbKey],[d0,hd]=await Promise.all([fb.db.ref('scores').orderByChild(k).limitToLast(60).get(),fb.db.ref('lbHide').get().catch(()=>null)]),d=d0.val()||{},hide=(hd&&hd.val())||{};if(req!==lbReq)return;
-  const rows=Object.entries(d).filter(([id,e])=>e&&!hide[id]&&typeof e.n==='string'&&(k!=='w'||typeof e.w==='number')).map(([id,e])=>({n:e.n,v:Number(e[k])||0,c:e.c,p:e.p,f:e.f,nc:e.nc,bd:e.bd,ti:e.ti,me:!!user&&id===user.uid})).sort((a,b)=>b.v-a.v).slice(0,50);
+  const rows=Object.entries(d).filter(([id,e])=>e&&!hide[id]&&typeof e.n==='string'&&(k!=='w'||typeof e.w==='number')).map(([id,e])=>({n:e.n,v:Number(e[k])||0,c:e.c,p:e.p,f:e.f,nc:e.nc,bd:e.bd,ti:e.ti,me:!!user&&id===user.uid,id})).sort((a,b)=>b.v-a.v).slice(0,50);
   lbDraw(rows,(lbKey==='net'?'Gains = total gagné − total misé sur tous les jeux (bonus et codes non comptés). ':'')+(!user?'Connecte-toi pour apparaître dans le classement en ligne. ':'')+(pname==='Joueur'?'Astuce : choisis ton pseudo dans Mon compte → Profil pour qu\'on te reconnaisse. ':'')+(rows.length?'Top 50 · mis à jour pendant que tu joues':'Personne encore — joue une partie pour apparaître !'))}
  catch(e){if(req===lbReq)lbDraw([],'Classement en ligne indisponible pour le moment. Vérifie ta connexion.')}}
 $('#lbScope').onclick=e=>{const b=e.target.closest('button');if(b){lbScope=b.dataset.s;renderLb()}};
@@ -1929,6 +1937,16 @@ $('#banOut').onclick=()=>logout(true);
 const now_=()=>firebase.database.ServerValue.TIMESTAMP;
 let aUsers={},aBans={},aAdmins={},aSel=null,aPres={},aPresOn=false;
 // ---------- PRÉSENCE (qui est connecté) ----------
+var PRES={};
+function presAll(){try{fb.db.ref('presence').on('value',x=>{PRES=x.val()||{};onlR()},e=>console.warn('présence',e))}catch(e){}}
+function onlR(){const L=Object.entries(PRES).filter(([,x])=>x&&x.on),b=$('#onlB');if(b){b.hidden=!fb;b.querySelector('span').textContent=L.length}if($('#onlOv').classList.contains('on'))onlOpen(true)}
+function onlOpen(keep){const all=Object.entries(PRES).filter(([,x])=>x&&x.n),on=all.filter(([,x])=>x.on).sort((a,b)=>String(a[1].n).localeCompare(b[1].n)),rec=all.filter(([,x])=>!x.on&&Date.now()-(x.t||0)<86400000).sort((a,b)=>(b[1].t||0)-(a[1].t||0));
+ const gm=g=>GN[g]?GN[g][0]+' '+GN[g][1]:g==='home'?'🏠 Accueil':'';
+ $('#onlSub').textContent=on.length+' connecté'+(on.length>1?'s':'')+' maintenant';
+ $('#onlList').innerHTML=(on.length?on.map(([id,x])=>`<div class="onl"><i class="odot"></i><b>${esc(x.n)}${user&&id===user.uid?' (toi)':''}</b><small>${gm(x.g)}</small></div>`).join(''):'<div class="sec">Personne d\'autre en ligne pour l\'instant.</div>')+
+ (rec.length?'<div class="sec" style="margin-top:12px">Vus aujourd\'hui</div>'+rec.map(([,x])=>`<div class="onl off"><i style="width:9px;height:9px;border-radius:50%;background:#666;display:inline-block;margin-right:6px"></i><b>${esc(x.n)}</b><small>${agoTxt(x.t)}</small></div>`).join(''):'')+
+ (!user?'<div class="sec" style="margin-top:10px">Connecte-toi pour apparaître dans la liste.</div>':'');if(!keep)openOv('#onlOv')}
+$('#onlB').onclick=()=>onlOpen();
 let presRef=null,presCon=null;
 const presVal=on=>({on,t:firebase.database.ServerValue.TIMESTAMP,n:String(pname||'').slice(0,40),g:String(game||'').slice(0,20)});
 function presOn(uid){try{presOff(true);presRef=fb.db.ref('presence/'+uid);presCon=fb.db.ref('.info/connected');presCon.on('value',x=>{if(x.val()!==true||!presRef)return;const r=presRef;r.onDisconnect().set(presVal(false)).then(()=>r.set(presVal(true))).catch(()=>{})})}catch(e){}}
@@ -2057,7 +2075,7 @@ $('#admBtn').onclick=()=>{if(!isAdmin)return;openOv('#admOv');admLoad();oLoad()}
 async function logout(force){if(anyBusy()&&!force)return msg('#pMsg','Termine la partie en cours');if(!banned)await pushNow();await presOff();try{await fb.auth.signOut()}catch(e){}}
 const ld=src=>new Promise((ok,ko)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=ko;document.head.append(t)});
 async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https://www.gstatic.com/firebasejs/10.12.2/';for(const f of ['firebase-app-compat.js','firebase-auth-compat.js','firebase-database-compat.js'])await ld(v+f)}
- firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);annListen();wsListen();mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
+ firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);annListen();presAll();wsListen();mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
 if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete('v');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(st.get('lf_updDone',0)){st.set('lf_updDone',0);setTimeout(()=>toast('✨ Site mis à jour !','w'),600)}}
 renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();rDraw();dUpd();hlR();bjR();crHist();mnR();pkClear();pkR();wDraw();
