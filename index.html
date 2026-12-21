@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="app/icon-32.png">
-<meta name="lf-version" content="20261221134711">
+<meta name="lf-version" content="20261221152434">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -173,6 +173,8 @@ kbd{font:10px Sora;opacity:.55;margin-left:4px}
 .chist{display:flex;gap:5px;overflow:hidden;width:100%;padding:4px}
 .chist span{font-size:12px;font-weight:800;padding:3px 8px;border-radius:999px;background:#0007;flex:none}
 .chist .hi{color:var(--grn)}.chist .lo{color:var(--red)}
+@container (max-height:340px){#g-dice{padding-top:22px;padding-bottom:4px}#g-dice .dres{font-size:clamp(40px,15cqh,120px)}.dstats div{padding:5px 6px}.dstats small{font-size:11px}}
+#dHist{position:absolute;top:2px;left:0;right:0;justify-content:center;pointer-events:none;mask:linear-gradient(90deg,#000 80%,#0000)}#dHist span{font-size:11px;padding:2px 7px}
 .cbox{position:relative;flex:1;width:100%}
 .cbox canvas{position:absolute;inset:0;width:100%;height:100%}
 .cm{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none}
@@ -796,10 +798,11 @@ input[type=range]{accent-color:var(--gold);height:28px}
    <div class="cbox"><canvas id="pc"></canvas></div>
   </div>
   <div class="game" id="g-dice">
+   <div class="chist" id="dHist"></div>
    <div class="dres" id="dRes">50.00</div>
    <div class="dmsg tag" id="dMsg">Choisis ton objectif et lance</div>
    <div class="dtrack"><div class="dbar" id="dBar"></div><div class="dmark" id="dMark"></div><div class="dticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
-   <div class="dstats"><div><small>Multiplicateur</small><b id="dMul">×1.98</b></div><div><small>Chance de gagner</small><b id="dChance">50%</b></div><div><small>Gain si victoire</small><b id="dWin">19.80</b></div></div>
+   <div class="dstats"><div><small>Multiplicateur</small><b id="dMul">×1.98</b></div><div><small>Chance</small><b id="dChance">50%</b></div><div><small>Gain possible</small><b id="dWin">19.80</b></div></div>
   </div>
   <div class="game" id="g-hilo">
    <div class="mstat"><span class="tag p" id="hlMul">×1.00</span><span class="tag" id="hlPot">Gain : 0</span></div>
@@ -841,6 +844,7 @@ input[type=range]{accent-color:var(--gold);height:28px}
    <div class="set"><span>Ambiance casino<small>Brouhaha de salle, jetons et machines au loin</small></span><button class="sw" id="sAmb" aria-label="Ambiance casino"></button></div>
    <div class="set"><span>Volume des effets<small id="sVolV">80 %</small></span><input type="range" id="sVol" min="0" max="100" step="5" aria-label="Volume des effets"></div>
    <div class="set"><span>Volume de l'ambiance<small id="sAvolV">50 %</small></span><input type="range" id="sAvol" min="0" max="100" step="5" aria-label="Volume de l'ambiance"></div>
+   <div class="set" id="sVoiceRow"><span>Voix du croupier<small>Annonce les numéros et les résultats</small></span><button class="sw" id="sVoice" aria-label="Voix du croupier"></button></div>
    <div class="set" id="sVibRow"><span>Vibrations<small>Le téléphone vibre quand tu gagnes (Android)</small></span><button class="sw" id="sVib" aria-label="Vibrations"></button></div>
    <div class="set"><span>Célébration de victoire<small>Le perso du casino danse quand tu gagnes</small></span><button class="sw" id="sCel" aria-label="Célébration de victoire"></button></div>
    <div class="set"><span>Son de victoire<small id="sCelName">Jingle du casino</small></span><button class="sw" id="sCelSnd" aria-label="Son de victoire"></button></div>
@@ -1272,6 +1276,13 @@ $('#gnHx').onclick=()=>{$('#gnOv').classList.remove('on');hxOpen()};
 function gonlR(){const c={};Object.values(typeof PRES==='object'&&PRES||{}).forEach(x=>{if(x&&x.on&&x.g)c[x.g]=(c[x.g]||0)+1});document.querySelectorAll('[data-gonl]').forEach(e=>{const n=c[e.dataset.gonl]||0;e.hidden=!n;e.textContent=n?'🟢 '+n+' en jeu':''})}
 // ---------- TOUCHE M = MISE MAX ----------
 addEventListener('keydown',e=>{if((e.key==='m'||e.key==='M')&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&game!=='home'&&!document.querySelector('.ov.on')&&!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&!$('#max').disabled)$('#max').click()});
+// ---------- VOIX DU CROUPIER ----------
+let frVoice=null;function pickVoice(){try{const V=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));frVoice=V.find(v=>/fr-FR/i.test(v.lang)&&/google|amélie|thomas|audrey|marie|paul|hortense|denise|henri/i.test(v.name))||V.find(v=>/fr-FR/i.test(v.lang))||V[0]||null}catch(e){}}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(t){if(muted||prefs.voice===false||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=1.04;u.pitch=1;u.volume=Math.min(1,prefs.vol??.8);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const rAnn=n=>n===0?'Zéro':n+', '+(RED.has(n)?'rouge':'noir')+', '+(n%2?'impair':'pair')+', '+(n<=18?'manque':'passe');
+addEventListener('beforeunload',e=>{try{if(anyBusy()){e.preventDefault();e.returnValue=''}}catch(x){}});
+var DCH=st.get('lf_dh',[])||[];function dHistR(){const e=$('#dHist');if(e)e.innerHTML=DCH.map(([r,w])=>`<span style="color:${w?'#3ddc84':'#ff8a8a'}">${Number(r).toFixed(2)}</span>`).join('')}setTimeout(dHistR,0);
 function renderHist(){$('#hist').innerHTML='<div class="lab" style="background:none;padding:0"><span>Dernières parties</span></div>'+hist.map(h=>`<div><span>${h[0]}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join('');$('#stat').textContent=`· ${stats.n} parties · meilleur gain +${fmt(stats.best)}`}
 function settle(name,stake,pay,quiet){if(pay>0)setBal(pay);log(name,stake,pay);if(quiet&&pay<stake*4)return;if(pay>stake){if(!celebrate(pay-stake))sWin();toast('+'+fmt(pay-stake)+' jetons','w');if(pay>=stake*5)confetti()}else if(pay<stake)sLose()}
 function getBet(){const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0)){bad('Mise invalide');return 0}if(prefs.limit>0&&b>prefs.limit){bad('Limite de mise : '+fmt(prefs.limit)+' (Paramètres)');return 0}if(lossStop())return 0;if(b>bal){bad(bal<1?'Solde vide — récupère ton cadeau 🎁 (1 000 jetons toutes les heures)':'Solde insuffisant');return 0}return b}
@@ -1355,7 +1366,7 @@ function bjDealer(){if(BJ.ph!=='play')return;BJ.ph='dealer';const hid=BJ.hole;if
 function bjSettle(){const dv=bv(BJ.dl),dbj=BJ.dl.length===2&&dv===21;let pay=0,stake=0;
  for(const h of BJ.hands){const pv=bv(h.c),bj=!h.sp&&h.c.length===2&&pv===21;stake+=h.bet;
   if(pv>21){h.res='Bust';h.pay=0}else if(bj&&!dbj){h.res='Blackjack !';h.pay=h.bet*2.2}else if(dbj&&!bj){h.res='Blackjack croupier';h.pay=0}else if(dv>21||pv>dv){h.res='Gagné';h.pay=h.bet*2}else if(pv===dv){h.res='Égalité';h.pay=h.bet}else{h.res='Perdu';h.pay=0}pay+=h.pay}
- BJ.ph='bet';busy.blackjack=false;lockBet();bjR();settle('Blackjack',stake,pay);
+ BJ.ph='bet';busy.blackjack=false;lockBet();bjR();settle('Blackjack',stake,pay);say(BJ.hands.some(h=>h.res==='Blackjack !')?'Blackjack !':dbj?'Blackjack pour la banque':BJ.hands.every(h=>bv(h.c)>21)?'Perdu':dv>21?'La banque saute':'La banque fait '+dv);
  if(BJ.shoe.length<=BJ.cut){BJ.ph='shuffle';bjR();setTimeout(()=>{toast('🟨 Carte de coupe ! Le croupier mélange le sabot…');dTalk();$('#bjShoe').classList.add('shuf');
   setTimeout(()=>{bjShuffle();BJ.dl=[];BJ.hands=[];BJ.ph='bet';$('#bjShoe').classList.remove('shuf');bjR()},1700)},900*sp())}}
 $('#bjDeal').onclick=bjDeal;$('#bjNh').onclick=e=>{const b=e.target.closest('button');if(!b||BJ.ph!=='bet')return;BJ.nh=+b.dataset.n;st.set('lf_bjnh',BJ.nh);BJ.dl=[];BJ.hands=[];betFit();bjR()};function bjTotR(){const v=parseFloat($('#bet').value)||0;$('#bjTot').textContent=BJ.nh>1?'Total '+fmt(v*BJ.nh):''}
@@ -1587,10 +1598,10 @@ document.fonts&&document.fonts.ready.then(()=>{RWC.bg=0;if(game==='roulette')try
 function rHist(){$('#rHist').innerHTML=RL.hist.slice(0,10).map(n=>`<span style="background:${n===0?'#108a4b':RED.has(n)?'#b3171d':'#1b1b1b'}">${n}</span>`).join('')}
 function rlSpin(){if(RL.spin)return;const t=rTotal();if(!t)return bad('Pose d\'abord une mise sur le tapis');if(t>bal)return bad('Solde insuffisant');if(lossStop())return;
  setBal(-t);addXp(t);RL.spin=true;busy.roulette=true;lockBet();rChips();const res=Math.random()*37|0,num=RO[res],n=37,a=2*Math.PI/n,from=RL.rot,to=2*Math.PI*(Math.ceil(from/(2*Math.PI))+5)-res*a,t0=performance.now(),D=5000*sp();
- RL.ball=true;dhRoll($('#rc'));sRoll(D/1000);$('#rRes').className='rres';$('#rRes').textContent='…';$('#rMsg').textContent='Rien ne va plus !';let lastS=-1;
+ RL.ball=true;dhRoll($('#rc'));sRoll(D/1000);$('#rRes').className='rres';$('#rRes').textContent='…';$('#rMsg').textContent='Rien ne va plus !';say('Rien ne va plus');let lastS=-1;
  const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**4;RL.rot=from+(to-from)*e;const sg=Math.floor(RL.rot/a);if(sg!==lastS){lastS=sg;sTick(.26)}rDraw();if(k<1)return requestAnimationFrame(f);
   let pay=0;for(const [k2,v] of Object.entries(RL.bets))pay+=v*rWins(k2,num);
-  $('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;RL.hist.unshift(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rlStatAdd(num);rHist();
+  $('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;say(rAnn(num));RL.hist.unshift(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rlStatAdd(num);rHist();
   document.querySelectorAll('#rBoard .rc').forEach(c=>c.classList.toggle('hit',c.dataset.k==='n'+num||(rWins(c.dataset.k,num)>0&&c.dataset.k[0]!=='n'&&(c.dataset.k[0]!=='x'||!!RL.bets[c.dataset.k]))));
   $('#rMsg').textContent=pay>0?'Tu remportes '+fmt(pay)+' jetons':num+' '+(num===0?'vert':RED.has(num)?'rouge':'noir')+' — perdu';
   settle('Roulette · '+num,t,pay);RL.last={...RL.bets};RL.bets={};RL.stack=[];RL.spin=false;busy.roulette=false;lockBet();rChips()};requestAnimationFrame(f)}
@@ -1724,7 +1735,7 @@ function dRoll(){if(DC.rolling)return;const b=getBet();if(!b)return;const {t,m}=
  const iv=setInterval(()=>{el.textContent=(Math.random()*100).toFixed(2);nz(.03,{f:1500+Math.random()*1800,q:3,v:.3});if(++k>=12*sp()){clearInterval(iv);
   el.textContent=r.toFixed(2);el.className='dres '+(win?'w':'l');$('#dMark').style.left=r+'%';
   $('#dMsg').textContent=win?'Gagné ! +'+fmt(b*m-b):'Perdu — '+r.toFixed(2)+(DC.dir==='under'?' n\'est pas sous ':' n\'est pas au-dessus de ')+t;
-  settle('Dés '+r.toFixed(2),b,win?Math.round(b*m*100)/100:0);DC.rolling=false;busy.dice=false;lockBet();$('#dRoll').disabled=false}},55)}
+  settle('Dés '+r.toFixed(2),b,win?Math.round(b*m*100)/100:0);DCH.unshift([r,win]);DCH=DCH.slice(0,12);st.set('lf_dh',DCH);dHistR();DC.rolling=false;busy.dice=false;lockBet();$('#dRoll').disabled=false}},55)}
 $('#dRoll').onclick=dRoll;
 // ---------- HI-LO ----------
 const HL={on:false,card:null,mul:1,bet:0,hist:[],steps:0};
@@ -1988,7 +1999,7 @@ function rlmR(){const on=mtOn()&&mtG()==='roulette',box=$('#rlSeats');box.hidden
  mtTimer();mtC()}
 function rlmAnim(num,D){MT.rlAnim=1;const res=RO.indexOf(num),a=2*Math.PI/37,from=RL.rot,to=2*Math.PI*(Math.ceil(from/(2*Math.PI))+5)-res*a,t0=performance.now(),h=MT.rlSpun;RL.ball=true;dhRoll($('#rc'));sRoll(D/1000);$('#rRes').className='rres';$('#rRes').textContent='…';let lastS=-1;
  const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**4;RL.rot=from+(to-from)*e;const sg=Math.floor(RL.rot/a);if(sg!==lastS){lastS=sg;sTick(.26)}rDraw();if(k<1)return requestAnimationFrame(f);MT.rlAnim=0;rlmShow(num,h)};requestAnimationFrame(f)}
-function rlmShow(num,h){if(MT.rlShown===h||num==null)return;MT.rlShown=h;$('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;RL.hist.unshift(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rlStatAdd(num);rHist();
+function rlmShow(num,h){if(MT.rlShown===h||num==null)return;MT.rlShown=h;$('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;say(rAnn(num));RL.hist.unshift(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rlStatAdd(num);rHist();
  document.querySelectorAll('#rBoard .rc').forEach(c=>c.classList.toggle('hit',c.dataset.k==='n'+num||(rWins(c.dataset.k,num)>0&&c.dataset.k[0]!=='n'&&(c.dataset.k[0]!=='x'||!!RL.bets[c.dataset.k]))))}
 $('#g-multi').onclick=e=>{const b=e.target.closest('[data-sit]');if(b)return mtSit(+b.dataset.sit);const p=e.target.closest('[data-pick]');if(p)mtPickSeat(+p.dataset.pick)};
 $('#mtBet').onclick=()=>{const T=TBL[MT.tid],m=mtMine(),b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>=T.min&&b<=T.max))return bad('Mise de '+fmt(T.min)+' à '+fmt(T.max)+' à cette table');if(b>bal+(m?m.b:0))return bad('Solde insuffisant');mtSend('bet',b)};
@@ -2058,7 +2069,7 @@ function renderMe(){renderAuth();renderAdmSet();['#accBtn','#accAv','#phPrev'].f
  $('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';$('#pName').value=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
  $('#pStats').innerHTML=[['Solde',fmt(bal)],['Niveau',L_(xp)],['Parties jouées',stats.n],['Plus gros gain','+'+fmt(stats.best)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
- $('#sSound').setAttribute('aria-pressed',!muted);$('#sAmb').setAttribute('aria-pressed',prefs.amb!==false);$('#sVib').setAttribute('aria-pressed',prefs.vib!==false);$('#sVibRow').hidden=!('vibrate' in navigator);{const v=Math.round((prefs.vol??.8)*100),a=Math.round((prefs.avol??.5)*100);$('#sVol').value=v;$('#sVolV').textContent=v+' %';$('#sAvol').value=a;$('#sAvolV').textContent=a+' %'}$('#sCel').setAttribute('aria-pressed',prefs.cel!==false);$('#sCelSnd').setAttribute('aria-pressed',prefs.celSnd!==false);$('#sCelName').textContent=typeof WSND!=='undefined'&&WSND&&WSND.a?'🎵 Son choisi par les admins':'Jingle du casino';$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sTips').setAttribute('aria-pressed',prefs.tips!==false);$('#sDlr').value=prefs.dlr||'mix';$('#sDef').value=prefs.def;$('#sLim').value=prefs.limit;$('#sLoss').value=prefs.loss||0;{const L=lossDay();$('#sLossV').textContent=prefs.loss>0?'Aujourd\'hui : '+(L.net<0?'−'+fmt(-L.net):'+'+fmt(L.net))+' / limite −'+fmt(prefs.loss):'0 = aucune · remise à zéro à minuit'}$('#sXmas').setAttribute('aria-pressed',prefs.xmas!==false);$('#sBreak').value=prefs.brk;
+ $('#sSound').setAttribute('aria-pressed',!muted);$('#sAmb').setAttribute('aria-pressed',prefs.amb!==false);$('#sVib').setAttribute('aria-pressed',prefs.vib!==false);$('#sVoice').setAttribute('aria-pressed',prefs.voice!==false);$('#sVoiceRow').hidden=!('speechSynthesis' in window);$('#sVibRow').hidden=!('vibrate' in navigator);{const v=Math.round((prefs.vol??.8)*100),a=Math.round((prefs.avol??.5)*100);$('#sVol').value=v;$('#sVolV').textContent=v+' %';$('#sAvol').value=a;$('#sAvolV').textContent=a+' %'}$('#sCel').setAttribute('aria-pressed',prefs.cel!==false);$('#sCelSnd').setAttribute('aria-pressed',prefs.celSnd!==false);$('#sCelName').textContent=typeof WSND!=='undefined'&&WSND&&WSND.a?'🎵 Son choisi par les admins':'Jingle du casino';$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sTips').setAttribute('aria-pressed',prefs.tips!==false);$('#sDlr').value=prefs.dlr||'mix';$('#sDef').value=prefs.def;$('#sLim').value=prefs.limit;$('#sLoss').value=prefs.loss||0;{const L=lossDay();$('#sLossV').textContent=prefs.loss>0?'Aujourd\'hui : '+(L.net<0?'−'+fmt(-L.net):'+'+fmt(L.net))+' / limite −'+fmt(prefs.loss):'0 = aucune · remise à zéro à minuit'}$('#sXmas').setAttribute('aria-pressed',prefs.xmas!==false);$('#sBreak').value=prefs.brk;
  $('#cList').innerHTML=usedCodes.length?usedCodes.map(u=>`<div><span>${esc(u.c)}</span><b style="color:var(--grn)">+${fmt(u.v)}</b></div>`).join(''):'<div><span>Aucun code utilisé</span></div>'}
 $('#accBtn').onclick=()=>{renderMe();openOv('#accOv')};
 function openShop(c){renderMe();openOv('#accOv');$('#accTabs [data-t=shop]').click();if(c){const b=$('#shCat [data-c='+c+']');if(b)b.click()}}
@@ -2077,7 +2088,7 @@ $('#pSave').onclick=()=>{const n=$('#pName').value.trim();if(n.length<2)return m
 $('#pGo').onclick=()=>{if(user)return msg('#pMsg','Déconnecte-toi pour changer de joueur');const n=$('#pSwitch').value.trim();if(n.length<2)return msg('#pMsg','2 caractères minimum');if(anyBusy())return msg('#pMsg','Termine la partie en cours');if(n===pname)return msg('#pMsg','Tu joues déjà avec ce pseudo');
  saveProf();const p=profiles[n]||{bal:1000,xp:0,stats:{best:0,n:0},hist:[],color:COLS[Object.keys(profiles).length%COLS.length]};pname=n;pid=p.id||newId();bal=p.bal;xp=p.xp;stats=p.stats;hist=p.hist;pcol=p.color;pphoto=okPh(p.photo)?p.photo:'';st.set('lf_photo',pphoto);inv=Array.isArray(p.inv)?p.inv:[];eq=Object.assign({},EQ0,p.eq||{});st.set('lf_inv',inv);applyEq();
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);saveProf();renderBal();lvl();renderHist();renderMe();$('#pSwitch').value='';msg('#pMsg','Bienvenue '+n+' !',1)};
-$('#sSound').onclick=()=>{muted=!muted;st.set('lf_mute',muted);renderMe();if(!muted)actx();ambSync()};$('#sAmb').onclick=()=>{prefs.amb=prefs.amb===false;savePrefs();renderMe();actx();ambSync()};$('#sVib').onclick=()=>{prefs.vib=prefs.vib===false;savePrefs();renderMe();vib(40)};$('#sVol').oninput=e=>{prefs.vol=e.target.value/100;$('#sVolV').textContent=e.target.value+' %';if(MG)MG.gain.value=prefs.vol};$('#sVol').onchange=()=>{savePrefs();actx();sChip()};$('#sAvol').oninput=e=>{prefs.avol=e.target.value/100;$('#sAvolV').textContent=e.target.value+' %';if(AG)AG.gain.value=prefs.avol};$('#sAvol').onchange=()=>{savePrefs();actx();ambSync()};
+$('#sSound').onclick=()=>{muted=!muted;st.set('lf_mute',muted);renderMe();if(!muted)actx();ambSync()};$('#sAmb').onclick=()=>{prefs.amb=prefs.amb===false;savePrefs();renderMe();actx();ambSync()};$('#sVoice').onclick=()=>{prefs.voice=prefs.voice===false;savePrefs();renderMe();if(prefs.voice!==false)say('Faites vos jeux')};$('#sVib').onclick=()=>{prefs.vib=prefs.vib===false;savePrefs();renderMe();vib(40)};$('#sVol').oninput=e=>{prefs.vol=e.target.value/100;$('#sVolV').textContent=e.target.value+' %';if(MG)MG.gain.value=prefs.vol};$('#sVol').onchange=()=>{savePrefs();actx();sChip()};$('#sAvol').oninput=e=>{prefs.avol=e.target.value/100;$('#sAvolV').textContent=e.target.value+' %';if(AG)AG.gain.value=prefs.avol};$('#sAvol').onchange=()=>{savePrefs();actx();ambSync()};
 $('#sFast').onclick=()=>{prefs.fast=!prefs.fast;savePrefs();renderMe()};$('#sDlr').onchange=e=>{prefs.dlr=e.target.value;savePrefs();dealerImg()};$('#sTips').onclick=()=>{prefs.tips=prefs.tips===false;savePrefs();renderMe();bjR()};
 $('#sDef').onchange=e=>{prefs.def=Math.max(1,+e.target.value||10);savePrefs();$('#bet').value=prefs.def;BETG={};st.set('lf_betg',BETG)};
 $('#sLoss').onchange=e=>{prefs.loss=Math.max(0,+e.target.value||0);savePrefs();renderMe();msg('#sMsg',prefs.loss?'Limite de perte : '+fmt(prefs.loss)+' par jour':'Limite de perte retirée',1)};$('#sXmas').onclick=()=>{prefs.xmas=prefs.xmas===false;savePrefs();xmasR();renderMe()};$('#sLim').onchange=e=>{prefs.limit=Math.max(0,+e.target.value||0);savePrefs();msg('#sMsg',prefs.limit?'Limite fixée à '+fmt(prefs.limit):'Limite retirée',1)};
