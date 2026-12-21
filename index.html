@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="app/icon-32.png">
-<meta name="lf-version" content="20261221124726">
+<meta name="lf-version" content="20261221131630">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -608,6 +608,12 @@ input[type=range]{accent-color:var(--gold);height:28px}
 .rsg{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px}.rsg span{display:grid;padding:8px 10px;border-radius:10px;background:#0a1511;font-size:12px;color:var(--mut)}.rsg b{font-size:16px;color:var(--ink)}
 .bhw{margin-bottom:10px;padding:10px 12px;border-radius:14px;background:#0a1511}.bhh{display:flex;justify-content:space-between;align-items:center}.bhh span{font-weight:700;font-size:13px}.bhh small{display:block;font-weight:500;color:var(--mut);font-size:11px}.bhh b{font-size:18px}
 .bhs{display:block;width:100%;height:110px;margin-top:6px}.bhl{display:flex;justify-content:space-between;font-size:11px;color:var(--mut)}
+
+.dlcal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dlc{display:grid;justify-items:center;gap:3px;padding:10px 2px;border-radius:12px;background:#0a1511;border:1px solid #ffffff10;text-align:center}
+.dlc small{font-size:10.5px;color:var(--mut)}.dlc b{font-size:22px}.dlc span{font-weight:800;font-size:12px;color:var(--gold)}
+.dlc.got{opacity:.5}.dlc.got b{color:var(--grn)}.dlc.now{border-color:var(--gold);background:linear-gradient(180deg,#3a2a08,#1a1405);box-shadow:0 0 18px #f2c14e44;transform:translateY(-2px)}
+@media(max-width:520px){.dlcal{grid-template-columns:repeat(4,1fr)}}
 /* appareils modestes / économie de données : on coupe les effets coûteux */
 .lite *,.lite *::before,.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .lite .stage{background-image:radial-gradient(ellipse at 50% 35%,var(--f1,#16794f),var(--f2,#0e5a3a) 48%,var(--f3,#073522)),linear-gradient(180deg,#5a341c,#160b05);background-clip:padding-box,border-box;background-origin:padding-box,border-box}
@@ -676,6 +682,7 @@ input[type=range]{accent-color:var(--gold);height:28px}
    <button class="gold big" id="rlSpin">Lancer la bille <kbd>Espace</kbd></button>
    <div class="row"><button id="rlUndo">Annuler</button><button id="rlClear">Effacer</button></div>
    <div class="row"><button id="rlRep">Remiser la dernière</button><button id="rlStat" style="flex:.7">📈 Stats</button></div>
+   <div class="row"><button id="rlFav" title="Rejouer ta mise favorite">⭐ Favori</button><button id="rlFavS" style="flex:.8" title="Enregistrer les jetons posés comme mise favorite">☆ Enregistrer</button></div>
    <div class="lab hidem"><span>Clique sur une case — ou entre deux cases (cheval, carré, transversale, sixain) — pour poser ta mise</span></div>
   </div>
   <div class="act" data-g="slots">
@@ -723,7 +730,7 @@ input[type=range]{accent-color:var(--gold);height:28px}
   <div class="hero">
    <div><h1 id="hmHi">Bienvenue au Lucky Cuck</h1><p>Blackjack, roulette, poker, machine à sous… 9 jeux en jetons virtuels, seul ou à plusieurs autour des tables en direct.</p>
     <div class="hstats"><div class="hst bal"><small>Solde</small><b id="hmBal"></b></div><div class="hst"><small id="hmLvl">Niveau 1</small><b style="font-size:13px;color:var(--mut)">Progression</b><span class="lvb"><i id="hmLvb"></i></span></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Parties</small><b id="hmN">0</b></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Meilleur gain</small><b id="hmBest" style="color:var(--grn)">+0</b></div></div>
-    <div class="hcta"><button class="gold" id="hmGift">🎁 Cadeau</button><button data-gn="1">📊 Mes gains</button><button class="instB" hidden>📲 Installer l'appli</button><button class="onlB" id="onlB" hidden>🟢 <span>0</span> en ligne</button><button data-go="blackjack" id="hmCont">♠ Jouer au blackjack</button></div></div>
+    <div class="hcta"><button class="gold" id="hmGift">🎁 Cadeau</button><button data-gn="1">📊 Mes gains</button><button id="hmDl">📅 Bonus du jour</button><button class="instB" hidden>📲 Installer l'appli</button><button class="onlB" id="onlB" hidden>🟢 <span>0</span> en ligne</button><button data-go="blackjack" id="hmCont">♠ Jouer au blackjack</button></div></div>
    <div class="hjp"><small>JACKPOT PROGRESSIF</small><div class="jt">Lucky Sevens Deluxe</div><b id="hmJp">10 000</b><div class="bulbs"></div><button class="gold" data-go="slots">Tenter le jackpot</button></div>
   </div>
   <div class="lrow prow">
@@ -941,6 +948,7 @@ input[type=range]{accent-color:var(--gold);height:28px}
 <div class="ov" id="instOv" style="z-index:46"><div class="mod" role="dialog" aria-label="Installer l'appli"><div class="mh"><h3>📲 Installer Lucky Cuck</h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb" id="instB"></div></div></div>
 <div class="ov" id="helpOv" style="z-index:44"><div class="mod" role="dialog" aria-label="Règles du jeu" style="width:min(560px,96vw)"><div class="mh"><h3 id="helpT">Règles<small>Comment jouer</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb"><div class="scope htabs" id="helpTabs"></div><div class="helpb" id="helpB2"></div></div></div></div>
 <div class="ov" id="rsOv" style="z-index:44"><div class="mod" role="dialog" aria-label="Statistiques de la roulette"><div class="mh"><h3>📈 Statistiques roulette<small id="rsS"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb" id="rsB"></div></div></div>
+<div class="ov" id="dlOv" style="z-index:44"><div class="mod" role="dialog" aria-label="Bonus du jour" style="width:min(560px,96vw)"><div class="mh"><h3>📅 Bonus du jour<small id="dlTxt"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb"><div class="dlcal" id="dlCal"></div><button class="gold big" id="dlGo" style="width:100%;margin-top:12px"></button></div></div></div>
 <div class="ov" id="achOv" style="z-index:44"><div class="mod" role="dialog" aria-label="Succès"><div class="mh"><h3>🏆 Succès<small id="achOvSub"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb"><div class="achgrid" id="achGrid"></div></div></div></div>
 <div class="sharet" id="shareT" hidden role="status"><span id="shareTx"></span><button class="gold" id="shareGo">📤 Partager</button><button class="ghost" id="shareX" aria-label="Fermer">✕</button></div>
 <div class="offb" id="offB" hidden role="status">📡 Hors ligne — tes jetons seront synchronisés au retour du réseau</div>
@@ -1069,7 +1077,7 @@ let pid=(profiles[pname]&&profiles[pname].id)||newId(),pushT=0,acctDel=0;
 function saveProf(){profiles[pname]={id:pid,bal,xp,stats,hist,color:pcol,photo:pphoto,inv,eq,t:Date.now()};clearTimeout(spT);spT=setTimeout(spFlush,500);if(user){clearTimeout(pushT);pushT=setTimeout(pushNow,2000)}}
 let spT=0;function spFlush(){clearTimeout(spT);spT=0;st.set('lf_profiles',profiles)}addEventListener('pagehide',()=>spT&&spFlush());document.addEventListener('visibilitychange',()=>{if(document.hidden&&spT)spFlush()});
 let pushWarned=0;async function pushNow(){if(!user||!fb||acctDel)return;clearTimeout(pushT);const now=firebase.database.ServerValue.TIMESTAMP,u=user.uid;
- try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,p:pphoto||null,inv,eq,bal:Math.max(0,bal),xp,stats,hist,ach:ACH,ms:MS,codes:usedCodes,bt:st.get('lf_bonus',0),t:now}).catch(e=>{if(!pushWarned){pushWarned=1;toast('⚠️ Sauvegarde en ligne refusée — préviens un admin (règles Firebase à mettre à jour ?)')}throw e}),
+ try{await Promise.all([fb.db.ref('users/'+u).set({n:pname.slice(0,30),e:user.email||'',c:pcol,p:pphoto||null,inv,eq,bal:Math.max(0,bal),xp,stats,hist,ach:ACH,ms:MS,dl:DL,codes:usedCodes,bt:st.get('lf_bonus',0),t:now}).catch(e=>{if(!pushWarned){pushWarned=1;toast('⚠️ Sauvegarde en ligne refusée — préviens un admin (règles Firebase à mettre à jour ?)')}throw e}),
   (()=>{const sc={n:pname.slice(0,30),b:Math.max(0,Math.round(bal)),g:Math.max(0,Math.round(stats.best)),l:L_(xp),c:pcol,...(pphoto?{p:pphoto}:{}),...(eqv('frame')?{f:eqv('frame')}:{}),...(eqv('name')?{nc:eqv('name')}:{}),...(eqv('badge')?{bd:eqv('badge')}:{}),...(eqv('title')?{ti:eqv('title')}:{}),t:now},r=fb.db.ref('scores/'+u);return r.set({...sc,w:Math.round(gNet(stats))}).catch(()=>r.set(sc))})()])}catch(e){console.warn(e)}}
 addEventListener('pagehide',()=>{pushNow()});
 function savePrefs(){st.set('lf_prefs',prefs);document.body.classList.toggle('fast',prefs.fast)}
@@ -1097,7 +1105,7 @@ let AMB=null;function ambSync(){const want=!muted&&prefs.amb!==false&&document.v
 addEventListener('pointerdown',()=>{if(!muted){actx();ambSync()}},{passive:true});document.addEventListener('visibilitychange',()=>ac&&ambSync());
 function toast(t,k=''){const d=document.createElement('div');d.className='toast '+k;d.textContent=t;$('#toasts').append(d);setTimeout(()=>d.remove(),2800)}
 function confetti(){const c=['#f2c14e','#3ddc84','#e5484d','#fff','#2f6fd6'];for(let i=0;i<50;i++){const e=document.createElement('div');e.className='conf';e.style.left=Math.random()*100+'vw';e.style.background=c[i%5];e.style.animationDuration=1.5+Math.random()*1.5+'s';e.style.animationDelay=Math.random()*.4+'s';document.body.append(e);setTimeout(()=>e.remove(),3600)}}
-function renderBal(){$('#bal').textContent=fmt(bal);$('#maxl').textContent='Solde '+fmt(bal);if(game==='home')hmR()}
+function renderBal(){if(typeof balAnim==='function')balAnim();else $('#bal').textContent=fmt(bal);$('#maxl').textContent='Solde '+fmt(bal);if(game==='home')hmR()}
 const BAL_MAX=1e12;function setBal(d){bal=Math.min(BAL_MAX,Math.max(0,Math.round((bal+d)*100)/100));if(typeof bhAdd==='function')bhAdd();st.set('lf_bal',bal);saveProf();renderBal();const b=$('#balb');b.className='balb';void b.offsetWidth;b.classList.add(d>0?'up':'dn');checkBonus()}
 function lvl(){const L=Math.floor(Math.sqrt(xp/200))+1,a=200*(L-1)**2,b=200*L**2;$('#lvlt').textContent='Niveau '+L;$('#lvlb').style.width=((xp-a)/(b-a)*100)+'%';return L}
 function addXp(n){const before=lvl();xp+=n;st.set('lf_xp',xp);const L=lvl();if(L>before){let g=0;for(let k=before+1;k<=Math.min(L,30);k++)g+=k*50;if(g>0){toast('Niveau '+L+' ! +'+fmt(g)+' jetons','w');setBal(g)}else toast('Niveau '+L+' !','w');confetti()}}
@@ -1156,7 +1164,7 @@ function achR(){const n=ACHL.filter(a=>ACH[a[0]]).length,t=n+' / '+ACHL.length;i
  {const h=`<div class="achbar"><i style="width:${(n/ACHL.length*100).toFixed(1)}%"></i></div>`+[...rec.slice(0,3),...nxt.slice(0,Math.max(1,5-Math.min(3,rec.length)))].slice(0,5).map(a=>`<span class="achc${ACH[a[0]]?' on':''}" title="${esc(a[2]+' — '+a[3])}">${a[1]}<small>${esc(a[2])}</small></span>`).join('');if($('#achPrev')&&h!==achR.h){achR.h=h;$('#achPrev').innerHTML=h}}
  if($('#achOv').classList.contains('on'))achOpen(true)}
 function achOpen(keep){$('#achGrid').innerHTML=ACHL.map(a=>{const on=ACH[a[0]];return`<div class="achi${on?' on':''}"><i>${a[1]}</i><div><b>${esc(a[2])}</b><small>${esc(a[3])}</small></div><em>${on?'✓':'+'+fmt(a[4])}</em></div>`}).join('');if(!keep)openOv('#achOv')}
-$('#achAll').onclick=()=>achOpen();
+$('#achAll').onclick=()=>achOpen();$('#hmDl').onclick=()=>dlOpen();
 // partager un gros gain
 let shT=0,shTxt='';
 function shareOffer(g,gain,ratio){shTxt=`🎰 J'ai gagné +${fmt(gain)} jetons (×${(Math.floor(ratio*100)/100).toLocaleString('fr-FR')}) ${GN[g]?'au '+GN[g][1]:''} sur Lucky Cuck ! Viens jouer :`;$('#shareTx').textContent='Gros gain : +'+fmt(gain)+' !';const e=$('#shareT');e.hidden=false;clearTimeout(shT);shT=setTimeout(()=>e.hidden=true,8000)}
@@ -1202,14 +1210,37 @@ function bhSvg(){if(BH.length<2)return '<div class="lempty">Joue quelques partie
  return `<div class="bhh"><span>Évolution de ton solde<small>${new Date(xs[0]).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} → maintenant</small></span><b style="color:${c}">${fmt(ys[ys.length-1])}</b></div><svg class="bhs" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><defs><linearGradient id="bhg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c}" stop-opacity=".35"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></linearGradient></defs><path d="${d}L${W},${H}L0,${H}Z" fill="url(#bhg)"/><path d="${d}" fill="none" stroke="${c}" stroke-width="2.2" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><div class="bhl"><span>min ${fmt(y0)}</span><span>max ${fmt(y1)}</span></div>`}
 // erreurs : message clair une fois par session au lieu d'un site figé
 let errShown=0;addEventListener('error',e=>{if(errShown||!e.filename||!e.filename.split('?')[0].endsWith(location.pathname.split('/').pop()||'index.html'))return;errShown=1;console.warn(e.message);toast('Oups, petit bug — si un jeu bloque, recharge la page 🔄')});
+// ---------- BONUS DE CONNEXION QUOTIDIEN (7 jours) ----------
+const DLR=[300,400,500,700,900,1200,2000];var DL=st.get('lf_dl',null)||{last:'',s:0};
+const dk2t=k=>{const[y,m,d]=String(k).split('-').map(Number);return new Date(y||0,(m||1)-1,d||1).getTime()};const dayOff=o=>{const d=new Date();d.setDate(d.getDate()+o);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function dlNext(){const t=dayKey();if(DL.last===t)return null;const s=DL.last===dayOff(-1)?DL.s+1:1;return{s,i:(s-1)%7,v:DLR[(s-1)%7]}}
+function dlOpen(){const n=dlNext(),cur=n?n.i:((DL.s-1)%7+7)%7;$('#dlCal').innerHTML=DLR.map((v,i)=>{const got=n?i<n.i:i<=cur,now=n&&i===n.i;return`<div class="dlc${got?' got':''}${now?' now':''}"><small>Jour ${i+1}</small><b>${i===6?'🏆':got?'✓':'🎁'}</b><span>+${fmt(v)}</span></div>`}).join('');
+ $('#dlGo').hidden=!n;$('#dlGo').textContent=n?'Récupérer +'+fmt(n.v)+' jetons':'';$('#dlTxt').textContent=n?(n.s>1?'Série de '+n.s+' jours — reviens demain pour continuer !':'Connecte-toi chaque jour : les récompenses augmentent jusqu\'au jour 7.'):'Déjà récupéré aujourd\'hui — reviens demain pour le jour '+(DL.s%7+1)+' !';openOv('#dlOv')}
+$('#dlGo').onclick=()=>{const n=dlNext();if(!n)return;DL={last:dayKey(),s:n.s};st.set('lf_dl',DL);setBal(n.v);sWin();confetti();toast('📅 Bonus du jour '+(n.i+1)+' : +'+fmt(n.v)+' jetons','w');saveProf();pushNow();$('#dlOv').classList.remove('on');hmR()};
+function dlAuto(){if(game==='home'&&dlNext()&&!document.querySelector('.ov.on')&&st.get('lf_dlseen','')!==dayKey()){st.set('lf_dlseen',dayKey());dlOpen()}}
+setTimeout(dlAuto,2500);
+// ---------- MISE MÉMORISÉE PAR JEU ----------
+var BETG=st.get('lf_betg',{})||{};
+function betSwap(from,to){const v=parseFloat($('#bet').value);if(GN[from]&&v>0){BETG[from]=v;st.set('lf_betg',BETG)}if(GN[to]&&BETG[to]>0)$('#bet').value=BETG[to]}
+// ---------- SOLDE ANIMÉ ----------
+let balShown=null,balRaf=0;function balAnim(){const el=$('#bal');cancelAnimationFrame(balRaf);if(balShown===null||bal<=balShown||bal-balShown<1||matchMedia('(prefers-reduced-motion:reduce)').matches){balShown=bal;el.textContent=fmt(bal);return}
+ const from=balShown,to=bal,t0=performance.now(),D=Math.min(900,280+Math.log10(to-from+1)*130),f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**3;balShown=from+(to-from)*e;if(k<1){el.textContent=fmt(Math.round(balShown));balRaf=requestAnimationFrame(f)}else{balShown=to;el.textContent=fmt(to)}};balRaf=requestAnimationFrame(f)}
+// ---------- MISES FAVORITES À LA ROULETTE ----------
+$('#rlFavS').onclick=()=>{if(!rTotal())return toast('Pose d\'abord tes jetons, puis enregistre-les en favori');st.set('lf_rlfav',{...RL.bets});toast('⭐ Mise favorite enregistrée ('+fmt(rTotal())+' jetons)','w');rFavR()};
+$('#rlFav').onclick=()=>{const f=st.get('lf_rlfav',null);if(!f||RL.spin)return;const t=Object.values(f).reduce((a,b)=>a+b,0);if(t>bal)return bad('Solde insuffisant');RL.bets={...f};RL.stack=Object.entries(RL.bets);rChips();sChip()};
+function rFavR(){const f=st.get('lf_rlfav',null);$('#rlFav').disabled=RL.spin||!f;$('#rlFav').title=f?'Rejouer ta mise favorite ('+fmt(Object.values(f).reduce((a,b)=>a+b,0))+' jetons)':'Aucune mise favorite'}
 function renderHist(){$('#hist').innerHTML='<div class="lab" style="background:none;padding:0"><span>Dernières parties</span></div>'+hist.map(h=>`<div><span>${h[0]}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join('');$('#stat').textContent=`· ${stats.n} parties · meilleur gain +${fmt(stats.best)}`}
 function settle(name,stake,pay,quiet){if(pay>0)setBal(pay);log(name,stake,pay);if(quiet&&pay<stake*4)return;if(pay>stake){if(!celebrate(pay-stake))sWin();toast('+'+fmt(pay-stake)+' jetons','w');if(pay>=stake*5)confetti()}else if(pay<stake)sLose()}
 function getBet(){const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0)){bad('Mise invalide');return 0}if(prefs.limit>0&&b>prefs.limit){bad('Limite de mise : '+fmt(prefs.limit)+' (Paramètres)');return 0}if(b>bal){bad(bal<1?'Solde vide — récupère ton cadeau 🎁 (1 000 jetons toutes les heures)':'Solde insuffisant');return 0}return b}
 function bad(t){toast(t);const e=$('#bet');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
 let mtBetOpen=false;function lockBet(){const l=Object.values(busy).some(Boolean)&&!mtBetOpen;['#bet','#half','#dbl','#max'].forEach(s=>$(s).disabled=l);document.querySelectorAll('.chips button').forEach(b=>b.disabled=l)}
 $('#half').onclick=()=>$('#bet').value=Math.max(1,Math.floor(+$('#bet').value/2*100)/100);
-$('#dbl').onclick=()=>$('#bet').value=Math.min(bal,(+$('#bet').value||0)*2)||1;
-$('#max').onclick=()=>$('#bet').value=Math.floor(bal*100)/100;
+// nombre de mains/mises jouées en même temps : « Max » et « ×2 » répartissent le solde entre elles
+function betMul(){try{if(typeof mtOn==='function'&&mtOn())return 1;if(game==='blackjack')return Math.max(1,BJ.nh||1);if(game==='crash')return Math.max(1,CR.nb||1)}catch(e){}return 1}
+function betFit(){const v=+$('#bet').value||0,n=betMul();if(n>1&&v*n>bal&&bal>0){const m=betCap();$('#bet').value=m;toast('Mise ajustée à '+fmt(m)+' par '+(game==='crash'?'mise':'main')+' pour '+n+(game==='crash'?' mises':' mains'))}}
+function betCap(){const n=betMul();let m=Math.floor(bal/n*100)/100;if(prefs.limit>0)m=Math.min(m,prefs.limit);return Math.max(0,m)}
+$('#dbl').onclick=()=>$('#bet').value=Math.min(betCap(),(+$('#bet').value||0)*2)||1;
+$('#max').onclick=()=>{const n=betMul(),m=betCap();$('#bet').value=m;if(n>1)toast('Max : '+fmt(m)+' × '+n+(game==='crash'?' mises':' mains')+' = '+fmt(r2(m*n)))};
 let lastChip=0;document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v,now=Date.now();$('#bet').value=now-lastChip<1500?(+$('#bet').value||0)+v:v;lastChip=now;sChip()});
 // bonus : 1000 jetons toutes les heures
 const BONUS_MS=3600e3,BONUS_V=1000;
@@ -1220,7 +1251,7 @@ $('#bonus').onclick=()=>{if(!bonusReady())return toast('Prochain cadeau dans '+M
 setInterval(checkBonus,15000);
 
 // navigation
-function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}game=g;presGame();dealerImg();if(GN[g])st.set('lf_last',g);document.body.classList.toggle('home',g==='home');if(g==='home')hmR();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&requestAnimationFrame(()=>nb.scrollIntoView({block:'nearest',inline:'center'}));if(typeof mtView==='function')mtView()}
+function show(g){if(busy[game]&&g!==game){toast('Termine la partie en cours');return}if(g!==game)try{betSwap(game,g)}catch(e){}game=g;presGame();dealerImg();if(GN[g])st.set('lf_last',g);document.body.classList.toggle('home',g==='home');if(g==='home')hmR();document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.g===g));document.querySelectorAll('.act').forEach(a=>a.classList.toggle('on',a.dataset.g===g));document.querySelectorAll('.game').forEach(a=>a.classList.toggle('on',a.id==='g-'+g));if(location.hash!=='#'+g)history.replaceState(null,'','#'+g);if(g==='crash')crDraw();if(g==='roulette')rDraw();if(g==='plinko')plSize();const nb=document.querySelector(`nav [data-g=${g}]`);nb&&requestAnimationFrame(()=>nb.scrollIntoView({block:'nearest',inline:'center'}));if(typeof mtView==='function')mtView()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.g));
 // cards
 const SU=['♠','♥','♦','♣'],RK=['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
@@ -1284,7 +1315,7 @@ function bjSettle(){const dv=bv(BJ.dl),dbj=BJ.dl.length===2&&dv===21;let pay=0,s
  BJ.ph='bet';busy.blackjack=false;lockBet();bjR();settle('Blackjack',stake,pay);
  if(BJ.shoe.length<=BJ.cut){BJ.ph='shuffle';bjR();setTimeout(()=>{toast('🟨 Carte de coupe ! Le croupier mélange le sabot…');dTalk();$('#bjShoe').classList.add('shuf');
   setTimeout(()=>{bjShuffle();BJ.dl=[];BJ.hands=[];BJ.ph='bet';$('#bjShoe').classList.remove('shuf');bjR()},1700)},900*sp())}}
-$('#bjDeal').onclick=bjDeal;$('#bjNh').onclick=e=>{const b=e.target.closest('button');if(!b||BJ.ph!=='bet')return;BJ.nh=+b.dataset.n;st.set('lf_bjnh',BJ.nh);BJ.dl=[];BJ.hands=[];bjR()};function bjTotR(){const v=parseFloat($('#bet').value)||0;$('#bjTot').textContent=BJ.nh>1?'Total '+fmt(v*BJ.nh):''}
+$('#bjDeal').onclick=bjDeal;$('#bjNh').onclick=e=>{const b=e.target.closest('button');if(!b||BJ.ph!=='bet')return;BJ.nh=+b.dataset.n;st.set('lf_bjnh',BJ.nh);BJ.dl=[];BJ.hands=[];betFit();bjR()};function bjTotR(){const v=parseFloat($('#bet').value)||0;$('#bjTot').textContent=BJ.nh>1?'Total '+fmt(v*BJ.nh):''}
 $('#bet').addEventListener('input',bjTotR);document.addEventListener('click',()=>setTimeout(bjTotR,0));$('#bjHit').onclick=bjHit;$('#bjStand').onclick=bjStand;$('#bjDouble').onclick=bjDouble;$('#bjSplit').onclick=bjSplit;
 // ---------- CRASH ----------
 const CR={nb:st.get('lf_crnb',1)===2?2:1,b:[],ph:'idle',h:st.get('lf_ch',[]),t:0,m:1};
@@ -1334,7 +1365,7 @@ function crBoom(){CR.ph='boom';sBoom();{const W=cc.clientWidth,H=cc.clientHeight
  $('#cm').innerHTML=`<b>Crash ×${CR.at.toFixed(2)}</b><small>${outs.length===CR.b.length?'Bien joué, tu étais sorti à temps':outs.length?'Une mise sauvée à ×'+outs[0].cash.toFixed(2):'Perdu — sors plus tôt la prochaine fois'}</small>`;
  CR.b.forEach(x=>{if(!x.out)log('Crash',x.bet,0)});CR.h.unshift(CR.at);CR.h=CR.h.slice(0,20);st.set('lf_ch',CR.h);crHist();crDraw();crBtn();busy.crash=false;lockBet();setTimeout(()=>{CR.ph='idle';crBtn()},1200)}
 $('#crBtn').onclick=()=>CR.ph==='run'?crCash(0,CR.m):crGo();$('#crBtn2').onclick=()=>crCash(1,CR.m);
-$('#crNb').onclick=e=>{const b=e.target.closest('button');if(!b||CR.ph!=='idle')return;CR.nb=+b.dataset.n;st.set('lf_crnb',CR.nb);crBtn()};document.addEventListener('click',()=>setTimeout(()=>{if(game==='crash')crBtn()},0));crBtn();
+$('#crNb').onclick=e=>{const b=e.target.closest('button');if(!b||CR.ph!=='idle')return;CR.nb=+b.dataset.n;st.set('lf_crnb',CR.nb);betFit();crBtn()};document.addEventListener('click',()=>setTimeout(()=>{if(game==='crash')crBtn()},0));crBtn();
 const crRO=new ResizeObserver(crSize);crRO.observe(cc);
 // ---------- MINES ----------
 const MN={ph:'idle',n:3,mines:new Set(),open:new Set()};
@@ -1471,7 +1502,7 @@ function rBoard(){let h=`<div class="rc g" data-k="n0" style="grid-row:1/4">0</d
  $('#rBoard').innerHTML=h;rChips()}
 const rTotal=()=>Object.values(RL.bets).reduce((a,b)=>a+b,0);
 function rChips(){document.querySelectorAll('#rBoard .rc').forEach(c=>{const v=RL.bets[c.dataset.k];c.querySelector(':scope>i')?.remove();if(v){const i=document.createElement('i');i.textContent=v>=1000?Math.round(v/100)/10+'k':fmt(v);c.append(i)}});
- $('#rTot').textContent='Mise totale : '+fmt(rTotal());$('#rlSpin').disabled=RL.spin||!rTotal();$('#rlUndo').disabled=RL.spin||!RL.stack.length;$('#rlClear').disabled=RL.spin||!RL.stack.length;$('#rlRep').disabled=RL.spin||!RL.last}
+ $('#rTot').textContent='Mise totale : '+fmt(rTotal());$('#rlSpin').disabled=RL.spin||!rTotal();$('#rlUndo').disabled=RL.spin||!RL.stack.length;$('#rlClear').disabled=RL.spin||!RL.stack.length;$('#rlRep').disabled=RL.spin||!RL.last;if(typeof rFavR==='function')rFavR()}
 $('#rBoard').onclick=e=>{const c=e.target.closest('.rc');if(c&&typeof mtOn==='function'&&mtOn()&&mtG()==='roulette')return rlmClick(c.dataset.k);if(!c||RL.spin)return;const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0))return bad('Mise invalide');
  if(prefs.limit>0&&rTotal()+b>prefs.limit)return bad('Limite de mise : '+fmt(prefs.limit));if(rTotal()+b>bal)return bad('Solde insuffisant');
  const k=c.dataset.k;RL.bets[k]=Math.round(((RL.bets[k]||0)+b)*100)/100;RL.stack.push([k,b]);sChip();document.querySelectorAll('.rc.hit').forEach(x=>x.classList.remove('hit'));rChips()};
@@ -2056,7 +2087,7 @@ $('#lGoogle').onclick=async()=>{if(!fb)return;if(anyBusy())return msg('#lMsg','T
 $('#lForgot').onclick=async()=>{const m=$('#lMail').value.trim();if(!m)return msg('#lMsg','Écris ton adresse e-mail au-dessus');try{await fb.auth.sendPasswordResetEmail(m);msg('#lMsg','E-mail de réinitialisation envoyé à '+m,1)}catch(x){aerr(x)}};
 $('#lGuest').onclick=()=>{st.set('lf_guestok',true);$('#logOv').classList.remove('on')};
 function applyState(d){st.set('lf_bonus',Math.max(st.get('lf_bonus',0),Number(d.bt)||0));pname=String(d.n||'Joueur').slice(0,30);if(pname.length<1)pname='Joueur';pcol=/^#[0-9a-f]{6}$/i.test(d.c)?d.c:pcol;pphoto=okPh(d.p)?d.p:'';st.set('lf_photo',pphoto);bal=typeof d.bal==='number'?d.bal:1000;xp=Number(d.xp)||0;
- stats=Object.assign({best:0,n:0},d.stats||{});if(d.ach&&typeof d.ach==='object'){ACH=Object.assign({},d.ach,ACH);st.set('lf_ach',ACH)}if(d.ms&&typeof d.ms==='object'&&d.ms.d===dayKey()&&(!MS||MS.d!==d.ms.d||(d.ms.c||[]).filter(Boolean).length>=(MS.c||[]).filter(Boolean).length)){MS=d.ms;st.set('lf_ms',MS)}hist=Array.isArray(d.hist)?d.hist:[];inv=Array.isArray(d.inv)?d.inv.filter(x=>SHI[x]&&!x.startsWith('p_')):[];eq=Object.assign({},EQ0,d.eq||{});st.set('lf_inv',inv);applyEq();
+ stats=Object.assign({best:0,n:0},d.stats||{});if(d.dl&&typeof d.dl==='object'&&typeof d.dl.last==='string'&&(!DL.last||dk2t(d.dl.last)>=dk2t(DL.last))){DL={last:d.dl.last,s:+d.dl.s||0};st.set('lf_dl',DL)}if(d.ach&&typeof d.ach==='object'){ACH=Object.assign({},d.ach,ACH);st.set('lf_ach',ACH)}if(d.ms&&typeof d.ms==='object'&&d.ms.d===dayKey()&&(!MS||MS.d!==d.ms.d||(d.ms.c||[]).filter(Boolean).length>=(MS.c||[]).filter(Boolean).length)){MS=d.ms;st.set('lf_ms',MS)}hist=Array.isArray(d.hist)?d.hist:[];inv=Array.isArray(d.inv)?d.inv.filter(x=>SHI[x]&&!x.startsWith('p_')):[];eq=Object.assign({},EQ0,d.eq||{});st.set('lf_inv',inv);applyEq();
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);renderBal();lvl();renderHist();renderMe();checkBonus()}
 function restoreGuest(){const g=st.get('lf_guest',null);if(g)applyState(g);st.set('lf_guest',null);st.set('lf_uid',null)}
 async function onUser(u){const first=firstAuth;firstAuth=false;
@@ -2384,7 +2415,7 @@ function hmR(){if(!$('#lobby'))return;const L=lvl(),a=200*(L-1)**2,b2=200*L**2;
  $('#hmBal').innerHTML='<span class="chipi"></span>'+fmt(bal);$('#hmLvl').textContent='Niveau '+L;$('#hmLvb').style.width=Math.max(0,Math.min(100,(xp-a)/(b2-a)*100))+'%';
  $('#hmN').textContent=fmt(stats.n||0);$('#hmBest').textContent='+'+fmt(stats.best||0);
  const l=bonusLeft();$('#hmGift').disabled=l>0;$('#hmGift').textContent=l>0?'🎁 Cadeau dans '+Math.ceil(l/60000)+' min':'🎁 Récupérer '+fmt(BONUS_V)+' jetons';
- $('#hmJp').textContent=fmt(Math.floor(SL.jp));{const lg=st.get('lf_last','');if(GN[lg]){$('#hmCont').dataset.go=lg;$('#hmCont').textContent='▶ Reprendre : '+GN[lg][1]}}$('#hmSess').textContent=SESS.n?'Cette session : '+SESS.n+' partie'+(SESS.n>1?'s':'')+' · '+(SESS.net>=0?'+':'')+fmt(SESS.net):'';msR();achR();
+ $('#hmJp').textContent=fmt(Math.floor(SL.jp));{const lg=st.get('lf_last','');if(GN[lg]){$('#hmCont').dataset.go=lg;$('#hmCont').textContent='▶ Reprendre : '+GN[lg][1]}}{const n=dlNext();$('#hmDl').classList.toggle('gold',!!n);$('#hmDl').textContent=n?'📅 Bonus du jour : +'+fmt(n.v):'📅 Bonus du jour ✓'}$('#hmSess').textContent=SESS.n?'Cette session : '+SESS.n+' partie'+(SESS.n>1?'s':'')+' · '+(SESS.net>=0?'+':'')+fmt(SESS.net):'';msR();achR();
  $('#hmHist').innerHTML=hist.length?hist.map(h=>`<div><span>${esc(h[0])}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join(''):'<div class="lempty" style="background:none">Aucune partie pour l\'instant — choisis un jeu !</div>';hmTables()}
 $('#lobby').onclick=e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}const t=e.target.closest('[data-tb]');if(t){const T=TBL[t.dataset.tb];show(T.g);if(game===T.g)mtPick(t.dataset.tb)}};
 $('#hmGift').onclick=()=>{$('#bonus').click();hmR()};
