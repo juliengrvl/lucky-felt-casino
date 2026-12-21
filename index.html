@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="app/icon-32.png">
-<meta name="lf-version" content="20261221131630">
+<meta name="lf-version" content="20261221132727">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -614,6 +614,14 @@ input[type=range]{accent-color:var(--gold);height:28px}
 .dlc small{font-size:10.5px;color:var(--mut)}.dlc b{font-size:22px}.dlc span{font-weight:800;font-size:12px;color:var(--gold)}
 .dlc.got{opacity:.5}.dlc.got b{color:var(--grn)}.dlc.now{border-color:var(--gold);background:linear-gradient(180deg,#3a2a08,#1a1405);box-shadow:0 0 18px #f2c14e44;transform:translateY(-2px)}
 @media(max-width:520px){.dlcal{grid-template-columns:repeat(4,1fr)}}
+
+.lobby{position:relative}.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}.lobby .lbwrap{position:relative;z-index:1}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;box-shadow:0 0 6px #fff9;animation:snowf linear infinite,snows ease-in-out infinite alternate;will-change:transform}
+@keyframes snowf{to{transform:translateY(110vh)}}@keyframes snows{to{translate:28px 0}}
+.xmas #hmHi::after{content:' 🎄';}
+.xmas .hero{background-image:radial-gradient(circle at 8% 0,#ff4d4d22,#0000 30%),radial-gradient(circle at 92% 0,#3ddc8422,#0000 30%)}
+.wel{width:min(420px,94vw);text-align:center}.wel h3{margin:6px 0;font:800 22px Cinzel,serif;color:var(--gold)}.wel p{margin:0 0 12px;line-height:1.5;color:#e9efe9}
+.welI{font-size:56px;line-height:1;margin-top:6px}.weld{display:flex;justify-content:center;gap:6px;margin:4px 0 14px}.weld i{width:8px;height:8px;border-radius:50%;background:#ffffff33}.weld i.on{background:var(--gold);width:22px;border-radius:9px}
 /* appareils modestes / économie de données : on coupe les effets coûteux */
 .lite *,.lite *::before,.lite *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .lite .stage{background-image:radial-gradient(ellipse at 50% 35%,var(--f1,#16794f),var(--f2,#0e5a3a) 48%,var(--f3,#073522)),linear-gradient(180deg,#5a341c,#160b05);background-clip:padding-box,border-box;background-origin:padding-box,border-box}
@@ -726,7 +734,7 @@ input[type=range]{accent-color:var(--gold);height:28px}
   <div class="hist" id="hist"></div>
   <button class="ghost helpB" id="helpB">❔ Règles et astuces</button>
  </aside>
- <section class="lobby" id="lobby"><div class="lbwrap">
+ <section class="lobby" id="lobby"><div class="snow" id="snow" aria-hidden="true"></div><div class="lbwrap">
   <div class="hero">
    <div><h1 id="hmHi">Bienvenue au Lucky Cuck</h1><p>Blackjack, roulette, poker, machine à sous… 9 jeux en jetons virtuels, seul ou à plusieurs autour des tables en direct.</p>
     <div class="hstats"><div class="hst bal"><small>Solde</small><b id="hmBal"></b></div><div class="hst"><small id="hmLvl">Niveau 1</small><b style="font-size:13px;color:var(--mut)">Progression</b><span class="lvb"><i id="hmLvb"></i></span></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Parties</small><b id="hmN">0</b></div><div class="hst clk" data-gn="1" title="Voir mes gains par jeu"><small>Meilleur gain</small><b id="hmBest" style="color:var(--grn)">+0</b></div></div>
@@ -837,6 +845,8 @@ input[type=range]{accent-color:var(--gold);height:28px}
    <div class="set"><span>Mise par défaut<small>Au chargement du site</small></span><input id="sDef" type="number" min="1" aria-label="Mise par défaut"></div>
    <div class="sec">Jeu responsable</div>
    <div class="set"><span>Limite de mise<small>Par partie, 0 = aucune</small></span><input id="sLim" type="number" min="0" aria-label="Limite de mise"></div>
+   <div class="set"><span>Limite de perte par jour<small id="sLossV">0 = aucune · remise à zéro à minuit</small></span><input id="sLoss" type="number" min="0" aria-label="Limite de perte par jour"></div>
+   <div class="set" id="sXmasRow" hidden><span>Ambiance de Noël<small>Neige et décorations pendant les fêtes</small></span><button class="sw" id="sXmas" aria-label="Ambiance de Noël"></button></div>
    <div class="set"><span>Rappel de pause<small>Message après un temps de jeu</small></span><select id="sBreak" aria-label="Rappel de pause"><option value="0">Jamais</option><option value="15">15 min</option><option value="30">30 min</option><option value="60">1 h</option></select></div>
    <div class="sec">Aide</div>
    <div class="set"><span>Contacter un admin<small>Un problème ? Écris-nous, on te répond ici</small></span><button class="gold" id="supOpen">💬 Écrire<span id="supDot"></span></button></div>
@@ -949,6 +959,7 @@ input[type=range]{accent-color:var(--gold);height:28px}
 <div class="ov" id="helpOv" style="z-index:44"><div class="mod" role="dialog" aria-label="Règles du jeu" style="width:min(560px,96vw)"><div class="mh"><h3 id="helpT">Règles<small>Comment jouer</small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb"><div class="scope htabs" id="helpTabs"></div><div class="helpb" id="helpB2"></div></div></div></div>
 <div class="ov" id="rsOv" style="z-index:44"><div class="mod" role="dialog" aria-label="Statistiques de la roulette"><div class="mh"><h3>📈 Statistiques roulette<small id="rsS"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb" id="rsB"></div></div></div>
 <div class="ov" id="dlOv" style="z-index:44"><div class="mod" role="dialog" aria-label="Bonus du jour" style="width:min(560px,96vw)"><div class="mh"><h3>📅 Bonus du jour<small id="dlTxt"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb"><div class="dlcal" id="dlCal"></div><button class="gold big" id="dlGo" style="width:100%;margin-top:12px"></button></div></div></div>
+<div class="ov" id="welOv" style="z-index:48"><div class="mod wel" role="dialog" aria-label="Bienvenue"><div class="mb"><div id="welB"></div><div class="row"><button class="ghost" id="welS" style="flex:.6">Passer</button><button class="gold" id="welN">Suivant</button></div></div></div></div>
 <div class="ov" id="achOv" style="z-index:44"><div class="mod" role="dialog" aria-label="Succès"><div class="mh"><h3>🏆 Succès<small id="achOvSub"></small></h3><button class="ghost" data-close aria-label="Fermer">✕</button></div><div class="mb"><div class="achgrid" id="achGrid"></div></div></div></div>
 <div class="sharet" id="shareT" hidden role="status"><span id="shareTx"></span><button class="gold" id="shareGo">📤 Partager</button><button class="ghost" id="shareX" aria-label="Fermer">✕</button></div>
 <div class="offb" id="offB" hidden role="status">📡 Hors ligne — tes jetons seront synchronisés au retour du réseau</div>
@@ -1126,7 +1137,7 @@ function msGen(day){let h=7;for(const c of day)h=(h*31+c.charCodeAt(0))>>>0;cons
 function msCur(){const d=dayKey();if(!MS||MS.d!==d||!Array.isArray(MS.p)){MS={d,p:[0,0,0],c:[0,0,0],gs:[]};st.set('lf_ms',MS)}if(!Array.isArray(MS.gs))MS.gs=[];if(!Array.isArray(MS.c))MS.c=[0,0,0];return msGen(d)}
 function msTxt(m){const g=m.k.split(':')[1],G=g&&GN[g]?GN[g][1]:'';return{play:`Joue ${m.n} parties`,win:`Gagne ${m.n} parties`,stake:`Mise ${fmt(m.n)} jetons au total`,games:`Joue à ${m.n} jeux différents`,mult:`Gagne ×${m.n} ou plus en un seul coup`,streak:`Enchaîne ${m.n} victoires d'affilée`}[m.k]||(m.k.startsWith('gw:')?`Gagne ${m.n} parties de ${G}`:`Joue ${m.n} parties de ${G}`)}
 function prog(name,stake,pay){if(!(stake>0))return;const g=gKey(name),gain=r2(pay-stake),ratio=pay/stake,win=pay>stake;
- SESS.n++;SESS.net=r2(SESS.net+gain);
+ SESS.n++;SESS.net=r2(SESS.net+gain);lossAdd(gain);
  if(win){STRK++;if([3,5,10,15,20].includes(STRK))toast('🔥 '+STRK+' victoires d\'affilée !','w')}else if(pay<stake)STRK=0;st.set('lf_strk',STRK);
  if(win)vib(ratio>=5?[40,60,40,60,80]:35);
  // missions
@@ -1221,7 +1232,7 @@ function dlAuto(){if(game==='home'&&dlNext()&&!document.querySelector('.ov.on')&
 setTimeout(dlAuto,2500);
 // ---------- MISE MÉMORISÉE PAR JEU ----------
 var BETG=st.get('lf_betg',{})||{};
-function betSwap(from,to){const v=parseFloat($('#bet').value);if(GN[from]&&v>0){BETG[from]=v;st.set('lf_betg',BETG)}if(GN[to]&&BETG[to]>0)$('#bet').value=BETG[to]}
+let betBoot=1;['pointerdown','keydown'].forEach(t=>addEventListener(t,()=>betBoot=0,{once:true,capture:true}));function betSwap(from,to){if(betBoot)return;const v=parseFloat($('#bet').value);if(GN[from]&&v>0){BETG[from]=v;st.set('lf_betg',BETG)}if(GN[to]&&BETG[to]>0)$('#bet').value=BETG[to]}
 // ---------- SOLDE ANIMÉ ----------
 let balShown=null,balRaf=0;function balAnim(){const el=$('#bal');cancelAnimationFrame(balRaf);if(balShown===null||bal<=balShown||bal-balShown<1||matchMedia('(prefers-reduced-motion:reduce)').matches){balShown=bal;el.textContent=fmt(bal);return}
  const from=balShown,to=bal,t0=performance.now(),D=Math.min(900,280+Math.log10(to-from+1)*130),f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**3;balShown=from+(to-from)*e;if(k<1){el.textContent=fmt(Math.round(balShown));balRaf=requestAnimationFrame(f)}else{balShown=to;el.textContent=fmt(to)}};balRaf=requestAnimationFrame(f)}
@@ -1229,9 +1240,24 @@ let balShown=null,balRaf=0;function balAnim(){const el=$('#bal');cancelAnimation
 $('#rlFavS').onclick=()=>{if(!rTotal())return toast('Pose d\'abord tes jetons, puis enregistre-les en favori');st.set('lf_rlfav',{...RL.bets});toast('⭐ Mise favorite enregistrée ('+fmt(rTotal())+' jetons)','w');rFavR()};
 $('#rlFav').onclick=()=>{const f=st.get('lf_rlfav',null);if(!f||RL.spin)return;const t=Object.values(f).reduce((a,b)=>a+b,0);if(t>bal)return bad('Solde insuffisant');RL.bets={...f};RL.stack=Object.entries(RL.bets);rChips();sChip()};
 function rFavR(){const f=st.get('lf_rlfav',null);$('#rlFav').disabled=RL.spin||!f;$('#rlFav').title=f?'Rejouer ta mise favorite ('+fmt(Object.values(f).reduce((a,b)=>a+b,0))+' jetons)':'Aucune mise favorite'}
+// ---------- LIMITE DE PERTE PAR JOUR ----------
+function lossDay(){const d=dayKey();let L=st.get('lf_loss',null);if(!L||L.d!==d){L={d,net:0};st.set('lf_loss',L)}return L}
+function lossAdd(x){const L=lossDay();L.net=r2(L.net+x);st.set('lf_loss',L)}
+function lossStop(){if(prefs.loss>0&&-lossDay().net>=prefs.loss){bad('Limite de perte du jour atteinte ('+fmt(prefs.loss)+') — reviens demain 🌙');return true}return false}
+// ---------- NOËL (du 15 décembre au 3 janvier) ----------
+function xmasOn(){const d=new Date(),m=d.getMonth(),j=d.getDate();return prefs.xmas!==false&&((m===11&&j>=15)||(m===0&&j<=3))}
+function xmasR(){const on=xmasOn();document.documentElement.classList.toggle('xmas',on);const sn=$('#snow');if(on&&!sn.childElementCount&&!document.documentElement.classList.contains('lite')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let h='';for(let i=0;i<18;i++){const sz=3+Math.random()*5;h+=`<i style="left:${(Math.random()*100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;animation-duration:${(7+Math.random()*8).toFixed(1)}s,${(2.5+Math.random()*2).toFixed(1)}s;animation-delay:-${(Math.random()*12).toFixed(1)}s,-${(Math.random()*3).toFixed(1)}s;opacity:${(.45+Math.random()*.5).toFixed(2)}"></i>`}sn.innerHTML=h}if(!on)sn.innerHTML='';$('#sXmasRow').hidden=!(()=>{const d=new Date(),m=d.getMonth(),j=d.getDate();return(m===11&&j>=15)||(m===0&&j<=3)})()}
+// ---------- GUIDE DE BIENVENUE ----------
+const WEL=[['🎰','Bienvenue au Lucky Cuck !','9 jeux de casino en <b>jetons virtuels</b> : blackjack, roulette, poker, machine à sous, crash, mines, plinko, dés et hi-lo. Aucun argent réel ne se gagne ni ne se perd ici.'],
+ ['🎁','Des jetons gratuits','Récupère <b>1 000 jetons toutes les heures</b> avec le cadeau 🎁, un <b>bonus chaque jour</b> qui grimpe jusqu\'au jour 7, et des récompenses avec les <b>missions du jour</b> et les <b>succès</b>.'],
+ ['❔','Besoin d\'aide ?','Chaque jeu a ses règles dans « ❔ Règles et astuces ». Choisis ta mise avec les jetons, puis lance la partie. Tu peux jouer seul ou à plusieurs sur les tables en direct.']];
+let welI=0;function welR(){const w=WEL[welI];$('#welB').innerHTML=`<div class="welI">${w[0]}</div><h3>${w[1]}</h3><p>${w[2]}</p><div class="weld">${WEL.map((_,i)=>`<i class="${i===welI?'on':''}"></i>`).join('')}</div>`;$('#welN').textContent=welI<WEL.length-1?'Suivant':'C\'est parti !'}
+$('#welN').onclick=()=>{if(welI<WEL.length-1){welI++;welR()}else{$('#welOv').classList.remove('on');st.set('lf_welcome',1);setTimeout(()=>{try{dlAuto()}catch(e){}},400)}};
+$('#welS').onclick=()=>{$('#welOv').classList.remove('on');st.set('lf_welcome',1);setTimeout(()=>{try{dlAuto()}catch(e){}},400)};
+setTimeout(()=>{if(game==='home'&&!st.get('lf_welcome',0)&&!(stats.n>0)&&!document.querySelector('.ov.on')){welI=0;welR();openOv('#welOv')}else if(!st.get('lf_welcome',0))st.set('lf_welcome',1)},1200);
 function renderHist(){$('#hist').innerHTML='<div class="lab" style="background:none;padding:0"><span>Dernières parties</span></div>'+hist.map(h=>`<div><span>${h[0]}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join('');$('#stat').textContent=`· ${stats.n} parties · meilleur gain +${fmt(stats.best)}`}
 function settle(name,stake,pay,quiet){if(pay>0)setBal(pay);log(name,stake,pay);if(quiet&&pay<stake*4)return;if(pay>stake){if(!celebrate(pay-stake))sWin();toast('+'+fmt(pay-stake)+' jetons','w');if(pay>=stake*5)confetti()}else if(pay<stake)sLose()}
-function getBet(){const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0)){bad('Mise invalide');return 0}if(prefs.limit>0&&b>prefs.limit){bad('Limite de mise : '+fmt(prefs.limit)+' (Paramètres)');return 0}if(b>bal){bad(bal<1?'Solde vide — récupère ton cadeau 🎁 (1 000 jetons toutes les heures)':'Solde insuffisant');return 0}return b}
+function getBet(){const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0)){bad('Mise invalide');return 0}if(prefs.limit>0&&b>prefs.limit){bad('Limite de mise : '+fmt(prefs.limit)+' (Paramètres)');return 0}if(lossStop())return 0;if(b>bal){bad(bal<1?'Solde vide — récupère ton cadeau 🎁 (1 000 jetons toutes les heures)':'Solde insuffisant');return 0}return b}
 function bad(t){toast(t);const e=$('#bet');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
 let mtBetOpen=false;function lockBet(){const l=Object.values(busy).some(Boolean)&&!mtBetOpen;['#bet','#half','#dbl','#max'].forEach(s=>$(s).disabled=l);document.querySelectorAll('.chips button').forEach(b=>b.disabled=l)}
 $('#half').onclick=()=>$('#bet').value=Math.max(1,Math.floor(+$('#bet').value/2*100)/100);
@@ -1542,7 +1568,7 @@ function rDraw(){if(!RWC.bg)rwBuild();const R=250;rx.clearRect(0,0,500,500);rx.d
  if(RL.ball){rx.beginPath();rx.ellipse(2,-154,9,6,0,0,7);rx.fillStyle='#0007';rx.fill();const bg=rx.createRadialGradient(-3,-160,1,0,-157,9);bg.addColorStop(0,'#fff');bg.addColorStop(.6,'#e9e9e6');bg.addColorStop(1,'#8d8f92');rx.beginPath();rx.arc(0,-157,8.5,0,7);rx.fillStyle=bg;rx.fill()}rx.restore()}
 document.fonts&&document.fonts.ready.then(()=>{RWC.bg=0;if(game==='roulette')try{rDraw()}catch(e){}});
 function rHist(){$('#rHist').innerHTML=RL.hist.slice(0,10).map(n=>`<span style="background:${n===0?'#108a4b':RED.has(n)?'#b3171d':'#1b1b1b'}">${n}</span>`).join('')}
-function rlSpin(){if(RL.spin)return;const t=rTotal();if(!t)return bad('Pose d\'abord une mise sur le tapis');if(t>bal)return bad('Solde insuffisant');
+function rlSpin(){if(RL.spin)return;const t=rTotal();if(!t)return bad('Pose d\'abord une mise sur le tapis');if(t>bal)return bad('Solde insuffisant');if(lossStop())return;
  setBal(-t);addXp(t);RL.spin=true;busy.roulette=true;lockBet();rChips();const res=Math.random()*37|0,num=RO[res],n=37,a=2*Math.PI/n,from=RL.rot,to=2*Math.PI*(Math.ceil(from/(2*Math.PI))+5)-res*a,t0=performance.now(),D=5000*sp();
  RL.ball=true;dhRoll($('#rc'));sRoll(D/1000);$('#rRes').className='rres';$('#rRes').textContent='…';$('#rMsg').textContent='Rien ne va plus !';let lastS=-1;
  const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**4;RL.rot=from+(to-from)*e;const sg=Math.floor(RL.rot/a);if(sg!==lastS){lastS=sg;sTick(.26)}rDraw();if(k<1)return requestAnimationFrame(f);
@@ -2014,7 +2040,7 @@ function renderMe(){renderAuth();renderAdmSet();['#accBtn','#accAv','#phPrev'].f
  $('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';$('#pName').value=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
  $('#pStats').innerHTML=[['Solde',fmt(bal)],['Niveau',L_(xp)],['Parties jouées',stats.n],['Plus gros gain','+'+fmt(stats.best)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
- $('#sSound').setAttribute('aria-pressed',!muted);$('#sAmb').setAttribute('aria-pressed',prefs.amb!==false);$('#sVib').setAttribute('aria-pressed',prefs.vib!==false);$('#sVibRow').hidden=!('vibrate' in navigator);{const v=Math.round((prefs.vol??.8)*100),a=Math.round((prefs.avol??.5)*100);$('#sVol').value=v;$('#sVolV').textContent=v+' %';$('#sAvol').value=a;$('#sAvolV').textContent=a+' %'}$('#sCel').setAttribute('aria-pressed',prefs.cel!==false);$('#sCelSnd').setAttribute('aria-pressed',prefs.celSnd!==false);$('#sCelName').textContent=typeof WSND!=='undefined'&&WSND&&WSND.a?'🎵 Son choisi par les admins':'Jingle du casino';$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sTips').setAttribute('aria-pressed',prefs.tips!==false);$('#sDlr').value=prefs.dlr||'mix';$('#sDef').value=prefs.def;$('#sLim').value=prefs.limit;$('#sBreak').value=prefs.brk;
+ $('#sSound').setAttribute('aria-pressed',!muted);$('#sAmb').setAttribute('aria-pressed',prefs.amb!==false);$('#sVib').setAttribute('aria-pressed',prefs.vib!==false);$('#sVibRow').hidden=!('vibrate' in navigator);{const v=Math.round((prefs.vol??.8)*100),a=Math.round((prefs.avol??.5)*100);$('#sVol').value=v;$('#sVolV').textContent=v+' %';$('#sAvol').value=a;$('#sAvolV').textContent=a+' %'}$('#sCel').setAttribute('aria-pressed',prefs.cel!==false);$('#sCelSnd').setAttribute('aria-pressed',prefs.celSnd!==false);$('#sCelName').textContent=typeof WSND!=='undefined'&&WSND&&WSND.a?'🎵 Son choisi par les admins':'Jingle du casino';$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sTips').setAttribute('aria-pressed',prefs.tips!==false);$('#sDlr').value=prefs.dlr||'mix';$('#sDef').value=prefs.def;$('#sLim').value=prefs.limit;$('#sLoss').value=prefs.loss||0;{const L=lossDay();$('#sLossV').textContent=prefs.loss>0?'Aujourd\'hui : '+(L.net<0?'−'+fmt(-L.net):'+'+fmt(L.net))+' / limite −'+fmt(prefs.loss):'0 = aucune · remise à zéro à minuit'}$('#sXmas').setAttribute('aria-pressed',prefs.xmas!==false);$('#sBreak').value=prefs.brk;
  $('#cList').innerHTML=usedCodes.length?usedCodes.map(u=>`<div><span>${esc(u.c)}</span><b style="color:var(--grn)">+${fmt(u.v)}</b></div>`).join(''):'<div><span>Aucun code utilisé</span></div>'}
 $('#accBtn').onclick=()=>{renderMe();openOv('#accOv')};
 function openShop(c){renderMe();openOv('#accOv');$('#accTabs [data-t=shop]').click();if(c){const b=$('#shCat [data-c='+c+']');if(b)b.click()}}
@@ -2035,8 +2061,8 @@ $('#pGo').onclick=()=>{if(user)return msg('#pMsg','Déconnecte-toi pour changer 
  st.set('lf_name',pname);st.set('lf_color',pcol);st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);saveProf();renderBal();lvl();renderHist();renderMe();$('#pSwitch').value='';msg('#pMsg','Bienvenue '+n+' !',1)};
 $('#sSound').onclick=()=>{muted=!muted;st.set('lf_mute',muted);renderMe();if(!muted)actx();ambSync()};$('#sAmb').onclick=()=>{prefs.amb=prefs.amb===false;savePrefs();renderMe();actx();ambSync()};$('#sVib').onclick=()=>{prefs.vib=prefs.vib===false;savePrefs();renderMe();vib(40)};$('#sVol').oninput=e=>{prefs.vol=e.target.value/100;$('#sVolV').textContent=e.target.value+' %';if(MG)MG.gain.value=prefs.vol};$('#sVol').onchange=()=>{savePrefs();actx();sChip()};$('#sAvol').oninput=e=>{prefs.avol=e.target.value/100;$('#sAvolV').textContent=e.target.value+' %';if(AG)AG.gain.value=prefs.avol};$('#sAvol').onchange=()=>{savePrefs();actx();ambSync()};
 $('#sFast').onclick=()=>{prefs.fast=!prefs.fast;savePrefs();renderMe()};$('#sDlr').onchange=e=>{prefs.dlr=e.target.value;savePrefs();dealerImg()};$('#sTips').onclick=()=>{prefs.tips=prefs.tips===false;savePrefs();renderMe();bjR()};
-$('#sDef').onchange=e=>{prefs.def=Math.max(1,+e.target.value||10);savePrefs();$('#bet').value=prefs.def};
-$('#sLim').onchange=e=>{prefs.limit=Math.max(0,+e.target.value||0);savePrefs();msg('#sMsg',prefs.limit?'Limite fixée à '+fmt(prefs.limit):'Limite retirée',1)};
+$('#sDef').onchange=e=>{prefs.def=Math.max(1,+e.target.value||10);savePrefs();$('#bet').value=prefs.def;BETG={};st.set('lf_betg',BETG)};
+$('#sLoss').onchange=e=>{prefs.loss=Math.max(0,+e.target.value||0);savePrefs();renderMe();msg('#sMsg',prefs.loss?'Limite de perte : '+fmt(prefs.loss)+' par jour':'Limite de perte retirée',1)};$('#sXmas').onclick=()=>{prefs.xmas=prefs.xmas===false;savePrefs();xmasR();renderMe()};$('#sLim').onchange=e=>{prefs.limit=Math.max(0,+e.target.value||0);savePrefs();msg('#sMsg',prefs.limit?'Limite fixée à '+fmt(prefs.limit):'Limite retirée',1)};
 $('#sBreak').onchange=e=>{prefs.brk=+e.target.value;savePrefs()};
 let resetArm=0;$('#sReset').onclick=()=>{if(anyBusy())return msg('#sMsg','Termine la partie en cours');if(Date.now()-resetArm>4000){resetArm=Date.now();$('#sReset').textContent='Appuie encore pour confirmer';return}
  resetArm=0;$('#sReset').textContent='Réinitialiser mon compte';bal=0;xp=0;stats={best:0,n:0};hist=[];st.set('lf_bal',bal);st.set('lf_xp',xp);st.set('lf_stats',stats);st.set('lf_hist',hist);saveProf();renderBal();lvl();renderHist();renderMe();checkBonus();pushNow();msg('#sMsg','Compte réinitialisé : solde, niveau et stats remis à 0. Récupère ton cadeau 🎁 quand il est prêt.',1)};
@@ -2415,7 +2441,7 @@ function hmR(){if(!$('#lobby'))return;const L=lvl(),a=200*(L-1)**2,b2=200*L**2;
  $('#hmBal').innerHTML='<span class="chipi"></span>'+fmt(bal);$('#hmLvl').textContent='Niveau '+L;$('#hmLvb').style.width=Math.max(0,Math.min(100,(xp-a)/(b2-a)*100))+'%';
  $('#hmN').textContent=fmt(stats.n||0);$('#hmBest').textContent='+'+fmt(stats.best||0);
  const l=bonusLeft();$('#hmGift').disabled=l>0;$('#hmGift').textContent=l>0?'🎁 Cadeau dans '+Math.ceil(l/60000)+' min':'🎁 Récupérer '+fmt(BONUS_V)+' jetons';
- $('#hmJp').textContent=fmt(Math.floor(SL.jp));{const lg=st.get('lf_last','');if(GN[lg]){$('#hmCont').dataset.go=lg;$('#hmCont').textContent='▶ Reprendre : '+GN[lg][1]}}{const n=dlNext();$('#hmDl').classList.toggle('gold',!!n);$('#hmDl').textContent=n?'📅 Bonus du jour : +'+fmt(n.v):'📅 Bonus du jour ✓'}$('#hmSess').textContent=SESS.n?'Cette session : '+SESS.n+' partie'+(SESS.n>1?'s':'')+' · '+(SESS.net>=0?'+':'')+fmt(SESS.net):'';msR();achR();
+ $('#hmJp').textContent=fmt(Math.floor(SL.jp));{const lg=st.get('lf_last','');if(GN[lg]){$('#hmCont').dataset.go=lg;$('#hmCont').textContent='▶ Reprendre : '+GN[lg][1]}}{const n=dlNext();$('#hmDl').classList.toggle('gold',!!n);$('#hmDl').textContent=n?'📅 Bonus +'+fmt(n.v):'📅 Bonus ✓'}$('#hmSess').textContent=SESS.n?'Cette session : '+SESS.n+' partie'+(SESS.n>1?'s':'')+' · '+(SESS.net>=0?'+':'')+fmt(SESS.net):'';msR();achR();xmasR();
  $('#hmHist').innerHTML=hist.length?hist.map(h=>`<div><span>${esc(h[0])}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join(''):'<div class="lempty" style="background:none">Aucune partie pour l\'instant — choisis un jeu !</div>';hmTables()}
 $('#lobby').onclick=e=>{const g=e.target.closest('[data-go]');if(g){show(g.dataset.go);return}const t=e.target.closest('[data-tb]');if(t){const T=TBL[t.dataset.tb];show(T.g);if(game===T.g)mtPick(t.dataset.tb)}};
 $('#hmGift').onclick=()=>{$('#bonus').click();hmR()};
