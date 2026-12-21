@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="app/icon-192.png">
-<meta name="lf-version" content="20261221083108">
+<meta name="lf-version" content="20261221092859">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,7 +59,8 @@ aside{background:linear-gradient(180deg,#11221bf0,#0a1611f0);border:1px solid #c
 .lab{font-size:12px;color:var(--mut);display:flex;justify-content:space-between}
 .row{display:flex;gap:6px}.row>*{flex:1}
 .chips{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
-.chips button{border-radius:50%;aspect-ratio:1;min-height:0;padding:0;font-size:11px;font-weight:800;text-shadow:0 1px 1px #0007;background:radial-gradient(circle,var(--c) 0 46%,#ffffffcc 47% 50%,var(--c) 51% 62%,#0000 63%),repeating-conic-gradient(var(--c) 0 20deg,#fff 0 40deg);box-shadow:inset 0 0 0 1.5px #0004,inset 0 0 0 4px var(--c),0 3px 0 #0008,0 4px 8px #0006;transition:transform .12s}.chips button:hover:not(:disabled){transform:translateY(-2px)}
+.chips button{border-radius:50%;aspect-ratio:1;min-height:0;padding:0;font:800 10px/1 Sora,system-ui;color:#2a2a2a;text-shadow:0 1px 0 #fff8;letter-spacing:-.07em;background:radial-gradient(circle,#0000 0 34%,color-mix(in srgb,var(--c) 70%,#000) 35% 36.5%,#0000 37.5%),radial-gradient(circle,#faf5e8 0 28%,#e9e0c8 35%,#0000 35.5%),radial-gradient(circle,#0000 0 52%,var(--c) 53% 66%,#0000 67%),repeating-conic-gradient(from 15deg,var(--e,#fff) 0 16deg,var(--c) 0 60deg);box-shadow:inset 0 0 0 1px #0006,inset 0 2px 2px #fff6,inset 0 -2px 3px #0006,0 2px 0 color-mix(in srgb,var(--c) 55%,#000),0 3px 0 #0007,0 5px 9px #0007;transition:transform .12s}
+.chips button[data-v="1"]{--e:#2f6fd6}.chips button:hover:not(:disabled){transform:translateY(-2px)}
 .act{display:none;flex-direction:column;gap:6px}.act.on{display:flex}
 .big{min-height:50px;font-size:16px}
 .act .row button{min-height:44px}
@@ -219,19 +220,27 @@ input[type=range]{height:28px;padding:0;accent-color:var(--gold);background:none
 .rc i{position:absolute;right:-4px;top:-6px;min-width:20px;height:20px;padding:0 4px;border-radius:99px;background:radial-gradient(circle,#ffd970 55%,#a66b00 57%);color:#2a1a00;font:800 10px/20px Sora;font-style:normal;box-shadow:0 2px 3px #0008;z-index:3}
 /* slots */
 #g-slots{gap:8px}
-.slot{position:relative;background:radial-gradient(120% 80% at 50% 0,#7a1820,#3a080c 60%,#22050a);border-radius:24px;padding:10px 14px 12px;box-shadow:0 0 0 3px var(--gold2),0 0 0 7px #2a0508,0 0 0 9px #c8932b88,0 14px 40px #000c,inset 0 2px 0 #ff9a9a55;display:grid;gap:7px;width:min(92cqw,calc((100cqh - 170px)*1.85),860px)}
+.slot{position:relative;border:6px solid transparent;background:linear-gradient(180deg,#ffffff1f,#fff0 28%) padding-box,radial-gradient(120% 80% at 50% 0,#8a1a22,#3a080c 60%,#22050a) padding-box,linear-gradient(135deg,#f6f8fa,#9097a0 22%,#eef1f3 42%,#6b727a 64%,#dfe3e7 82%,#8d949b) border-box;border-radius:26px;padding:10px 14px 12px;box-shadow:0 0 0 1px #000a,0 2px 0 2px #2228,0 18px 44px #000d,inset 0 0 0 2px #c8932b,inset 0 0 0 3px #2a0508,inset 0 3px 0 3px #ff9a9a33;display:grid;gap:7px;width:min(92cqw,calc((100cqh - 170px)*1.85),860px)}
 .slhead{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
 .sltop{font:800 clamp(16px,4.4cqh,32px)/1 Cinzel,serif;color:var(--gold);text-align:center;text-shadow:0 0 14px #f2c14e88;white-space:nowrap}.sltop small{display:block;font:700 .38em Sora;letter-spacing:.5em;color:#ffd9a0;text-shadow:none;margin-top:3px}
 .sljp{justify-self:end;text-align:center;background:linear-gradient(#1a0306,#320a0e);border:1px solid #f2c14e88;border-radius:10px;padding:3px 10px;box-shadow:inset 0 0 12px #000}
 .sljp small{display:block;font:800 9px Sora;letter-spacing:.2em;color:#ffb3b3}.sljp b{font:800 clamp(13px,2.6cqh,19px) Sora;color:#ffd970;text-shadow:0 0 10px #ffb30088;font-variant-numeric:tabular-nums}
 .slbulbs{height:9px;border-radius:9px;background:radial-gradient(circle,#ffe08a 2.2px,#ffe08a00 3.6px) 0 50%/13px 9px repeat-x,#1a0306;animation:bulb 1.2s steps(2) infinite;opacity:.85}
 .slot.won .slbulbs{animation-duration:.25s;filter:drop-shadow(0 0 4px #ffd970)}
-.slot.fsm{background:radial-gradient(120% 80% at 50% 0,#4b1f8a,#1e0a40 60%,#12062a)}
+.slot.fsm{background:linear-gradient(180deg,#ffffff1f,#fff0 28%) padding-box,radial-gradient(120% 80% at 50% 0,#4b1f8a,#1e0a40 60%,#12062a) padding-box,linear-gradient(135deg,#f6f8fa,#9097a0 22%,#eef1f3 42%,#6b727a 64%,#dfe3e7 82%,#8d949b) border-box}
 @keyframes bulb{to{background-position:13px 50%,0 0}}
 .slfs{justify-self:center;font:800 13px Sora;letter-spacing:.06em;color:#1a0a2e;background:linear-gradient(90deg,#ffd970,#fff2b0,#ffd970);padding:4px 14px;border-radius:99px;box-shadow:0 0 18px #ffd97088;animation:pop .5s}
 .reels{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:linear-gradient(#0d0203,#1a0406);padding:6px;border-radius:14px;box-shadow:inset 0 0 0 2px #000,inset 0 6px 14px #000}
 .reel{position:relative;aspect-ratio:1/2.5;overflow:hidden;border-radius:8px;background:linear-gradient(180deg,#b9b1a2,#fffdf7 22%,#fff 50%,#fffdf7 78%,#b9b1a2)}
-.reel::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#0006,#0000 18%,#0000 82%,#0006);border-radius:8px}
+.reel::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,#000a,#0003 12%,#0000 26%,#fff3 44%,#fff0 52%,#0000 74%,#0003 88%,#000a),linear-gradient(90deg,#0004,#0000 12%,#0000 88%,#0004);border-radius:8px}
+.reels::after{content:'';position:absolute;inset:0;border-radius:14px;pointer-events:none;z-index:2;background:linear-gradient(168deg,#ffffff38 0,#ffffff12 34%,#fff0 35%,#fff0 78%,#ffffff0c 79%,#fff0);box-shadow:inset 0 0 0 1px #fff2}
+.sllev{position:absolute;left:100%;top:22%;width:44px;height:46%;padding:0;margin-left:2px;background:none;border:0;box-shadow:none;cursor:pointer;min-height:0}
+.sllev::before{content:'';position:absolute;left:0;top:30%;width:18px;height:40%;border-radius:0 9px 9px 0;background:linear-gradient(90deg,#5d646b,#eef1f3 40%,#7d848b);box-shadow:2px 3px 6px #0009}
+.sllev i{position:absolute;left:12px;bottom:50%;width:7px;height:min(120px,95%);border-radius:4px;background:linear-gradient(90deg,#6b727a,#fbfcfd 45%,#80878e);transform-origin:50% 100%;box-shadow:1px 2px 4px #0007}
+.sllev i::after{content:'';position:absolute;left:50%;top:0;width:30px;height:30px;transform:translate(-50%,-60%);border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb3b3,#e3121e 35%,#7a050b 80%);box-shadow:0 3px 6px #0009}
+.sllev.pull i{animation:pull .7s ease-in-out}@keyframes pull{45%,55%{transform:scaleY(-.55)}}
+@container (max-width:640px){.sllev{display:none}}
+@media(max-width:760px){.sllev{display:none}}
 .reel.tease{box-shadow:0 0 0 3px #ffd970,0 0 22px #ffd970;animation:tease .35s infinite alternate}@keyframes tease{to{box-shadow:0 0 0 3px #fff2b0,0 0 34px #ffb300}}
 .strip{position:absolute;inset:0;display:flex;flex-direction:column;will-change:transform}
 .strip.mv .sc svg{filter:blur(1.6px)}
@@ -707,7 +716,7 @@ body.home .lobby{display:block}body.home main>aside,body.home main>.stage{displa
    <div class="rlseats" id="rlSeats" hidden></div>
   </div>
   <div class="game" id="g-slots">
-   <div class="slot" id="slot"><div class="slbulbs"></div>
+   <div class="slot" id="slot"><button class="sllev" id="slLev" aria-label="Tirer le levier" title="Tirer le levier"><i></i></button><div class="slbulbs"></div>
     <div class="slhead"><span></span><div class="sltop">Lucky Sevens<small>DELUXE</small></div><div class="sljp"><small>JACKPOT</small><b id="slJp">10 000</b></div></div>
     <div class="slfs" id="slFs" hidden></div>
     <div class="reels" id="reels"></div>
@@ -1395,7 +1404,7 @@ function slSpin(){if(SL.spin){slSlam();return}if($('#slBig')){SL.bigEnd&&SL.bigE
  const free=!!(SL.fs&&SL.fs.n>0);let b;
  if(free){b=SL.fs.b;SL.fs.n--;SL.fs.k=(SL.fs.k||0)+1;st.set('lf_slfs',SL.fs)}
  else{b=getBet();if(!b){slStopAuto();return}setBal(-b);addXp(b);SL.jp=Math.round((SL.jp+b*.01)*100)/100;st.set('lf_sljp',SL.jp);slJpR();if(SL.auto>0)SL.auto--}
- slClear();SL.spin=true;busy.slots=true;lockBet();slFsR();slBtn();$('#slWin').className='slwin';$('#slWin').textContent=free?'Tour gratuit '+SL.fs.k+' …':'Bonne chance…';
+ slClear();SL.spin=true;{const l=$('#slLev');l.classList.remove('pull');void l.offsetWidth;l.classList.add('pull')}busy.slots=true;lockBet();slFsR();slBtn();$('#slWin').className='slwin';$('#slWin').textContent=free?'Tour gratuit '+SL.fs.k+' …':'Bonne chance…';
  const fin=slRoll(),T=(SL.turbo?.45:1)*sp(),reels=[...$('#reels').querySelectorAll('.reel')];let sc=0;const tz=[];SL.anim=[];
  SL.ti=setInterval(()=>tone(320+Math.random()*160,.015,'square',.008),95);
  reels.forEach((reel,c)=>{const tease=sc>=2;tz[c]=tease;sc+=fin[c].filter(x=>x==='scat').length;
@@ -1428,7 +1437,7 @@ function slTable(){const v=Math.round(parseFloat($('#bet').value)*100)/100||0,lb
   ${row('scat',[3,4,5].map(n=>fmt(Math.round(v*SLSC[n][0]*100)/100)+' + '+SLSC[n][1]+' TG'),['3 BONUS','4 BONUS','5 BONUS'])}</div>
   <div class="sec" style="margin:0;line-height:1.5">• Les gains se lisent <b>de gauche à droite</b> à partir du 1er rouleau, sur les <b>20 lignes</b>. Seul le meilleur gain de chaque ligne compte.<br>• <b>WILD</b> (rouleaux 2 à 5) remplace tous les symboles sauf BONUS.<br>• <b>BONUS</b> paye n'importe où : 3, 4 ou 5 donnent 10, 15 ou 25 <b>tours gratuits</b>, où tous les gains sont <b>×3</b> (relançables).<br>• <b>JACKPOT</b> progressif : 5 × <b>7</b> sur une ligne. Il grossit de 1 % de chaque mise. Jackpot entier à partir de 100 jetons misés, sinon une part proportionnelle.<br>• Taux de redistribution théorique ≈ 98 %.</div>
   <div class="sllg">${SLLINES.map((L,i)=>`<div><svg viewBox="0 0 100 60">${[0,1,2].map(r=>[0,1,2,3,4].map(c=>`<rect x="${c*20+2}" y="${r*20+2}" width="16" height="16" rx="3" fill="${L[c]===r?SLCOL[i%10]:'#ffffff18'}"/>`).join('')).join('')}</svg>Ligne ${i+1}</div>`).join('')}</div>`;openOv('#slPayOv')}
-$('#slSpin').onclick=slSpin;
+$('#slSpin').onclick=slSpin;$('#slLev').onclick=()=>{if(!SL.spin)slSpin()};
 $('#slAuto').onclick=()=>{if(SL.auto>0){slStopAuto();return}SL.auto=+$('#slAutoN').value||10;slBtn();if(!SL.spin&&!$('#slBig'))slSpin()};
 $('#slTurbo').onclick=()=>{SL.turbo=!SL.turbo;st.set('lf_slturbo',SL.turbo);slBtn()};
 $('#slInfo').onclick=slTable;$('#slPt').onclick=slTable;
