@@ -10,8 +10,73 @@
   "background_color": "#050e0a",
   "theme_color": "#050e0a",
   "icons": [
-    {"src": "app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
-    {"src": "app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
-    {"src": "app/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+    {
+      "src": "app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "app/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Blackjack",
+      "short_name": "Blackjack",
+      "url": "./?app=1#blackjack",
+      "icons": [
+        {
+          "src": "app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Roulette",
+      "short_name": "Roulette",
+      "url": "./?app=1#roulette",
+      "icons": [
+        {
+          "src": "app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Machine à sous",
+      "short_name": "Machine à sous",
+      "url": "./?app=1#slots",
+      "icons": [
+        {
+          "src": "app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Poker",
+      "short_name": "Poker",
+      "url": "./?app=1#poker",
+      "icons": [
+        {
+          "src": "app/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ],
+  "categories": [
+    "games",
+    "entertainment"
   ]
 }
