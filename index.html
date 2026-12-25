@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="app/icon-32.png">
-<meta name="lf-version" content="20261225182336">
+<meta name="lf-version" content="20261225184740">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -361,6 +361,38 @@ kbd{font:10px Sora;opacity:.55;margin-left:4px}
 @media (max-width:700px){.sbfelt{display:none}.sbdome{width:min(80cqw,300px)}.die{--s:clamp(34px,12cqh,54px)}}
 @media (min-width:701px){.sbdome{width:min(60cqw,calc(36cqh*2.3),620px)}.die{--s:clamp(34px,10cqh,104px)}.sbfelt{width:min(96%,calc(150cqh),1150px)}.sbfelt b{font-size:clamp(11px,2.4cqh,22px)}.sbfelt small{font-size:clamp(8px,1.3cqh,12px)}.sbfelt button{padding:clamp(3px,.9cqh,10px) 2px}.sbfelt .r2 small{font-size:clamp(7px,1.1cqh,11px)}.sbfelt .r3 .dfc{width:clamp(16px,4cqh,34px);height:clamp(16px,4cqh,34px)}}
 #bcGP{display:grid;grid-template-columns:.6fr 1fr 1fr;gap:6px}#bcGP button{line-height:1.15;padding:7px 4px}#bcGP small{display:block;font-size:9.5px;opacity:.75;font-weight:500}
+/* ---- tableau d'affichage roulette ---- */
+.rlmq{display:none}
+@media (min-width:701px){
+.rlmq{display:flex;flex-direction:column;align-self:center;width:clamp(96px,15cqw,150px);max-height:94cqh;background:linear-gradient(180deg,#0b0d10,#050607);border:2px solid #3a3020;outline:1px solid #000;border-radius:10px;box-shadow:0 10px 24px #000a,inset 0 0 18px #000;padding:6px;font-family:'Courier New',monospace;color:#fff;flex:none;overflow:hidden}
+.rlmq .mqh{font:700 clamp(8px,1.5cqh,11px) Sora;letter-spacing:.12em;color:#e9c46a;text-align:center;padding:2px 0 5px;border-bottom:1px solid #fff2}
+.rlmq .mql{display:flex;flex-direction:column;gap:1px;padding:4px 2px;min-height:0;overflow:hidden}
+.rlmq .mql div{display:flex;font-weight:700;font-size:clamp(11px,2.6cqh,19px);line-height:1.25;text-shadow:0 0 6px currentColor}
+.rlmq .mql .r{justify-content:flex-end;color:#ff4a4a}.rlmq .mql .b{justify-content:flex-start;color:#e8e8e8}.rlmq .mql .g{justify-content:center;color:#3dff8a}
+.rlmq .mql .nw{font-size:clamp(16px,4.2cqh,30px);animation:mqblink 1.2s ease-in-out 3}
+.rlmq .mql .em{justify-content:center;opacity:.4}
+@keyframes mqblink{50%{opacity:.25}}
+.rlmq .mqs{border-top:1px solid #fff2;padding-top:4px;display:grid;gap:2px;text-align:center}
+.rlmq .mqs small{font:700 clamp(7px,1.2cqh,9px) Sora;letter-spacing:.1em;color:#9a8a66}
+.rlmq .mqs div{display:flex;justify-content:center;gap:2px}
+.rlmq .mqs i{font-style:normal;font:700 clamp(8px,1.6cqh,11px) Sora;width:clamp(16px,3.2cqh,22px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.rlmq i.r{background:#b3171d}.rlmq i.b{background:#222;border:1px solid #555}.rlmq i.g{background:#108a4b}
+.rlmq .mqp{display:flex;justify-content:space-between;font:700 clamp(9px,1.7cqh,12px) Sora;margin-top:3px}
+.rlmq .mqp .r{color:#ff5a5a}.rlmq .mqp .g{color:#3dff8a}.rlmq .mqp .b{color:#ddd}
+.rlmq .mqn{font-weight:500!important;letter-spacing:0!important;opacity:.7}
+#g-roulette .rinfo #rHist{display:none}
+#g-roulette:has(#rlSeats:not([hidden])) .rlmq{display:none}
+}
+/* ---- Mines ---- */
+#mgrid .tile.ghosted{opacity:.34!important;filter:saturate(.35);transform:scale(.88)!important;box-shadow:none!important}
+#mgrid .tile.boom{box-shadow:0 0 0 3px #ff3b3b,0 0 26px #ff2a2acc!important;animation:mnboom .5s ease-out}
+@keyframes mnboom{0%{transform:scale(1.25)}60%{transform:scale(.95)}100%{transform:scale(1)}}
+.mnlad{flex-basis:100%;display:flex;justify-content:center;gap:5px;margin-top:2px}
+.mnlad span{display:grid;justify-items:center;min-width:52px;padding:3px 6px;border-radius:8px;background:#0007;border:1px solid #ffffff14;font:700 12px Sora;color:#cfd8d3}
+.mnlad small{font:600 9px Sora;opacity:.6}
+.mnlad .pa{opacity:.45}.mnlad .on{background:linear-gradient(180deg,#f5d77a,#c99a3e);color:#1a1205;border-color:#f5d77a}
+@media (max-width:700px){.mnlad{gap:3px}.mnlad span{min-width:0;flex:1;padding:2px 3px;font-size:10.5px}.mnlad small{font-size:8px}}
+.mnres.l{background:#5a0f14;color:#ffd0d0}.mnres.w{background:#0f5a33;color:#d0ffe4}
 /* ---- machine à sous plus grande ---- */
 #slot{gap:4px;padding:6px 12px 8px}
 #slot .sltop{font-size:clamp(16px,3.4cqh,28px)}#slot .sltop small{margin-top:1px}
@@ -1015,7 +1047,7 @@ input[type=range]{accent-color:var(--gold);height:28px}
    <div class="mgrid" id="mgrid"></div>
   </div>
   <div class="game" id="g-roulette">
-   <div class="rtop"><div class="rwheel"><canvas id="rc" width="500" height="500"></canvas></div>
+   <div class="rtop"><div class="rlmq" id="rlMq" aria-label="Tableau des derniers numéros"></div><div class="rwheel"><canvas id="rc" width="500" height="500"></canvas></div>
     <div class="rinfo"><div class="bjdlr rldl"><i></i></div><div class="rres" id="rRes">—</div><div id="rMsg" class="tag" aria-live="polite">Pose tes jetons sur le tapis</div><div class="chist" id="rHist" style="justify-content:center;flex-wrap:wrap"></div><div class="tag p" id="rTot">Mise totale : 0</div></div></div>
    <div class="rboard" id="rBoard"></div>
    <div class="rlseats" id="rlSeats" hidden></div>
@@ -1755,16 +1787,18 @@ const crRO=new ResizeObserver(crSize);crRO.observe(cc);
 const MN={ph:'idle',n:3,mines:new Set(),open:new Set()};
 const mMult=(k,n)=>{let m=.95;for(let i=0;i<k;i++)m*=(25-i)/(25-n-i);return m};
 function mnR(){const live=MN.ph==='run',end=MN.ph==='end';$('#mgrid').innerHTML=Array.from({length:25},(_,i)=>{const o=MN.open.has(i),isM=MN.mines.has(i);let cls='tile',ic='';
-  if(o){cls+=isM?' m':' g';ic=isM?'bomb':'gem'}else if(end){cls+=' ghosted '+(isM?'m':'g');ic=isM?'bomb':'gem'}
+  if(o){cls+=isM?' m boom':' g';ic=isM?'bomb':'gem'}else if(end){cls+=' ghosted '+(isM?'m':'g');ic=isM?'bomb':'gem'}
   return`<button class="${cls}" data-i="${i}" ${!live||o?'disabled':''} aria-label="Case ${i+1}">${ic?`<svg><use href="#${ic}"/></svg>`:''}</button>`}).join('');
  const k=[...MN.open].filter(i=>!MN.mines.has(i)).length;
- $('#mstat').innerHTML=`<span class="tag">${MN.n} mines · ${25-MN.n} gemmes</span><span class="tag p">Actuel ×${(k?mMult(k,MN.n):1).toFixed(2)}</span><span class="tag">Suivant ×${mMult(k+1,MN.n).toFixed(2)}</span>`;
+ const safe=25-MN.n,ch=k<safe?Math.round((safe-k)/(25-k)*100):0,st0=Math.max(1,Math.min(k,safe-5)),lad=[];for(let j=st0;j<=Math.min(safe,st0+5);j++)lad.push(`<span class="${j===k?'on':j<k?'pa':''}"><small>${j}</small>×${mMult(j,MN.n).toFixed(2)}</span>`);
+ const res=end?(MN.lost?'<span class="tag mnres l">BOUM — mise perdue</span>':`<span class="tag mnres w">Encaissé +${fmt(MN.won||0)}</span>`):'';
+ $('#mstat').innerHTML=`<span class="tag">${MN.n} mines · ${safe} gemmes</span>${live&&k<safe?`<span class="tag">Case sûre : ${ch} %</span>`:''}${res}${live||end?`<div class="mnlad">${lad.join('')}</div>`:''}`;
  const b=$('#mnBtn');if(live){b.innerHTML=k?`Encaisser ${fmt(MN.bet*mMult(k,MN.n))} <kbd>Espace</kbd>`:'Choisis une case';b.disabled=!k}else{b.innerHTML='Jouer <kbd>Espace</kbd>';b.disabled=false}
  $('#mnRand').disabled=!live;$('#mnR').disabled=live}
-function mnGo(){if(MN.ph==='run'){const k=MN.open.size;if(k)mnCash();return}const b=getBet();if(!b)return;setBal(-b);addXp(b);MN.bet=b;MN.n=+$('#mnR').value;MN.mines=new Set();while(MN.mines.size<MN.n)MN.mines.add(Math.random()*25|0);MN.open=new Set();MN.ph='run';busy.mines=true;lockBet();mnR()}
-function mnPick(i){if(MN.ph!=='run'||MN.open.has(i))return;MN.open.add(i);if(MN.mines.has(i)){MN.ph='end';sBoom();busy.mines=false;lockBet();log('Mines',MN.bet,0);mnR();return}
+function mnGo(){if(MN.ph==='run'){const k=MN.open.size;if(k)mnCash();return}const b=getBet();if(!b)return;setBal(-b);addXp(b);MN.bet=b;MN.n=+$('#mnR').value;MN.mines=new Set();while(MN.mines.size<MN.n)MN.mines.add(Math.random()*25|0);MN.open=new Set();MN.ph='run';MN.lost=0;MN.won=0;busy.mines=true;lockBet();mnR()}
+function mnPick(i){if(MN.ph!=='run'||MN.open.has(i))return;MN.open.add(i);if(MN.mines.has(i)){MN.ph='end';MN.lost=1;sBoom();busy.mines=false;lockBet();log('Mines',MN.bet,0);mnR();return}
  tone(500+MN.open.size*60,.12,'triangle',.05);if(MN.open.size===25-MN.n)return mnCash();mnR()}
-function mnCash(){const k=MN.open.size,p=MN.bet*mMult(k,MN.n);MN.ph='end';busy.mines=false;lockBet();settle('Mines ×'+mMult(k,MN.n).toFixed(2),MN.bet,p);mnR()}
+function mnCash(){const k=MN.open.size,p=MN.bet*mMult(k,MN.n);MN.ph='end';MN.won=r2(p-MN.bet);busy.mines=false;lockBet();settle('Mines ×'+mMult(k,MN.n).toFixed(2),MN.bet,p);mnR()}
 $('#mgrid').onclick=e=>{const t=e.target.closest('.tile');if(t)mnPick(+t.dataset.i)};
 $('#mnBtn').onclick=mnGo;$('#mnRand').onclick=()=>{const f=[...Array(25).keys()].filter(i=>!MN.open.has(i));mnPick(f[Math.random()*f.length|0])};
 $('#mnR').oninput=e=>{$('#mnN').textContent=e.target.value;MN.n=+e.target.value;mnR()};
@@ -1934,13 +1968,21 @@ function rDraw(){if(!RWC.bg)rwBuild();const R=250;rx.clearRect(0,0,500,500);rx.d
  rx.drawImage(RWC.sh,0,0);rx.save();rx.translate(R,R);
  if(RL.ball){rx.beginPath();rx.ellipse(2,-154,9,6,0,0,7);rx.fillStyle='#0007';rx.fill();const bg=rx.createRadialGradient(-3,-160,1,0,-157,9);bg.addColorStop(0,'#fff');bg.addColorStop(.6,'#e9e9e6');bg.addColorStop(1,'#8d8f92');rx.beginPath();rx.arc(0,-157,8.5,0,7);rx.fillStyle=bg;rx.fill()}rx.restore()}
 document.fonts&&document.fonts.ready.then(()=>{RWC.bg=0;if(game==='roulette')try{rDraw()}catch(e){}});
-function rHist(){$('#rHist').innerHTML=RL.hist.slice(0,10).map(n=>`<span style="background:${n===0?'#108a4b':RED.has(n)?'#b3171d':'#1b1b1b'}">${n}</span>`).join('')}
+RL.lh=st.get('lf_rllh',null)||[];if(!Array.isArray(RL.lh))RL.lh=[];
+function rlLH(n){RL.lh.unshift(n);RL.lh=RL.lh.slice(0,300);st.set('lf_rllh',RL.lh)}
+function rlMq(){const e=$('#rlMq');if(!e)return;const H=RL.lh&&RL.lh.length?RL.lh:RL.hist,last=H.slice(0,12),c=Array(37).fill(0),N=Math.min(H.length,200);H.slice(0,N).forEach(n=>c[n]++);
+ const ord=[...Array(37).keys()].sort((a,b)=>c[b]-c[a]||a-b),hot=N?ord.slice(0,4):[],cold=N?[...ord].reverse().slice(0,4):[],r=H.slice(0,N).filter(n=>RED.has(n)).length,z=c[0],pc=x=>N?Math.round(x/N*100)+'%':'—';
+ const ball=n=>`<i class="${rcol(n)}">${n}</i>`;
+ e.innerHTML=`<div class="mqh">DERNIERS NUMÉROS</div><div class="mql">${last.map((n,i)=>`<div class="${rcol(n)}${i?'':' nw'}"><span>${n}</span></div>`).join('')||'<div class="em">—</div>'}</div>
+ <div class="mqs"><small>CHAUDS</small><div>${hot.map(ball).join('')}</div><small>FROIDS</small><div>${cold.map(ball).join('')}</div>
+ <div class="mqp"><span class="r">${pc(r)}</span><span class="g">${pc(z)}</span><span class="b">${pc(N-r-z)}</span></div><small class="mqn">sur ${N} tirages</small></div>`}
+function rHist(){rlMq();$('#rHist').innerHTML=RL.hist.slice(0,10).map(n=>`<span style="background:${n===0?'#108a4b':RED.has(n)?'#b3171d':'#1b1b1b'}">${n}</span>`).join('')}
 function rlSpin(){if(RL.spin)return;const t=rTotal();if(!t)return bad('Pose d\'abord une mise sur le tapis');if(t>bal)return bad('Solde insuffisant');if(lossStop())return;
  setBal(-t);addXp(t);RL.spin=true;busy.roulette=true;lockBet();rChips();const res=Math.random()*37|0,num=RO[res],n=37,a=2*Math.PI/n,from=RL.rot,to=2*Math.PI*(Math.ceil(from/(2*Math.PI))+5)-res*a,t0=performance.now(),D=5000*sp();
  RL.ball=true;dhRoll($('#rc'));sRoll(D/1000);$('#rRes').className='rres';$('#rRes').textContent='…';$('#rMsg').textContent='Rien ne va plus !';say('Rien ne va plus');let lastS=-1;
  const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**4;RL.rot=from+(to-from)*e;const sg=Math.floor(RL.rot/a);if(sg!==lastS){lastS=sg;sTick(.26)}rDraw();if(k<1)return requestAnimationFrame(f);
   let pay=0;for(const [k2,v] of Object.entries(RL.bets))pay+=v*rWins(k2,num);
-  $('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;say(rAnn(num));RL.hist.unshift(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rlStatAdd(num);rHist();
+  $('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;say(rAnn(num));RL.hist.unshift(num);rlLH(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rlStatAdd(num);rHist();
   document.querySelectorAll('#rBoard .rc').forEach(c=>c.classList.toggle('hit',c.dataset.k==='n'+num||(rWins(c.dataset.k,num)>0&&c.dataset.k[0]!=='n'&&(c.dataset.k[0]!=='x'||!!RL.bets[c.dataset.k]))));
   $('#rMsg').textContent=pay>0?'Tu remportes '+fmt(pay)+' jetons':num+' '+(num===0?'vert':RED.has(num)?'rouge':'noir')+' — perdu';
   settle('Roulette · '+num,t,pay);RL.last={...RL.bets};RL.bets={};RL.stack=[];RL.spin=false;busy.roulette=false;lockBet();rChips();rlAutoNext()};requestAnimationFrame(f)}
@@ -2507,7 +2549,7 @@ function rlmR(){const on=mtOn()&&mtG()==='roulette',box=$('#rlSeats');box.hidden
  mtTimer();mtC()}
 function rlmAnim(num,D){MT.rlAnim=1;const res=RO.indexOf(num),a=2*Math.PI/37,from=RL.rot,to=2*Math.PI*(Math.ceil(from/(2*Math.PI))+5)-res*a,t0=performance.now(),h=MT.rlSpun;RL.ball=true;dhRoll($('#rc'));sRoll(D/1000);$('#rRes').className='rres';$('#rRes').textContent='…';let lastS=-1;
  const f=now=>{const k=Math.min(1,(now-t0)/D),e=1-(1-k)**4;RL.rot=from+(to-from)*e;const sg=Math.floor(RL.rot/a);if(sg!==lastS){lastS=sg;sTick(.26)}rDraw();if(k<1)return requestAnimationFrame(f);MT.rlAnim=0;rlmShow(num,h)};requestAnimationFrame(f)}
-function rlmShow(num,h){if(MT.rlShown===h||num==null)return;MT.rlShown=h;$('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;say(rAnn(num));RL.hist.unshift(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rlStatAdd(num);rHist();
+function rlmShow(num,h){if(MT.rlShown===h||num==null)return;MT.rlShown=h;$('#rRes').className='rres '+rcol(num);$('#rRes').textContent=num;say(rAnn(num));RL.hist.unshift(num);rlLH(num);RL.hist=RL.hist.slice(0,20);st.set('lf_rh',RL.hist);rlStatAdd(num);rHist();
  document.querySelectorAll('#rBoard .rc').forEach(c=>c.classList.toggle('hit',c.dataset.k==='n'+num||(rWins(c.dataset.k,num)>0&&c.dataset.k[0]!=='n'&&(c.dataset.k[0]!=='x'||!!RL.bets[c.dataset.k]))))}
 $('#g-multi').onclick=e=>{const b=e.target.closest('[data-sit]');if(b)return mtSit(+b.dataset.sit);const p=e.target.closest('[data-pick]');if(p)mtPickSeat(+p.dataset.pick)};
 $('#mtBet').onclick=()=>{const T=TBL[MT.tid],m=mtMine(),b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>=T.min&&b<=T.max))return bad('Mise de '+fmt(T.min)+' à '+fmt(T.max)+' à cette table');if(b>bal+(m?m.b:0))return bad('Solde insuffisant');mtSend('bet',b)};
