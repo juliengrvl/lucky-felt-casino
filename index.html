@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="app/icon-32.png">
-<meta name="lf-version" content="20261225162130">
+<meta name="lf-version" content="20261225163839">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -328,6 +328,37 @@ kbd{font:10px Sora;opacity:.55;margin-left:4px}
 @media (max-width:700px){.sldeck{display:none}.reel{aspect-ratio:1/2.35}.slot{width:min(96cqw,calc((100cqh - 170px)*1.8))!important}.slmet{grid-template-columns:1.6fr 1fr 1fr}.slmet small{font-size:6.5px}.slmet b{font-size:min(13px,3.4cqw)!important}.slmet div{flex-direction:column;align-items:center!important;gap:2px;padding:2px 3px}.slmet{grid-template-columns:1.4fr 1fr 1fr}.slwin{font-size:12px!important;letter-spacing:.03em}}
 .game:has(>.feltp){isolation:isolate}.feltp{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;filter:drop-shadow(0 1px 0 #0006)}
 #g-blackjack .rules,#g-baccarat .rules{display:none}
+.sbg{display:grid;grid-template-columns:1fr 1fr;gap:5px}.sbg .w2{grid-column:1/-1}
+.sbg button,.sbt button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;line-height:1.1}.sbg small,.sbt small{font-size:10px;opacity:.7}
+.sbn{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.sbn button{padding:5px 0;display:grid;place-items:center}
+.sbt{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.sbt button{padding:4px 0}.sbt b{font-size:13px}.sbt small{font-size:8.5px}
+.sbg button.on,.sbn button.on,.sbt button.on{background:linear-gradient(180deg,#f6d57a,#c99a3e);color:#2a1a00;border-color:#f2c14e}
+.dfc{display:inline-block;width:22px;height:22px;border-radius:5px;background:linear-gradient(145deg,#fff,#d9d4cc);box-shadow:inset 0 -1px 2px #0003,0 1px 2px #0006;padding:3px;vertical-align:middle}
+.pp{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);width:100%;height:100%;font-style:normal}
+.pp s{text-decoration:none;border-radius:50%;margin:12%}.pp s.on{background:radial-gradient(circle at 35% 35%,#555,#000 70%)}
+.dfc .pp s{margin:8%}
+#g-dice{justify-content:space-evenly;gap:6px}
+.sbdome{position:relative;width:min(56cqw,300px);aspect-ratio:2.3/1;border-radius:50% 50% 46% 46%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 78%,#1d5a3a 0,#0f3322 55%,#081a12 100%);box-shadow:inset 0 -8px 20px #0009,0 10px 24px #000a,0 0 0 5px #b8862a,0 0 0 7px #3b2508;display:grid;place-items:center;overflow:visible}
+.sbdome::after{content:'';position:absolute;inset:-6px -6px 18%;border-radius:50% 50% 30% 30%/80% 80% 20% 20%;background:linear-gradient(170deg,#ffffff40,#ffffff0d 35%,#fff0 55%),radial-gradient(ellipse at 30% 20%,#ffffff30,#fff0 40%);box-shadow:inset 0 0 0 1px #ffffff30;pointer-events:none}
+.sbdome.shk{animation:sbshk .7s ease-in-out}
+@keyframes sbshk{0%,100%{transform:none}15%{transform:translate(-6px,-3px) rotate(-2deg)}30%{transform:translate(6px,2px) rotate(2deg)}45%{transform:translate(-5px,1px) rotate(-1.5deg)}60%{transform:translate(4px,-2px) rotate(1deg)}80%{transform:translate(-2px,0)}}
+.sbdice{display:flex;gap:clamp(8px,3cqw,22px);transform:translateY(6%)}
+.die{--s:clamp(34px,8cqh,58px);width:var(--s);height:var(--s);perspective:500px}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cube .f{position:absolute;inset:0;border-radius:18%;background:linear-gradient(145deg,#fffdf8,#e6e0d6);box-shadow:inset 0 0 0 1px #0000001a,inset 0 -3px 6px #0002;padding:9%;backface-visibility:hidden}
+.cube .f .pp s.on{background:radial-gradient(circle at 35% 35%,#444,#000 70%)}.cube .f1 .pp s.on{background:radial-gradient(circle at 35% 35%,#ff6b6b,#a80010 70%);margin:4%}.cube .f4 .pp s.on{background:radial-gradient(circle at 35% 35%,#ff6b6b,#a80010 70%)}
+.cube .f1{transform:translateZ(calc(var(--s)/2))}.cube .f6{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}.cube .f2{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}.cube .f5{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}.cube .f3{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}.cube .f4{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.sbfelt{width:min(96%,760px);display:grid;gap:4px;padding:6px;border:2px solid #e9c46a66;border-radius:10px;background:#0000001a}
+.sbfelt button{background:#0a3a24aa;border:1px solid #e9c46a55;color:#f3e2b0;font-family:Cinzel,Georgia,serif;border-radius:4px;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.05;cursor:pointer;min-height:0;box-shadow:none}
+.sbfelt small{font:600 8.5px/1.1 Sora,sans-serif;opacity:.7}.sbfelt em{font:italic 7.5px/1 Sora;opacity:.5}.sbfelt b{font-size:clamp(11px,2.2cqh,16px);letter-spacing:.08em}
+.sbfelt .r1{display:grid;grid-template-columns:1.3fr 1fr 1.5fr 1fr 1.3fr;gap:4px}.sbfelt .r2{display:grid;grid-template-columns:repeat(14,1fr);gap:3px}.sbfelt .r3{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.sbfelt .r2 b{font-size:clamp(11px,2cqh,15px)}.sbfelt .r2 small{font-size:7px}.sbfelt .tr span{display:flex;gap:2px}.sbfelt .tr .dfc{width:13px;height:13px;padding:1px;border-radius:3px}
+.sbfelt .r3 .dfc{width:clamp(16px,3.2cqh,24px);height:clamp(16px,3.2cqh,24px)}
+.sbfelt button.on{background:#e9c46a33;border-color:#ffd970;box-shadow:inset 0 0 0 1px #ffd970,0 0 10px #ffd97055}
+.sbfelt button.hit{background:#2fd07a40;border-color:#7ef0b2;box-shadow:inset 0 0 0 1px #7ef0b2,0 0 12px #2fd07a66}
+.sbfelt button.on.hit{background:#ffd97055}
+.sbh{display:inline-flex;align-items:baseline;gap:1px;padding:2px 6px;border-radius:9px;background:#0006;font-weight:800}.sbh.w{color:#3ddc84}.sbh.l{color:#ff8a8a}.sbh small{font-size:8px;opacity:.6}
+@media (max-width:700px){.sbfelt{display:none}.sbdome{width:min(80cqw,300px)}.die{--s:clamp(34px,12cqh,54px)}}
 .rlann{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:6px}.rlann button{padding:7px 4px;font-size:13px;line-height:1.1;display:flex;flex-direction:column;white-space:nowrap;align-items:center;gap:2px}.rlann small{font-size:10.5px;opacity:.7;font-weight:600}#rBoard .rc.ann{box-shadow:inset 0 0 0 2px #ffd76a,0 0 12px #ffd76a88;z-index:1}
 #dHist{position:absolute;top:2px;left:0;right:0;justify-content:center;pointer-events:none;mask:linear-gradient(90deg,#000 80%,#0000)}#dHist span{font-size:11px;padding:2px 7px}
 .cbox{position:relative;flex:1;width:100%}
@@ -817,7 +848,7 @@ input[type=range]{accent-color:var(--gold);height:28px}
 <header>
  <div class="logo">Lucky <span>Cuck</span></div>
  <nav id="nav">
-  <button data-g="home">🏠 Accueil</button><button data-g="blackjack">♠ Blackjack</button><button data-g="roulette">◎ Roulette</button><button data-g="slots">7 Machine à sous</button><button data-g="plinko">▾ Plinko</button><button data-g="dice">⚄ Dés</button><button data-g="hilo">⇅ Hi-Lo</button><button data-g="crash">↗ Crash</button><button data-g="mines">◆ Mines</button><button data-g="poker">♣ Poker</button><button data-g="baccarat">♦ Baccarat</button>
+  <button data-g="home">🏠 Accueil</button><button data-g="blackjack">♠ Blackjack</button><button data-g="roulette">◎ Roulette</button><button data-g="slots">7 Machine à sous</button><button data-g="plinko">▾ Plinko</button><button data-g="dice">⚄ Sic Bo</button><button data-g="hilo">⇅ Hi-Lo</button><button data-g="crash">↗ Crash</button><button data-g="mines">◆ Mines</button><button data-g="poker">♣ Poker</button><button data-g="baccarat">♦ Baccarat</button>
  </nav>
  <div class="wal">
   <div class="lvl"><span id="lvlt">Niveau 1</span><i><b id="lvlb"></b></i></div>
@@ -893,9 +924,10 @@ input[type=range]{accent-color:var(--gold);height:28px}
    <div class="row"><select id="plAN" aria-label="Nombre de billes automatiques"><option value="25">25 billes</option><option value="50">50 billes</option><option value="100">100 billes</option></select><button id="plAuto">Auto</button></div>
   </div>
   <div class="act" data-g="dice">
-   <div class="lab"><span>Objectif</span><b id="dTgtL">50</b></div>
-   <input id="dTgt" type="range" min="2" max="98" value="50" aria-label="Objectif">
-   <div class="scope" id="dDir" style="margin:0"><button data-d="under" class="on">Moins de</button><button data-d="over">Plus de</button></div>
+   <div class="lab"><span>Ton pari</span><b id="sbSelL"></b></div>
+   <div class="sbg" id="sbG"><button data-k="small"><b>Petit</b><small>4 à 10 · 1:1</small></button><button data-k="big"><b>Grand</b><small>11 à 17 · 1:1</small></button><button data-k="odd"><b>Impair</b><small>1:1</small></button><button data-k="even"><b>Pair</b><small>1:1</small></button><button data-k="any3" class="w2"><b>N'importe quel triple</b><small>30:1</small></button></div>
+   <div class="lab"><span>Un numéro <small class="mut">1:1 par dé, jusqu'à 3:1</small></span></div><div class="sbn" id="sbN"></div>
+   <div class="lab"><span>Total exact</span></div><div class="sbt" id="sbT"></div>
    <button class="gold big" id="dRoll">Lancer les dés <kbd>Espace</kbd></button>
    <div class="row"><select id="dAutoN" aria-label="Nombre de lancers automatiques"><option value="10">10 lancers</option><option value="25">25 lancers</option><option value="50">50 lancers</option><option value="100">100 lancers</option></select><button id="dAuto">Auto</button></div>
   </div>
@@ -914,6 +946,7 @@ input[type=range]{accent-color:var(--gold);height:28px}
    <div class="lab hidem"><span>Touches : ↑ plus haut · ↓ plus bas · P passer</span></div>
   </div>
   <div class="act" data-g="poker">
+   <div class="lab"><span>Bonus AA <small class="mut">(ta main + le flop, 7 à 100 pour 1)</small></span></div><div class="bjpp" id="pkAA"><button data-v="0" class="on">Non</button><button data-v="1">1</button><button data-v="5">5</button><button data-v="10">10</button><button data-v="25">25</button></div>
    <button class="gold big" id="pkDeal">Distribuer (ante) <kbd>Espace</kbd></button>
    <div class="row"><button id="pkChk">Checker <kbd>C</kbd></button><button id="pkBet">Miser <kbd>R</kbd></button></div>
    <button id="pkFold">Se coucher <kbd>F</kbd></button>
@@ -991,10 +1024,9 @@ input[type=range]{accent-color:var(--gold);height:28px}
   </div>
   <div class="game" id="g-dice">
    <div class="chist" id="dHist"></div>
-   <div class="dres" id="dRes">50.00</div>
-   <div class="dmsg tag" id="dMsg">Choisis ton objectif et lance</div>
-   <div class="dtrack"><div class="dbar" id="dBar"></div><div class="dmark" id="dMark"></div><div class="dticks"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div></div>
-   <div class="dstats"><div><small>Multiplicateur</small><b id="dMul">×1.98</b></div><div><small>Chance</small><b id="dChance">50%</b></div><div><small>Gain possible</small><b id="dWin">19.80</b></div></div>
+   <div class="sbdome" id="sbDome"><div class="sbdice" id="sbDice"></div></div>
+   <div class="dmsg tag" id="dMsg">Choisis ton pari puis lance les dés</div>
+   <div class="sbfelt" id="sbFelt"></div>
   </div>
   <div class="game" id="g-baccarat">
    <svg class="feltp" viewBox="0 0 1000 600" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><defs><path id="fa-bc-0" d="M205.9 483.1 A860 860 0 0 0 794.1 483.1" fill="none"/><path id="fa-bc-1" d="M207.0 526.0 A900 900 0 0 0 793.0 526.0" fill="none"/></defs><g fill="#e9c46a" font-family="Cinzel,Georgia,serif" font-weight="700"><text font-size="30" opacity="0.45" letter-spacing="5.4"><textPath href="#fa-bc-0" startOffset="50%" text-anchor="middle">BACCARAT</textPath></text><text font-size="14" opacity="0.45" letter-spacing="2.5"><textPath href="#fa-bc-1" startOffset="50%" text-anchor="middle">BANQUE PAIE 0,95 POUR 1 · ÉGALITÉ PAIE 8 POUR 1</textPath></text></g></svg>
@@ -1408,11 +1440,11 @@ const HELP={
  blackjack:['♠ Blackjack',`<p>Approche-toi le plus possible de <b>21</b> sans dépasser, et bats le croupier.</p><ul><li>Cartes 2 à 10 = leur valeur, figures = 10, As = 1 ou 11.</li><li><b>Blackjack</b> (As + carte à 10 dès le départ) : payé <b>6 pour 5</b>.</li><li>Main gagnante : payée 1 pour 1. Égalité : mise rendue.</li><li>Le croupier tire jusqu'à 17 et <b>tire sur 17 souple</b> (As compté 11).</li><li><b>Doubler</b> : mise ×2 et une seule carte. <b>Séparer</b> : deux cartes identiques → deux mains.</li><li>Sabot de 6 jeux, remélangé vers 70-80 %. Le 💡 conseil suit la stratégie de base.</li><li><b>Assurance</b> : si le croupier montre un As, tu peux miser la moitié de ta mise ; elle paie 2 pour 1 s'il a blackjack. (Conseil : la stratégie de base ne la prend jamais.)</li><li><b>Abandon</b> : sur tes 2 premières cartes, tu peux abandonner la main et récupérer la moitié de ta mise (conseillé avec 16 contre 9, 10 ou As, et 15 contre 10).</li><li>La <b>précision stratégie</b> compte combien de tes coups suivent la stratégie de base.</li><li>Le <b>risque de dépasser</b> est calculé en direct sur les cartes restant dans le sabot.</li><li>Touches <b>1 à 5</b> : choisir un jeton (dans tous les jeux).</li><li><b>Paire parfaite</b> (pari annexe, par main) : si tes 2 premières cartes forment une paire — <b>mixte</b> (couleurs différentes) 6 pour 1, <b>de couleur</b> (même couleur, enseignes différentes) 12 pour 1, <b>parfaite</b> (même carte) 25 pour 1.</li><li><b>21+3</b> (pari annexe) : tes 2 premières cartes + la carte visible du croupier. Couleur 5 pour 1, suite 10 pour 1, brelan 30 pour 1, quinte flush 40 pour 1, brelan assorti 100 pour 1.</li></ul>`,[['Espace','Distribuer'],['H','Tirer'],['S','Rester'],['D','Doubler'],['P','Séparer'],['X','Abandonner'],['A / N','Assurance oui / non']]],
  roulette:['◎ Roulette',`<p>Roulette européenne : 37 cases (0 à 36). Pose tes jetons puis lance la bille.</p><ul><li><b>Plein</b> (1 numéro) : 35 pour 1 · <b>Cheval</b> (2) : 17 pour 1 · <b>Transversale</b> (3) : 11 pour 1</li><li><b>Carré</b> (4) : 8 pour 1 · <b>Sixain</b> (6) : 5 pour 1</li><li><b>Douzaine</b> / <b>colonne</b> (2:1) : 2 pour 1</li><li><b>Rouge/Noir, Pair/Impair, 1-18/19-36</b> : 1 pour 1</li><li>Le 0 fait perdre les mises simples.</li><li>Clique entre deux cases pour un cheval, au croisement de quatre pour un carré.</li><li><b>Annonces</b> (secteurs du cylindre, 1 pièce = ta mise) : <b>Voisins du zéro</b> 9 pièces sur les 17 numéros autour du 0 · <b>Tiers du cylindre</b> 6 chevaux · <b>Orphelins</b> 5 pièces · <b>Jeu zéro</b> 4 pièces. Une annonce s'annule d'un seul clic.</li><li><b>Voisins d'un n°</b> : touche le bouton puis un numéro — il est joué en plein avec ses 2 voisins de chaque côté du cylindre (5 pièces).</li><li><b>Auto</b> : relance la même mise 5, 10 ou 25 tours de suite.</li></ul>`,[['Espace','Lancer la bille']]],
  slots:['7 Machine à sous',`<p>3 machines au choix, comme sur un vrai plateau de casino : <b>Lucky Sevens</b> (classique), <b>Trésor du Pharaon</b> et <b>Dragon d'Or</b>. 5 rouleaux × 4 rangées. Toutes les lignes sont <b>toujours actives</b> (50 lignes, ou 1024 façons de gagner sur Dragon d'Or) : tu choisis seulement ta mise, la machine calcule tous les gains automatiquement.</p><ul><li>Aligne <b>3 symboles identiques ou plus depuis la gauche</b> sur une ligne (2 suffisent pour les symboles les plus forts).</li><li>Les cartes <b>10 J Q K A</b> donnent les petits gains fréquents, les symboles du thème les gros gains.</li><li>Le <b>WILD</b> remplace les autres symboles.</li><li>3 <b>BONUS</b> n'importe où = <b>tours gratuits</b> à gains multipliés.</li><li><b>7 ou 8 pièces ou plus</b> (selon la machine) = bonus <b>Hold &amp; Spin</b> : les pièces restent, 3 relances, jackpots <b>MINI, MINOR, MAJOR</b>, et <b>GRAND</b> si tu remplis les 20 cases.</li><li>1 % de chaque mise alimente le <b>GRAND</b> progressif.</li><li>Les <b>numéros de ligne</b> autour des rouleaux s'allument sur les lignes gagnantes ; pendant les tours gratuits, une <b>ligne chanceuse</b> paie ×5.</li><li>La <b>table des gains</b> détaille chaque combinaison pour ta mise.</li><li>Le levier ou Espace lance ; Espace pendant la rotation arrête les rouleaux.</li><li><b>Quitte ou double</b> : après un gain, devine la couleur d'une carte (rouge ou noire) pour doubler tes gains — jusqu'à 5 fois. Une erreur et tu perds la somme remisée.</li></ul>`,[['Espace','Tourner / arrêter']]],
- poker:['♣ Poker',`<p>Texas Hold'em contre le croupier : fais la meilleure main de 5 cartes avec tes 2 cartes et les 5 du tapis.</p><ul><li>Ordre des mains : carte haute, paire, double paire, brelan, quinte, couleur, full, carré, quinte flush.</li><li>Tu peux <b>checker</b>, <b>miser</b> ou <b>te coucher</b> à chaque tour.</li><li>Gagne le pot, et tente la <b>roue bonus</b>.</li><li>Les tables multijoueurs se jouent jusqu'à 5 autour de la même table.</li><li>Le badge <b>Chances</b> estime, par simulation, ta probabilité de gagner contre une main inconnue du croupier.</li></ul>`,[['Espace','Distribuer'],['C','Checker / suivre'],['R','Miser'],['F','Se coucher']]],
+ poker:['♣ Poker',`<p>Texas Hold'em contre le croupier : fais la meilleure main de 5 cartes avec tes 2 cartes et les 5 du tapis.</p><ul><li>Ordre des mains : carte haute, paire, double paire, brelan, quinte, couleur, full, carré, quinte flush.</li><li>Tu peux <b>checker</b>, <b>miser</b> ou <b>te coucher</b> à chaque tour.</li><li>Gagne le pot, et tente la <b>roue bonus</b>.</li><li>Les tables multijoueurs se jouent jusqu'à 5 autour de la même table.</li><li>Le badge <b>Chances</b> estime, par simulation, ta probabilité de gagner contre une main inconnue du croupier.</li><li><b>Bonus AA</b> (pari annexe) : se joue sur tes 2 cartes + les 3 cartes du flop, même si tu te couches. Paire d'As, double paire, brelan ou quinte 7 pour 1 · couleur 20 · full 30 · carré 40 · quinte flush 50 · quinte flush royale 100 pour 1.</li></ul>`,[['Espace','Distribuer'],['C','Checker / suivre'],['R','Miser'],['F','Se coucher']]],
  crash:['↗ Crash',`<p>Le multiplicateur monte à partir de <b>×1,00</b>… et peut s'écraser à tout moment.</p><ul><li><b>Encaisse</b> avant le crash pour gagner mise × multiplicateur.</li><li>Si ça crashe avant, la mise est perdue.</li><li>L'<b>encaissement auto</b> encaisse tout seul au multiplicateur choisi.</li><li>Tu peux jouer 2 mises en même temps.</li><li>La <b>chance d'atteindre</b> ton multiplicateur auto est affichée sous la case.</li></ul>`,[['Espace','Miser / encaisser'],['2','Encaisser la 2e mise']]],
  mines:['◆ Mines',`<p>Une grille de 25 cases cache des gemmes 💎 et des mines 💣.</p><ul><li>Choisis le nombre de mines : plus il y en a, plus chaque gemme rapporte.</li><li>Chaque gemme trouvée augmente le multiplicateur.</li><li><b>Encaisse</b> quand tu veux. Une mine = mise perdue.</li><li><b>Auto</b> : ouvre automatiquement le nombre de cases choisi puis encaisse (le multiplicateur visé est affiché).</li></ul>`,[['Espace','Jouer / encaisser']]],
  plinko:['▾ Plinko',`<p>Lâche une bille : elle rebondit sur les clous et tombe dans une case à multiplicateur.</p><ul><li>Risque <b>bas</b> : gains réguliers mais petits.</li><li>Risque <b>élevé</b> : souvent perdu, mais jusqu'à <b>×60</b> sur les bords.</li><li>Tu peux lâcher plusieurs billes à la suite, ou lancer l'<b>auto</b> (25, 50 ou 100 billes, bouton Stop pour arrêter).</li></ul>`,[['Espace','Lâcher une bille']]],
- dice:['⚄ Dés',`<p>Un nombre entre 0 et 100 est tiré au hasard.</p><ul><li>Choisis un objectif et <b>Moins de</b> ou <b>Plus de</b>.</li><li>Moins de chances = plus gros multiplicateur (multiplicateur ≈ 95 ÷ chance).</li><li><b>Auto</b> : enchaîne 10 à 100 lancers avec la même mise ; clique sur Stop pour arrêter.</li></ul>`,[['Espace','Lancer']]],
+ dice:['⚄ Sic Bo',`<p>Jeu de casino à <b>3 dés</b> lancés sous une cloche. Choisis ton pari sur le tapis (ou dans le panneau), puis lance.</p><ul><li><b>Petit</b> (total 4 à 10) ou <b>Grand</b> (11 à 17) : 1 pour 1, perdus si les 3 dés sont identiques.</li><li><b>Pair / Impair</b> : 1 pour 1, perdus sur un triple.</li><li><b>Un numéro</b> : 1 pour 1 s'il sort sur un dé, 2 pour 1 sur deux dés, 3 pour 1 sur trois.</li><li><b>Total exact</b> : de 6 pour 1 (9 à 12) jusqu'à 60 pour 1 (4 ou 17).</li><li><b>N'importe quel triple</b> : 30 pour 1.</li><li>Les cases gagnantes s'allument sur le tapis après chaque lancer.</li><li><b>Auto</b> : enchaîne 10 à 100 lancers avec le même pari.</li></ul>`,[['Espace','Lancer']]],
  baccarat:['♦ Baccarat',`<p>Parie sur la main qui finira <b>la plus proche de 9</b> : le <b>Joueur</b>, la <b>Banque</b>, ou une <b>Égalité</b>.</p><ul><li>Les figures et les 10 valent 0, l'As vaut 1. On ne garde que les unités : 7 + 8 = 15 → <b>5</b>.</li><li>Un 8 ou un 9 avec les 2 premières cartes est un <b>naturel</b> : la main s'arrête.</li><li>Le Joueur tire une 3e carte s'il a 0 à 5. La Banque tire selon le tableau officiel, qui dépend de la 3e carte du Joueur.</li><li>Joueur paie <b>1:1</b>, Banque <b>0,95:1</b> (5 % de commission), Égalité <b>8:1</b>.</li><li><b>Paires</b> (paris annexes) : si les 2 premières cartes du Joueur ou de la Banque ont la même valeur faciale, tu gagnes <b>11:1</b>. Chaque paire coûte le même montant que ta mise.</li><li>En cas d'égalité, les paris Joueur et Banque sont remboursés.</li><li>Les ronds en bas montrent les derniers résultats (bleu Joueur, rouge Banque, vert Égalité).</li></ul>`,[['J','Parier Joueur'],['B','Parier Banque'],['E','Parier Égalité'],['Espace','Distribuer'],['1–5','Choisir un jeton']]],
  hilo:['⇅ Hi-Lo',`<p>Devine si la prochaine carte sera <b>plus haute</b> ou <b>plus basse</b>.</p><ul><li>L'As est la plus basse, le Roi la plus haute.</li><li>Chaque bonne réponse augmente le multiplicateur ; encaisse quand tu veux.</li><li>Tu peux <b>passer</b> une carte difficile.</li><li><b>Encaisser auto</b> : la partie s'encaisse seule dès que le multiplicateur choisi est atteint.</li></ul>`,[['Espace','Commencer / encaisser'],['↑','Plus haut'],['↓','Plus bas'],['P','Passer']]]};
 function helpOpen(g){g=HELP[g]?g:(HELP[game]?game:'blackjack');const H=HELP[g];$('#helpT').firstChild.textContent=H[0];
@@ -1490,7 +1522,7 @@ if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pick
 function say(t){if(muted||prefs.voice===false||!('speechSynthesis' in window))return;try{const u=new SpeechSynthesisUtterance(t);u.lang='fr-FR';if(frVoice)u.voice=frVoice;u.rate=1.04;u.pitch=1;u.volume=Math.min(1,prefs.vol??.8);speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 const rAnn=n=>n===0?'Zéro':n+', '+(RED.has(n)?'rouge':'noir')+', '+(n%2?'impair':'pair')+', '+(n<=18?'manque':'passe');
 addEventListener('beforeunload',e=>{try{if(anyBusy()){e.preventDefault();e.returnValue=''}}catch(x){}});
-var DCH=st.get('lf_dh',[])||[];function dHistR(){const e=$('#dHist');if(e)e.innerHTML=DCH.map(([r,w])=>`<span style="color:${w?'#3ddc84':'#ff8a8a'}">${Number(r).toFixed(2)}</span>`).join('')}setTimeout(dHistR,0);
+var DCH=(st.get('lf_sbh',[])||[]).filter(x=>x&&x.d);function dHistR(){const e=$('#dHist');if(e)e.innerHTML=DCH.map(x=>{const t=x.d[0]+x.d[1]+x.d[2],tr=x.d[0]===x.d[1]&&x.d[1]===x.d[2];return `<span class="sbh ${x.w?'w':'l'}" title="${x.d.join(' · ')}">${tr?'T':''}${t}<small>${t>=11?'G':'P'}</small></span>`}).join('')}setTimeout(dHistR,0);
 const ANN={vz:['Voisins du zéro',[['x0-2-3',2],['x4-7',1],['x12-15',1],['x18-21',1],['x19-22',1],['x32-35',1],['x25-26-28-29',2]]],ti:['Tiers du cylindre',[['x5-8',1],['x10-11',1],['x13-16',1],['x23-24',1],['x27-30',1],['x33-36',1]]],or:['Orphelins',[['n1',1],['x6-9',1],['x14-17',1],['x17-20',1],['x31-34',1]]],jz:['Jeu zéro',[['x0-3',1],['x12-15',1],['n26',1],['x32-35',1]]]};
 function annNums(a){const s=new Set();ANN[a][1].forEach(([k])=>(k[0]==='n'?[k.slice(1)]:k.slice(1).split('-')).forEach(n=>s.add(+n)));return s}
 function annHl(a){document.querySelectorAll('#rBoard .rc.ann').forEach(c=>c.classList.remove('ann'));if(!a||!ANN[a]||(a==='vn'&&RL.vn))return;const s=annNums(a);document.querySelectorAll('#rBoard .rc').forEach(c=>{const k=c.dataset.k;if(k[0]==='n'&&s.has(+k.slice(1)))c.classList.add('ann')})}
@@ -1763,10 +1795,19 @@ function dStr(){const d=PK.d,b=PK.b;let s;
   s=cat>bc?[0,.5,.72,.82,.86,.9,.95,.98,1][cat]:.18;
   if(cat===1&&bc===0){const m={};all.forEach(c=>m[c.r]=(m[c.r]||0)+1);const pr=+Object.keys(m).find(r=>m[r]===2);if(pr>=Math.max(...b.map(c=>c.r)))s=.62}}
  return Math.min(1,s+Math.random()*.15)}
-function pkR(){const a=PK.ph==='act',f=PK.ph==='face',x=PK.ante?pkBs():0;
+function pkR(){if(typeof pkAAR==='function')pkAAR();const a=PK.ph==='act',f=PK.ph==='face',x=PK.ante?pkBs():0;
  $('#pkDeal').disabled=!(PK.ph==='idle'||PK.ph==='end');$('#pkChk').disabled=!(a||f);$('#pkBet').disabled=!a||bal<x;$('#pkFold').disabled=!f;
  $('#pkChk').innerHTML=f?`Suivre ${fmt(PK.dBet)} <kbd>C</kbd>`:'Checker <kbd>C</kbd>';$('#pkBet').innerHTML=`Miser${a?' '+fmt(x):''} <kbd>R</kbd>`;try{pkEqR()}catch(e){}}
-async function pkDeal(){if(!(PK.ph==='idle'||PK.ph==='end'))return;const b=getBet();if(!b)return;setBal(-b);addXp(b);
+// Bonus AA (Casino Hold'em) : tes 2 cartes + les 3 cartes du flop
+PK.aaV=+st.get('lf_pkaa',0)||0;
+function pkAAR(){document.querySelectorAll('#pkAA button').forEach(b=>{b.classList.toggle('on',+b.dataset.v===PK.aaV);b.disabled=!(PK.ph==='idle'||PK.ph==='end')})}
+$('#pkAA').onclick=e=>{const b=e.target.closest('button');if(!b||!(PK.ph==='idle'||PK.ph==='end'))return;PK.aaV=+b.dataset.v;st.set('lf_pkaa',PK.aaV);pkAAR();sChip()};setTimeout(pkAAR,0);
+function pkAARes(){if(!PK.aa||PK.aaDone)return;PK.aaDone=1;const fl=PK.b.slice(0,3);while(fl.length<3)fl.push(PK.dk[PK.dk.length-1-(fl.length-PK.b.length)]);
+ const sc=r5([...PK.p,...fl]),cat=Math.floor(sc/15**5),hi=Math.floor(sc/15**4)%15;
+ const m=cat===8?(hi===14?100:50):cat===7?40:cat===6?30:cat===5?20:cat>=2?7:cat===1&&hi===14?7:0;
+ const nm=cat===8&&hi===14?'Quinte flush royale':cat===1?"Paire d'As":HN[cat];
+ settle('Poker · Bonus AA',PK.aa,m?PK.aa*(m+1):0);if(m)toast('Bonus AA · '+nm+' ('+m+' pour 1) : +'+fmt(PK.aa*m),'w')}
+async function pkDeal(){if(!(PK.ph==='idle'||PK.ph==='end'))return;const b=getBet();if(!b)return;const aa=PK.aaV||0;if(b+aa>bal+1e-9)return bad('Solde insuffisant ('+fmt(b+aa)+')');setBal(-b);addXp(b);if(aa)setBal(-aa);PK.aa=aa;PK.aaDone=0;
  Object.assign(PK,{ante:b,inv:b,pot:0,st:0,dBet:0,p:[],d:[],b:[],ph:'anim',dk:deck(1)});busy.poker=true;lockBet();pkR();
  const old=pkAll('#g-poker .pc');if(old.length){old.forEach((e,i)=>e.animate([{opacity:1},{transform:'translateY(-28px) scale(.9)',opacity:0}],{duration:400*sp(),delay:i*30*sp(),easing:'cubic-bezier(.5,0,.75,0)',fill:'forwards'}));await pw(430+old.length*30)}
  pkClear();pkChip('#pkDv','.pkpot',b);await pkChip('#pkPv','.pkpot',b);potSet(PK.pot=2*b);
@@ -1784,7 +1825,7 @@ async function pkBet(){if(PK.ph!=='act')return;const x=pkBs();if(bal<x)return ba
  pkSay('Suit');await pkChip('#pkDa','.pkpot',x);potSet(PK.pot+=x);await pw(450);pkNext()}
 function pkFold(){if(PK.ph!=='face')return;PK.ph='anim';pkR();PK.p.forEach(c=>c.el&&c.el.classList.add('lo'));pkEnd('me')}
 async function pkNext(){PK.st++;pkSay('');
- if(PK.st===1){pkBan('FLOP');await pw(550);const sl=pkAll('#pkB .pslot');for(let i=0;i<3;i++){const c=PK.dk.pop();PK.b.push(c);pkTo(sl[i],c);await pw(270)}await pw(700);for(let i=0;i<3;i++){pkFlip(PK.b[i]);await pw(190)}await pw(800)}
+ if(PK.st===1){pkBan('FLOP');await pw(550);const sl=pkAll('#pkB .pslot');for(let i=0;i<3;i++){const c=PK.dk.pop();PK.b.push(c);pkTo(sl[i],c);await pw(270)}await pw(700);for(let i=0;i<3;i++){pkFlip(PK.b[i]);await pw(190)}await pw(800);pkAARes()}
  else if(PK.st<4){pkBan(PK.st===2?'TURN':'RIVER');await pw(650);const c=PK.dk.pop();PK.b.push(c);pkTo(pkAll('#pkB .pslot')[PK.st+1],c);await pw(750);pkFlip(c,PK.st===3);await pw(PK.st===3?1200:850)}
  else return pkShow();
  pkLab();PK.ph='act';pkR()}
@@ -1792,7 +1833,7 @@ async function pkShow(){PK.ph='anim';pkR();pkBan('ABATTAGE','',1300);await pw(11
  const P=[...PK.p,...PK.b],D=[...PK.d,...PK.b];PK.ps=best(P);PK.ds=best(D);$('#pkDv').textContent='Croupier · '+hName(PK.ds);
  const r=PK.ps>PK.ds?'w':PK.ps===PK.ds?'p':'l',w5=best5(r==='l'?D:P);[...PK.p,...PK.d,...PK.b].forEach(c=>c.el&&c.el.classList.add(w5.includes(c)?'hi':'lo'));
  await pw(500);pkEnd(r)}
-async function pkEnd(r){const inv=PK.inv,pot=PK.pot,win=r==='w'||r==='fold',pay=win?pot:r==='p'?inv:0;
+async function pkEnd(r){pkAARes();const inv=PK.inv,pot=PK.pot,win=r==='w'||r==='fold',pay=win?pot:r==='p'?inv:0;
  const pv=$('#pkPv');pv.className='tag '+(win?'w':r==='p'?'p':'l');pv.textContent=(PK.b.length&&r!=='me'?hName(best([...PK.p,...PK.b]))+' · ':'')+{w:'Gagné',fold:'Le croupier se couche',p:'Égalité',l:'Perdu',me:'Couché'}[r];
  pkBan(win?'GAGNÉ +'+fmt(pay-inv):r==='p'?'ÉGALITÉ':r==='me'?'COUCHÉ':'PERDU',win?'w':r==='p'?'':'l',2600);
  if(pot){await pkChip('.pkpot',win||r==='p'?'#pkPv':'#pkDv',pot);potSet(0)}
@@ -2148,21 +2189,44 @@ $('#plAuto').onclick=()=>{if(PLA>0){PLA=0;plAR();return}PLA=+$('#plAN').value||2
 $('#plRisk').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(PL.balls.length)return toast('Attends que les billes soient tombées');PL.risk=b.dataset.r;$('#plRisk').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));plDraw()};
 const plRO=new ResizeObserver(plSize);plRO.observe(pc);
 // ---------- DES ----------
-const DC={dir:'under',rolling:false};
-function dUpd(){const t=+$('#dTgt').value,ch=DC.dir==='under'?t:100-t,m=Math.floor(95/ch*100)/100;$('#dTgtL').textContent=(DC.dir==='under'?'< ':'> ')+t;
- $('#dMul').textContent='×'+m.toFixed(2);$('#dChance').textContent=ch+'%';$('#dWin').textContent=fmt((+$('#bet').value||0)*m);
- $('#dBar').style.background=DC.dir==='under'?`linear-gradient(90deg,var(--grn) ${t}%,var(--red) ${t}%)`:`linear-gradient(90deg,var(--red) ${t}%,var(--grn) ${t}%)`;return{t,m}}
-$('#dTgt').oninput=dUpd;$('#bet').addEventListener('input',dUpd);
-$('#dDir').onclick=e=>{const b=e.target.closest('button');if(!b||DC.rolling)return;DC.dir=b.dataset.d;$('#dDir').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));dUpd()};
-function dAutoR(){const a=$('#dAuto');a.textContent=DC.auto>0?'⏹ Stop ('+DC.auto+')':'Auto';a.classList.toggle('on',DC.auto>0)}
+// ---------- SIC BO (3 dés) ----------
+const DC={rolling:false,auto:0},SBTP={4:60,5:30,6:17,7:12,8:8,9:6,10:6,11:6,12:6,13:8,14:12,15:17,16:30,17:60};
+const SB={k:st.get('lf_sbsel','small'),spin:0};
+const SBNM={small:'Petit',big:'Grand',odd:'Impair',even:'Pair',any3:'Triple'};
+function sbName(k){return SBNM[k]||(k[0]==='n'?'Numéro '+k.slice(1):'Total '+k.slice(1))}
+function sbOdds(k){return k==='any3'?'30:1':k[0]==='t'?SBTP[+k.slice(1)]+':1':k[0]==='n'?'1 à 3:1':'1:1'}
+// renvoie la cote gagnée (gain net en multiple de la mise) ou -1
+function sbRes(k,d){const t=d[0]+d[1]+d[2],tr=d[0]===d[1]&&d[1]===d[2];
+ if(k==='small')return !tr&&t<=10?1:-1;if(k==='big')return !tr&&t>=11?1:-1;if(k==='odd')return !tr&&t%2?1:-1;if(k==='even')return !tr&&t%2===0?1:-1;
+ if(k==='any3')return tr?30:-1;if(k[0]==='n'){const c=d.filter(x=>x===+k.slice(1)).length;return c?c:-1}if(k[0]==='t')return t===+k.slice(1)?SBTP[t]:-1;return -1}
+const sbPip=v=>{const P={1:[5],2:[1,9],3:[1,5,9],4:[1,3,7,9],5:[1,3,5,7,9],6:[1,3,4,6,7,9]}[v];return '<i class="pp">'+[1,2,3,4,5,6,7,8,9].map(i=>`<s${P.includes(i)?' class="on"':''}></s>`).join('')+'</i>'};
+const sbFace=v=>`<span class="dfc">${sbPip(v)}</span>`;
+function sbDieH(){return `<div class="die"><div class="cube">${[1,6,2,5,3,4].map(v=>`<div class="f f${v}">${sbPip(v)}</div>`).join('')}</div></div>`}
+const SBROT={1:[0,0],6:[0,180],2:[0,-90],5:[0,90],3:[-90,0],4:[90,0]};
+function sbSet(d,anim){document.querySelectorAll('#sbDice .cube').forEach((c,i)=>{const [ax,ay]=SBROT[d[i]],z=(i*37+d[i]*11)%30-15;const k=anim?SB.spin:SB.spin;c.style.transition=anim?`transform ${(1.05+i*.18)*sp()}s cubic-bezier(.2,.75,.25,1)`:'none';c.style.transform=`rotateZ(${z}deg) rotateX(${ax+360*k*(i%2?1:-1)}deg) rotateY(${ay+360*k}deg)`})}
+function sbUI(){const k=SB.k;document.querySelectorAll('[data-k]').forEach(b=>{if(b.closest('#sbG,#sbN,#sbT,#sbFelt'))b.classList.toggle('on',b.dataset.k===k)});$('#sbSelL').textContent=sbName(k)+' · '+sbOdds(k);
+ const b=+$('#bet').value||0;$('#dRoll').innerHTML=`Lancer les dés <kbd>Espace</kbd>`}
+function sbInit(){$('#sbN').innerHTML=[1,2,3,4,5,6].map(n=>`<button data-k="n${n}" aria-label="Numéro ${n}">${sbFace(n)}</button>`).join('');
+ $('#sbT').innerHTML=Object.keys(SBTP).map(t=>`<button data-k="t${t}"><b>${t}</b><small>${SBTP[t]}:1</small></button>`).join('');
+ $('#sbFelt').innerHTML=`<div class="r1"><button data-k="small"><b>PETIT</b><small>4 à 10 · 1 pour 1</small><em>perd sur un triple</em></button><button data-k="odd"><b>IMPAIR</b><small>1 pour 1</small></button><button data-k="any3" class="tr"><b>TRIPLE</b><span>${[1,2,3,4,5,6].map(sbFace).join('')}</span><small>30 pour 1</small></button><button data-k="even"><b>PAIR</b><small>1 pour 1</small></button><button data-k="big"><b>GRAND</b><small>11 à 17 · 1 pour 1</small><em>perd sur un triple</em></button></div>
+  <div class="r2">${Object.keys(SBTP).map(t=>`<button data-k="t${t}"><b>${t}</b><small>${SBTP[t]} pour 1</small></button>`).join('')}</div>
+  <div class="r3">${[1,2,3,4,5,6].map(n=>`<button data-k="n${n}">${sbFace(n)}<small>1 à 3 pour 1</small></button>`).join('')}</div>`;
+ $('#sbDice').innerHTML=sbDieH()+sbDieH()+sbDieH();const last=DCH[0];sbSet(last&&last.d?last.d:[5,3,6],false);sbUI()}
+document.addEventListener('click',e=>{const b=e.target.closest('#sbG [data-k],#sbN [data-k],#sbT [data-k],#sbFelt [data-k]');if(!b||DC.rolling||DC.auto>0)return;SB.k=b.dataset.k;st.set('lf_sbsel',SB.k);sbUI();sChip()});
+function dAutoR(){const a=$('#dAuto');a.textContent=DC.auto>0?'Stop ('+DC.auto+')':'Auto';a.classList.toggle('on',DC.auto>0)}
 $('#dAuto').onclick=()=>{if(DC.auto>0){DC.auto=0;dAutoR();return}DC.auto=+$('#dAutoN').value||10;dAutoR();if(!DC.rolling)dRoll()};
-function dRoll(){if(DC.rolling)return;const b=getBet();if(!b){if(DC.auto){DC.auto=0;dAutoR()}return}const {t,m}=dUpd();setBal(-b);addXp(b);DC.rolling=true;busy.dice=true;lockBet();$('#dRoll').disabled=true;
- const r=Math.floor(Math.random()*10000)/100,win=DC.dir==='under'?r<t:r>t,el=$('#dRes');el.className='dres rl';let k=0;
- const iv=setInterval(()=>{el.textContent=(Math.random()*100).toFixed(2);nz(.03,{f:1500+Math.random()*1800,q:3,v:.3});if(++k>=12*sp()){clearInterval(iv);
-  el.textContent=r.toFixed(2);el.className='dres land '+(win?'w':'l');$('#dMark').style.left=r+'%';
-  $('#dMsg').textContent=win?'Gagné ! +'+fmt(b*m-b):'Perdu — '+r.toFixed(2)+(DC.dir==='under'?' n\'est pas sous ':' n\'est pas au-dessus de ')+t;
-  settle('Dés '+r.toFixed(2),b,win?Math.round(b*m*100)/100:0);DCH.unshift([r,win]);DCH=DCH.slice(0,12);st.set('lf_dh',DCH);dHistR();DC.rolling=false;busy.dice=false;lockBet();$('#dRoll').disabled=false;if(DC.auto>0){DC.auto--;dAutoR();if(DC.auto>0)setTimeout(()=>{if(game==='dice'&&DC.auto>0&&!DC.rolling)dRoll();else{DC.auto=0;dAutoR()}},450*sp())}}},55)}
-$('#dRoll').onclick=dRoll;
+function dRoll(){if(DC.rolling)return;const b=getBet();if(!b){if(DC.auto){DC.auto=0;dAutoR()}return}setBal(-b);addXp(b);DC.rolling=true;busy.dice=true;lockBet();$('#dRoll').disabled=true;
+ const d=[0,0,0].map(()=>1+(Math.random()*6|0)),k=SB.k,o=sbRes(k,d),t=d[0]+d[1]+d[2],tr=d[0]===d[1]&&d[1]===d[2];
+ document.querySelectorAll('#sbFelt .hit').forEach(x=>x.classList.remove('hit'));$('#dMsg').textContent='Les dés roulent…';
+ const dome=$('#sbDome');dome.classList.remove('shk');void dome.offsetWidth;dome.classList.add('shk');SB.spin+=2;sbSet(d,true);
+ let n=0;const iv=setInterval(()=>{nz(.04,{f:1400+Math.random()*1600,q:3,v:.25});if(++n>9)clearInterval(iv)},70);
+ setTimeout(()=>{sThunk();const pay=o>0?Math.round(b*(o+1)*100)/100:0;
+  ['small','big','odd','even','any3','t'+t,...new Set(d.map(x=>'n'+x))].forEach(kk=>{if(sbRes(kk,d)>0)document.querySelectorAll(`#sbFelt [data-k="${kk}"]`).forEach(x=>x.classList.add('hit'))});
+  $('#dMsg').textContent=`${d.join(' · ')} = ${t}${tr?' · TRIPLE':''} — `+(o>0?`${sbName(k)} gagne ${o} pour 1 : +${fmt(pay-b)}`:`${sbName(k)} perd`);
+  settle('Dés Sic Bo · '+sbName(k),b,pay);DCH.unshift({d,w:o>0});DCH=DCH.slice(0,14);st.set('lf_sbh',DCH);dHistR();
+  DC.rolling=false;busy.dice=false;lockBet();$('#dRoll').disabled=false;
+  if(DC.auto>0){DC.auto--;dAutoR();if(DC.auto>0)setTimeout(()=>{if(game==='dice'&&DC.auto>0&&!DC.rolling)dRoll();else{DC.auto=0;dAutoR()}},700*sp())}},(1.05+2*.18)*sp()*1000+80)}
+$('#dRoll').onclick=dRoll;setTimeout(sbInit,0);
 // ---------- HI-LO ----------
 const HL={on:false,card:null,mul:1,bet:0,hist:[],steps:0};
 const hv=c=>c.r===14?1:c.r;
@@ -2822,7 +2886,7 @@ async function initFb(){if(!CFG)return;try{if(!window.firebase){const v='https:/
  firebase.initializeApp(CFG);fb={auth:firebase.auth(),db:firebase.database()};fb.auth.onAuthStateChanged(onUser);offListen();annListen();presAll();wsListen();mtLobby();mtView()}catch(e){console.warn(e);toast('Connexion indisponible — tu joues en invité')}}
 $('#bet').value=prefs.def;savePrefs();applyEq();saveProf();renderMe();initFb();
 if(/[?&]v=/.test(location.search)){const q=new URLSearchParams(location.search);q.delete('v');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash);if(st.get('lf_updDone',0)){st.set('lf_updDone',0);setTimeout(()=>toast('✨ Site mis à jour !','w'),600)}}
-renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();if(game==='roulette')rDraw();dUpd();hlR();bjR();crHist();mnR();pkClear();pkR();
+renderBal();lvl();renderHist();checkBonus();if(/[?&]paye=1/.test(location.search)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('✅ Paiement reçu, merci ! Ton article sera activé très vite.','w'),800)}rBoard();rHist();if(game==='roulette')rDraw();hlR();bjR();crHist();mnR();pkClear();pkR();
 // ---------- MAINS DU CROUPIER ----------
 const DHSVG=`<svg viewBox="0 0 100 170" aria-hidden="true"><defs><linearGradient id="dhSk" x1="0" x2="1"><stop offset="0" stop-color="#c98d66"/><stop offset=".45" stop-color="#f3c9a6"/><stop offset="1" stop-color="#c68a63"/></linearGradient><linearGradient id="dhSl" x1="0" x2="1"><stop offset="0" stop-color="#08080a"/><stop offset=".5" stop-color="#2b2b33"/><stop offset="1" stop-color="#08080a"/></linearGradient></defs>
 <path d="M20 0h60l-5 58H25z" fill="url(#dhSl)"/><path d="M50 0v56" stroke="#ffffff10" stroke-width="1"/>
@@ -2888,7 +2952,7 @@ const HG=[['blackjack','Blackjack','Bats le croupier sans dépasser 21 · sabot 
  ['crash','Crash','Encaisse avant que la courbe explose',['Populaire'],'linear-gradient(160deg,#1a1430,#0a0814)'],
  ['mines','Mines','Trouve les diamants, évite les bombes',[],'radial-gradient(circle at 50% 50%,#174634,#081a12)'],
  ['plinko','Plinko','Lâche la bille et vise les bords',[],'radial-gradient(circle at 50% 0,#3a2a6a,#120c26)'],
- ['dice','Dés','Choisis ta chance et ton multiplicateur',[],'radial-gradient(circle at 50% 40%,#6a1a1a,#250808)'],
+ ['dice','Sic Bo','Trois dés sous la cloche : Petit, Grand, totaux, triples',[],'radial-gradient(circle at 50% 40%,#6a1a1a,#250808)'],
  ['hilo','Hi-Lo','Plus haut ou plus bas ? Enchaîne les cartes',[],'radial-gradient(circle at 50% 40%,#5a3a10,#1f1305)'],
  ['baccarat','Baccarat','Joueur, Banque ou Égalité · sabot de 8 jeux',['Nouveau'],'radial-gradient(circle at 50% 30%,#7a1020,#2a0408)']];
 function hmBuild(){$('#hmGames').innerHTML=HG.map(([g,n,d,tags,bg])=>`<button class="gcard" data-go="${g}" style="--ga:${bg}"><span class="gonl" data-gonl="${g}" hidden></span><div class="gart"><div class="gtags">${tags.map(t=>{const[k,v]=t.includes(':')?t.split(':'):['',t];return`<i class="${k}">${v}</i>`}).join('')}</div><svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid meet">${HART[g]}</svg></div><div class="gb"><h3>${n}</h3><p>${d}</p></div><span class="gplay">▶</span></button>`).join('')}
