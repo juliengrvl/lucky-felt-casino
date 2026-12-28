@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="app/icon-32.png">
-<meta name="lf-version" content="20261226171639">
+<meta name="lf-version" content="20261228210244">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -555,6 +555,28 @@ nav.canl .navar.l,nav.canr .navar.r{display:flex}.navar:hover{color:#fff}
 .waburn{display:flex;align-items:center;gap:4px;min-height:0;--cw:clamp(22px,4cqw,40px)}.waburn:empty{display:none}.waburn small{font:700 10px Sora;color:#f3e2b0;opacity:.7;margin-right:4px;letter-spacing:.1em}.waburn .card{margin-left:calc(var(--cw)*-.5)}
 @media (max-width:700px){#g-war .rules{display:none}}
 #waMsg{white-space:normal;text-align:center;max-width:92%;line-height:1.3}
+/* ---- grands gains machine à sous ---- */
+.slbw{--c1:#ffe27a;--c2:#c8932b;background:radial-gradient(circle at 50% 45%,color-mix(in srgb,var(--c2) 32%,#000d) 0,#000e 70%);transition:background .5s;isolation:isolate}
+.slbw .slfx,.slnice .slfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.slrays{position:absolute;left:50%;top:50%;width:max(260%,900px);aspect-ratio:1;translate:-50% -50%;background:repeating-conic-gradient(from 0deg,color-mix(in srgb,var(--c1) 38%,transparent) 0 7deg,transparent 7deg 20deg);-webkit-mask:radial-gradient(circle,#000 0,#0000 38%);mask:radial-gradient(circle,#000 0,#0000 38%);animation:raysp 16s linear infinite;z-index:0;pointer-events:none}
+@keyframes raysp{to{rotate:360deg}}
+.slbw>h4,.slbw>b,.slbw>small,.slbwin{position:relative;z-index:2}
+.slbwin{display:grid;justify-items:center;gap:4px}
+.slbw h4{background:linear-gradient(#fff 8%,var(--c1) 45%,var(--c2) 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0009) drop-shadow(0 0 22px var(--c2));letter-spacing:.04em}
+@media (max-width:700px){.slbw h4{font-size:min(8.4vw,40px)!important;padding:0 6px;letter-spacing:0!important}.slbw b{font-size:min(9vw,38px)}}
+.slbw h4.pop{animation:bwpop .6s cubic-bezier(.2,1.7,.4,1)}
+@keyframes bwpop{0%{transform:scale(.25) rotate(-7deg);opacity:0}55%{transform:scale(1.22) rotate(2deg);opacity:1}100%{transform:none}}
+.slbw small{color:#fff;opacity:.85;font-size:12px;text-shadow:0 1px 3px #000}.slbw b{font-size:clamp(26px,8cqh,60px);text-shadow:0 0 20px var(--c1),0 3px 0 #0009}
+.slbw b.fin{animation:bwfin .9s ease-in-out infinite alternate}@keyframes bwfin{to{transform:scale(1.07);text-shadow:0 0 34px var(--c1),0 3px 0 #0009}}
+.bwfl{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 45%,#fff 0,color-mix(in srgb,var(--c1) 60%,transparent) 30%,transparent 70%);animation:bwfl .55s ease-out forwards}
+@keyframes bwfl{from{opacity:.95}to{opacity:0}}
+.slbw.out{animation:bwout .3s forwards}@keyframes bwout{to{opacity:0;transform:scale(1.05)}}
+#slot.slshake{animation:slshk .45s}
+@keyframes slshk{10%,50%{transform:translate(-6px,2px) rotate(-.5deg)}30%,70%{transform:translate(6px,-2px) rotate(.5deg)}90%{transform:translate(-2px,1px)}}
+#slot.slcel{box-shadow:0 0 0 3px var(--slc,#ffd970),0 0 50px 10px color-mix(in srgb,var(--slc,#ffd970) 60%,transparent)!important;transition:box-shadow .4s}
+.slnice{position:absolute;inset:0;z-index:5;pointer-events:none;display:grid;place-items:center;overflow:hidden;border-radius:14px}
+.slnice span{position:relative;z-index:2;font:900 clamp(22px,7cqh,48px)/1 Cinzel,serif;background:linear-gradient(#fff,#ffe27a 50%,#c8932b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000a) drop-shadow(0 0 14px #ffb300);animation:nicein 1.8s forwards}
+@keyframes nicein{0%{transform:scale(.4);opacity:0}14%{transform:scale(1.15);opacity:1}24%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-24px) scale(.95)}}
 /* ---- machine à sous plus grande ---- */
 #slot{gap:4px;padding:6px 12px 8px}
 #slot .sltop{font-size:clamp(16px,3.4cqh,28px)}#slot .sltop small{margin-top:1px}
@@ -2405,9 +2427,57 @@ function slMark(ws,sc){const cells=$('#reels').querySelectorAll('.reel');const o
  $('#slLines').innerHTML=ws.filter(w=>w.li>=0).map(w=>`<polyline points="${slPts(SLL[w.li])}" stroke="${SLCOL[w.li%10]}"/>`).join('');document.querySelectorAll('.slind i').forEach(e=>e.classList.toggle('on',ws.some(w=>w.li===+e.dataset.l)))}
 function slCount(el,to,pre,ms){const t0=performance.now();return new Promise(res=>{const f=n=>{const k=Math.min(1,(n-t0)/ms);el.textContent=pre+fmt(Math.round(to*k*(2-k)*100)/100);if(k<1){if(Math.random()<.3)tone(900+k*600,.02,'square',.012);requestAnimationFrame(f)}else res()};requestAnimationFrame(f)})}
 function slBig(title,amt,sub){return new Promise(res=>{const d=document.createElement('div');d.className='slbig';d.id='slBig';d.innerHTML=`<h4>${title}</h4>${amt?'<b>+0</b>':''}<small>${sub||'Touche pour continuer'}</small>`;$('#reels').append(d);
- for(let i=0;i<36;i++){const c=document.createElement('i');c.className='coin';c.style.left=Math.random()*100+'%';c.style.animationDuration=1.1+Math.random()*1.4+'s';c.style.animationDelay=Math.random()*1.6+'s';d.append(c)}
- [523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.06),i*110));let done=false;const end=()=>{if(done)return;done=true;d.remove();res()};
+ d.classList.add('slbw');d.insertAdjacentHTML('afterbegin','<div class="slrays"></div>');const fx=slFx(d);fx.fountain(22);fx.rate=5;setTimeout(()=>fx.rate=0,1800);
+ [523,659,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle',.06),i*110));let done=false;const end=()=>{if(done)return;done=true;fx.kill();d.remove();res()};
  (amt?slCount(d.querySelector('b'),amt,'+',2000):Promise.resolve()).then(()=>setTimeout(end,amt?1400:2200));d.onclick=end;SL.bigEnd=end})}
+
+// ---------- Grands gains : séquence animée (paliers, pièces, rayons, feux d'artifice) ----------
+const SLTIER=[[15,'GROS GAIN','#ffe27a','#c8932b'],[40,'MÉGA GAIN','#f3b8ff','#a03cff'],[100,'GAIN ÉPIQUE','#ffb3a0','#ff2a4d'],[250,'GAIN LÉGENDAIRE','#bdfcff','#00b4d8']];
+function slFx(host){const cv=document.createElement('canvas');cv.className='slfx';host.append(cv);const x=cv.getContext('2d'),dpr=Math.min(2,devicePixelRatio||1),P=[];let W=1,H=1,on=true,rate=0,acc=0,raf=0,last=performance.now();
+ const size=()=>{const r=host.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)};size();
+ const sc=()=>Math.max(.6,Math.min(1.5,W/560));
+ const coin=o=>{if(P.length>420)return;o=o||{};P.push({k:'c',x:o.x??W/2+(Math.random()-.5)*W*.35,y:o.y??H+20,vx:o.vx??(Math.random()-.5)*W*1.3,vy:o.vy??-H*(1.25+Math.random()*.85),r:(8+Math.random()*7)*sc(),ph:Math.random()*6,sp:5+Math.random()*11,life:0})};
+ const spark=(px,py,col,n,spd)=>{n=n||40;spd=spd||1;for(let i=0;i<n&&P.length<520;i++){const a=Math.random()*6.283,v=(70+Math.random()*260)*spd*sc();P.push({k:'s',x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,col,life:0,max:.7+Math.random()*.8})}};
+ const rocket=col=>P.push({k:'r',x:W*(.15+Math.random()*.7),y:H+10,vx:(Math.random()-.5)*80,vy:-H*(1.15+Math.random()*.35),col,life:0,fuse:.5+Math.random()*.3});
+ const step=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;if(rate>0){acc+=rate*dt;while(acc>=1){acc--;coin()}}
+  x.clearRect(0,0,W,H);
+  for(let i=P.length-1;i>=0;i--){const p=P[i];p.life+=dt;
+   if(p.k==='c'){p.vy+=H*2.3*dt;p.x+=p.vx*dt*.5;p.y+=p.vy*dt;p.ph+=p.sp*dt;if(p.y>H+40&&p.vy>0){P.splice(i,1);continue}
+    const sx=Math.cos(p.ph);x.save();x.translate(p.x,p.y);x.rotate(p.vx*.0006);x.scale(Math.max(.07,Math.abs(sx)),1);
+    const g=x.createRadialGradient(-p.r*.35,-p.r*.35,1,0,0,p.r);g.addColorStop(0,'#fffbe0');g.addColorStop(.4,sx>0?'#ffd84d':'#eaa818');g.addColorStop(1,'#8a5600');
+    x.fillStyle=g;x.beginPath();x.arc(0,0,p.r,0,6.283);x.fill();x.strokeStyle='#a8720c';x.lineWidth=p.r*.15;x.beginPath();x.arc(0,0,p.r*.7,0,6.283);x.stroke();x.restore()}
+   else if(p.k==='s'){p.vy+=240*dt;p.vx*=.986;p.x+=p.vx*dt;p.y+=p.vy*dt;const a=1-p.life/p.max;if(a<=0){P.splice(i,1);continue}x.globalAlpha=a;x.fillStyle=p.col;x.beginPath();x.arc(p.x,p.y,1.6+a*2,0,6.283);x.fill();x.globalAlpha=1}
+   else{p.vy+=H*.85*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;x.fillStyle='#fff6d0';x.beginPath();x.arc(p.x,p.y,2.4,0,6.283);x.fill();if(Math.random()<.6)P.push({k:'s',x:p.x,y:p.y,vx:(Math.random()-.5)*30,vy:30,col:'#ffcf6a',life:0,max:.35});
+    if(p.life>p.fuse){P.splice(i,1);spark(p.x,p.y,p.col,70,1.15);spark(p.x,p.y,'#ffffff',22,.55);nz(.25,{f:180,q:.7,v:.18})}}}
+  if(on||P.length)raf=requestAnimationFrame(step);else cv.remove()};
+ raf=requestAnimationFrame(step);
+ return{coin,spark,rocket,fountain(n){for(let i=0;i<n;i++)coin()},set rate(v){rate=v},stop(){on=false;rate=0},kill(){on=false;cancelAnimationFrame(raf);cv.remove()},get W(){return W},get H(){return H}}}
+function slShake(){const s=$('#slot');s.classList.remove('slshake');void s.offsetWidth;s.classList.add('slshake')}
+function slBigWin(amt,bet,o){o=o||{};return new Promise(res=>{$('#slBig')?.remove();
+ const quick=prefs.fast||SL.turbo||SL.auto>0,X=amt/(bet||1);let T=SLTIER.filter(t=>X>=t[0]);if(!T.length)T=[SLTIER[0]];
+ const d=document.createElement('div');d.className='slbig slbw';d.id='slBig';d.innerHTML='<div class="slrays"></div><div class="slbwin"><h4></h4><b>+0</b><small>&nbsp;</small></div>';$('#reels').append(d);
+ const fx=slFx(d),h=d.querySelector('h4'),B=d.querySelector('b'),sm=d.querySelector('small'),slot=$('#slot');slot.classList.add('slcel');
+ const segs=T.map((t,i)=>({t,i,a:i?t[0]*bet:0,z:i+1<T.length?T[i+1][0]*bet:amt,ms:(quick?750:1500)+(i+1===T.length?(quick?300:700):0)}));
+ let si=-1,t0=0,counting=true,done=false,rk=0,lastTick=0;
+ const setTier=i=>{const t=T[i];si=i;d.style.setProperty('--c1',t[2]);d.style.setProperty('--c2',t[3]);slot.style.setProperty('--slc',t[3]);h.textContent=t[1];h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');
+  const f=document.createElement('i');f.className='bwfl';d.append(f);setTimeout(()=>f.remove(),600);slShake();
+  fx.fountain(16+i*12);fx.spark(fx.W/2,fx.H*.42,t[2],50+i*25,1+i*.2);fx.rate=7+i*9;clearInterval(rk);if(i>=2||o.fw)rk=setInterval(()=>fx.rocket([t[2],'#fff3a0','#7df9ff','#ff7ab8'][Math.random()*4|0]),quick?420:620);
+  const k=2**((i*3)/12);[523,659,784,1047].forEach((q,j)=>tone(q*k,.32,'triangle',.06,j*.07));tone(130*k,.5,'sawtooth',.03);nz(.35,{f:900,q:.5,v:.12});vib&&vib([40,30,60])};
+ const fmtV=v=>'+'+fmt(Math.round(v*100)/100);
+ const finish=()=>{if(!counting)return;counting=false;if(si!==T.length-1)setTier(T.length-1);B.textContent=fmtV(amt);B.classList.add('fin');
+  if(o.title){h.textContent=o.title;h.classList.remove('pop');void h.offsetWidth;h.classList.add('pop');d.style.setProperty('--c1','#fff3a0');d.style.setProperty('--c2','#ff9f1a');slot.style.setProperty('--slc','#ffb300');clearInterval(rk);rk=setInterval(()=>fx.rocket(['#ffd970','#ff5b5b','#7df9ff','#c58bff'][Math.random()*4|0]),300)}
+  fx.fountain(30);fx.spark(fx.W/2,fx.H*.55,'#fff',40,1.3);[523,659,784,1047,1319,1568].forEach((q,j)=>tone(q,.4,'triangle',.06,j*.09));
+  sm.textContent=o.sub?o.sub+' · touche pour continuer':'Touche pour continuer';setTimeout(()=>{fx.rate=0},1400);setTimeout(close,quick?1500:3200)};
+ const close=()=>{if(done)return;done=true;clearInterval(rk);fx.stop();d.classList.add('out');slot.classList.remove('slcel');setTimeout(()=>{fx.kill();d.remove();res()},300)};
+ const tap=()=>{counting?finish():close()};d.onclick=tap;SL.bigEnd=tap;
+ const run=n=>{if(!counting||done)return;if(si<0){setTier(0);t0=n}let sg=segs[si],k=Math.min(1,(n-t0)/sg.ms);const v=sg.a+(sg.z-sg.a)*(1-(1-k)**2);B.textContent=fmtV(v);
+  if(n-lastTick>70){lastTick=n;tone(700+((si+k)/T.length)*900,.03,'square',.013)}
+  if(k>=1){if(si+1<T.length){setTier(si+1);t0=n}else return finish()}requestAnimationFrame(run)};
+ requestAnimationFrame(run)})}
+// Beau gain (×5 à ×15) : bandeau + gerbe de pièces sans bloquer le jeu ; petits gains (×2) : étincelles
+function slNice(label){const d=document.createElement('div');d.className='slnice';d.innerHTML=label?`<span>${label}</span>`:'';$('#reels').append(d);const fx=slFx(d);
+ if(label){fx.fountain(18);fx.spark(fx.W/2,fx.H/2,'#ffe27a',40);[784,988,1319].forEach((q,j)=>tone(q,.2,'triangle',.05,j*.08))}else{fx.spark(fx.W/2,fx.H/2,'#ffe27a',26,.8);fx.fountain(5)}
+ setTimeout(()=>fx.stop(),400);setTimeout(()=>{fx.kill();d.remove()},2000)}
 function slSlam(){SL.anim.forEach(a=>{if(a.playState==='running')a.finish()})}
 function slStopAuto(){SL.auto=0;slBtn()}
 // Choix des tours gratuits (comme sur les machines récentes) : même espérance, volatilité différente
@@ -2454,18 +2524,18 @@ async function slHold(b){const L=new Map();SL.g.forEach((col,c)=>col.forEach((id
  const grand=L.size===SLC;let tot=0;W.className='slwin w';W.textContent=grand?'GRILLE COMPLÈTE — GRAND JACKPOT !':'Collecte…';await slW(400);
  const cells=[...$('#reels').querySelectorAll('.reel')].map(rl=>[...rl.querySelectorAll('.sc')]);
  for(let c=0;c<5;c++)for(let r=0;r<SLR;r++){const i=c*SLR+r;if(!L.has(i))continue;const v=L.get(i),amt=typeof v==='string'?slJpv(v,b):Math.round(v*b*100)/100;tot=Math.round((tot+amt)*100)/100;cells[c][r].classList.add('hsc');W.textContent='Collecte : +'+fmt(tot);tone(880+Math.min(19,c*SLR+r)*40,.06,'square',.02);if(typeof v==='string')await slBig(v,amt,'Jackpot '+v);else await slW(120)}
- let gj=0;if(grand){gj=slJpv('GRAND',b);SL.jp=Math.max(SLJP0,Math.round((SL.jp-gj)*100)/100);st.set('lf_sljp',SL.jp);slJpR();tot=Math.round((tot+gj)*100)/100;await slBig('GRAND JACKPOT',gj,'Grille complète !')}
+ let gj=0;if(grand){gj=slJpv('GRAND',b);SL.jp=Math.max(SLJP0,Math.round((SL.jp-gj)*100)/100);st.set('lf_sljp',SL.jp);slJpR();tot=Math.round((tot+gj)*100)/100;await slBigWin(gj,b,{title:'GRAND JACKPOT',sub:'Grille complète',fw:1})}
  $('#slot').classList.remove('hsm');return{tot,grand,n:L.size}}
 async function slEnd(b,free){const r=slEval(SL.g,SLT,slLb(SLT,b,SL.nl,slBoth()),b,free?(SL.fs.m||SLT.fsm):1,SL.nl,{ways:slWays(),both:slBoth(),lucky:free&&SL.lucky!=null?SL.lucky:undefined});let pay=r.tot,jp=0,hs=null;
  if(r.wins.some(w=>w.sym===SLT.top&&w.n===5)){jp=slJpv('GRAND',b);SL.jp=Math.max(SLJP0,Math.round((SL.jp-jp)*100)/100);st.set('lf_sljp',SL.jp);slJpR();pay=Math.round((pay+jp)*100)/100}
  const W=$('#slWin');if(pay>0||r.sc.length>=3){$('#slot').classList.add('won');slMark(r.wins,r.sc.length>=3?r.sc:[])}
  if(pay>0){W.className='slwin w';tone(660,.1,'triangle',.05);setTimeout(()=>tone(990,.14,'triangle',.05),90)}else{W.className='slwin';W.textContent=r.co.length>=SLT.hsn?'':free?'Tour gratuit sans gain':'BONNE CHANCE'}
  const x0=pay/b;
- if(jp)await slBig('JACKPOT !',pay,'Jackpot progressif remporté');
- else if(x0>=100)await slBig('GAIN ÉPIQUE',pay);else if(x0>=40)await slBig('MÉGA GAIN',pay);else if(x0>=15)await slBig('GROS GAIN',pay);
- else if(pay>0)await slCount(W,pay,free?'Tour gratuit +':'Gagné +',Math.min(1200,300+x0*120));
+ if(jp)await slBigWin(pay,b,{title:'JACKPOT !',sub:'Jackpot progressif',fw:1});
+ else if(x0>=15)await slBigWin(pay,b);
+ else if(pay>0)(x0>=5?slNice('BEAU GAIN'):x0>=2&&slNice('')),await slCount(W,pay,free?'Tour gratuit +':'Gagné +',Math.min(1200,300+x0*120));
  if(r.co.length>=SLT.hsn){if(pay>0)await slW(700);hs=await slHold(b);pay=Math.round((pay+hs.tot)*100)/100;SL.hs=null;SL.cv=SL.g.map(col=>col.map(()=>0));slDraw();
-  W.className='slwin w';W.textContent='Hold & Spin : +'+fmt(hs.tot);if(hs.tot>=b*15&&!hs.grand)await slBig('BONUS HOLD & SPIN',hs.tot,hs.n+' pièces collectées')}
+  W.className='slwin w';W.textContent='Hold & Spin : +'+fmt(hs.tot);if(hs.tot>=b*15&&!hs.grand)await slBigWin(hs.tot,b,{sub:'Hold & Spin · '+hs.n+' pièces'})}
  {const sv=$('#slStop').value,X=+sv||0;if(SL.auto>0){SL.aNet=r2((SL.aNet||0)+pay-(free?0:b));const LL=+$('#slLoss').value||0;
   if(X>0&&pay>=b*X){slStopAuto();setTimeout(()=>toast('⏹ Auto arrêté : gain ×'+(Math.floor(pay/b*10)/10).toLocaleString('fr-FR')+' !','w'),300)}
   else if(sv==='b'&&(hs||r.fs)){slStopAuto();setTimeout(()=>toast('⏹ Auto arrêté : bonus déclenché !','w'),300)}
@@ -2476,7 +2546,7 @@ async function slEnd(b,free){const r=slEval(SL.g,SLT,slLb(SLT,b,SL.nl,slBoth()),
  if(SL.fs)st.set('lf_slfs',SL.fs);
  if(pay>0)W.textContent=(free?'Tour gratuit +':'Gagné +')+fmt(pay);
  if(r.fs){[784,988,1175,1568].forEach((f,i)=>setTimeout(()=>tone(f,.2,'sine',.06),i*130));if(free)await slBig('+'+fsAdd+' TOURS !',0,'Tours gratuits relancés');else{const o=await slFsPick(r.fs);Object.assign(SL.fs,o);SL.fs.tot=o.n;st.set('lf_slfs',SL.fs);slFsR();slLbR()}}
- let fsEnd=false;if(free&&SL.fs&&SL.fs.n<=0){fsEnd=true;const tw=SL.fs.w,tot=SL.fs.tot;log('Tours gratuits ×'+tot,0,tw);SL.fs=null;st.set('lf_slfs',null);if(tw>0){sWin();await slBig('BONUS TERMINÉ',tw,tot+' tours gratuits')}}
+ let fsEnd=false;if(free&&SL.fs&&SL.fs.n<=0){fsEnd=true;const tw=SL.fs.w,tot=SL.fs.tot;log('Tours gratuits ×'+tot,0,tw);SL.fs=null;st.set('lf_slfs',null);if(tw>0){sWin();if(tw>=b*15)await slBigWin(tw,b,{sub:'Bonus terminé · '+tot+' tours gratuits'});else await slBig('BONUS TERMINÉ',tw,tot+' tours gratuits')}}
  SL.spin=false;busy.slots=false;lockBet();slFsR();slBtn();if(!free&&pay>0&&!jp&&!hs&&!(SL.auto>0)&&!(SL.fs&&SL.fs.n>0))slGamOffer(pay);
  if(r.wins.length>1&&!fsEnd&&!hs){let i=0;const cy=()=>{if(SL.spin)return;const w=r.wins[i%r.wins.length];slMark([w],[]);W.className='slwin w';W.textContent=slWTxt(w);i++;SL.cyc=setTimeout(cy,1300)};SL.cyc=setTimeout(cy,1500)}
  const go=()=>{if(SL.spin||game!=='slots')return;if(SL.fs&&SL.fs.n>0)slSpin();else if(SL.auto>0)slSpin()};
