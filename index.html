@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="app/icon-32.png">
-<meta name="lf-version" content="20261228210244">
+<meta name="lf-version" content="20261231111315">
 <title>Lucky Cuck Casino</title>
 <meta name="claude:search" content="Lucky Cuck, casino en ligne avec jetons virtuels : blackjack, roulette, machine à sous, plinko, dés, hi-lo, crash, mines et poker Texas Hold'em face au croupier, avec mise à chaque tour et une roue bonus à tourner après chaque victoire, plus un classement des joueurs, un espace compte avec paramètres et des codes promo. On mise des jetons fictifs, on tire, on encaisse et on monte de niveau. Tapis vert feutré, or et lumière tamisée, interface compacte qui tient sur un écran de téléphone.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -577,6 +577,17 @@ nav.canl .navar.l,nav.canr .navar.r{display:flex}.navar:hover{color:#fff}
 .slnice{position:absolute;inset:0;z-index:5;pointer-events:none;display:grid;place-items:center;overflow:hidden;border-radius:14px}
 .slnice span{position:relative;z-index:2;font:900 clamp(22px,7cqh,48px)/1 Cinzel,serif;background:linear-gradient(#fff,#ffe27a 50%,#c8932b);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 #000a) drop-shadow(0 0 14px #ffb300);animation:nicein 1.8s forwards}
 @keyframes nicein{0%{transform:scale(.4);opacity:0}14%{transform:scale(1.15);opacity:1}24%{transform:scale(1)}78%{opacity:1}100%{opacity:0;transform:translateY(-24px) scale(.95)}}
+/* ---- célébration de gain par défaut ---- */
+.wplq{position:fixed;z-index:70;transform:translateX(-50%);pointer-events:none;display:grid;justify-items:center;gap:1px;padding:7px 24px 8px;border-radius:12px;background:linear-gradient(180deg,#221a09,#0d0a04);border:1.5px solid #c9a043;box-shadow:0 12px 30px #000b,inset 0 1px 0 #ffe9a855,0 0 0 4px #0006;overflow:hidden;animation:wplq 2s cubic-bezier(.2,.9,.3,1) forwards}
+.wplq small{font:700 10px Sora,sans-serif;letter-spacing:.3em;color:#d9b65e}
+.wplq b{font:800 clamp(20px,2.3vw,30px) Sora,sans-serif;color:#fff3c4;text-shadow:0 0 12px #ffcf5a77;font-variant-numeric:tabular-nums;line-height:1.1}
+.wplq::after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff5 50%,transparent 65%);transform:translateX(-130%);animation:wshine 1.1s .2s ease-out forwards}
+.wplq.l1{border-color:#f2c14e;box-shadow:0 12px 30px #000b,inset 0 1px 0 #ffe9a866,0 0 0 4px #0006,0 0 28px #f2c14e55}
+.wplq.l2{border:2px solid #ffd970;background:linear-gradient(180deg,#3d2807,#150d02);box-shadow:0 12px 34px #000c,inset 0 1px 0 #ffe9a888,0 0 0 4px #0006,0 0 40px #f2c14e88}.wplq.l2 b{font-size:clamp(24px,3vw,38px)}.wplq.l2 small{color:#ffe08a}
+@keyframes wplq{0%{opacity:0;transform:translate(-50%,-16px) scale(.92)}10%{opacity:1;transform:translate(-50%,0) scale(1.05)}18%{transform:translate(-50%,0) scale(1)}82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-10px)}}
+@keyframes wshine{to{transform:translateX(130%)}}
+.wchip{position:fixed;left:0;top:0;z-index:71;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,var(--c) 0 36%,#fff 37% 43%,var(--c) 44% 64%,transparent 65%),repeating-conic-gradient(var(--c) 0 22.5deg,#f4f4f4 22.5deg 45deg);box-shadow:0 3px 6px #0009,inset 0 0 0 1.5px #0004}
+#balb.wpul{animation:wpul .35s ease-out}@keyframes wpul{40%{transform:scale(1.08);box-shadow:0 0 0 2px #f2c14e,0 0 18px #f2c14e88}}
 /* ---- machine à sous plus grande ---- */
 #slot{gap:4px;padding:6px 12px 8px}
 #slot .sltop{font-size:clamp(16px,3.4cqh,28px)}#slot .sltop small{margin-top:1px}
@@ -1422,7 +1433,8 @@ input[type=range]{accent-color:var(--gold);height:28px}
    <div class="set"><span>Volume de l'ambiance<small id="sAvolV">50 %</small></span><input type="range" id="sAvol" min="0" max="100" step="5" aria-label="Volume de l'ambiance"></div>
    <div class="set" id="sVoiceRow"><span>Voix du croupier<small>Annonce les numéros et les résultats</small></span><button class="sw" id="sVoice" aria-label="Voix du croupier"></button></div>
    <div class="set" id="sVibRow"><span>Vibrations<small>Le téléphone vibre quand tu gagnes (Android)</small></span><button class="sw" id="sVib" aria-label="Vibrations"></button></div>
-   <div class="set"><span>Célébration de victoire<small>Le perso du casino danse quand tu gagnes</small></span><button class="sw" id="sCel" aria-label="Célébration de victoire"></button></div>
+   <div class="set"><span>Animation de gain<small>Plaque dorée et jetons qui rejoignent ton solde quand tu gagnes</small></span><button class="sw" id="sWinFx" aria-label="Animation de gain"></button></div>
+   <div class="set"><span>Perso qui danse<small>Le perso du casino danse à chaque victoire (désactivé par défaut)</small></span><button class="sw" id="sCel" aria-label="Perso qui danse"></button></div>
    <div class="set"><span>Son de victoire<small id="sCelName">Jingle du casino</small></span><button class="sw" id="sCelSnd" aria-label="Son de victoire"></button></div>
    <div class="set instRow" hidden><span>Appli sur l'écran d'accueil<small>Ouvre le casino en plein écran, comme une vraie appli</small></span><button class="instB" style="flex:none">📲 Installer</button></div>
    <div class="set"><span>Croupier<small>Qui distribue les cartes</small></span><select id="sDlr" aria-label="Croupier" style="flex:none;width:auto"><option value="mix">Les deux (selon le jeu)</option><option value="f">Toujours Léa</option><option value="m">Toujours Marco</option></select></div>
@@ -1936,7 +1948,7 @@ async function bcDeal(){if(BC.on)return;const b=getBet();if(!b)return;const sx=(
  settle('Baccarat · '+(w==='P'?'Joueur':w==='B'?'Banque':'Égalité'),tot,pay)}
 $('#bcBets').onclick=e=>{const t=e.target.closest('button');if(t)bcSide(t.dataset.s)};$('#bcGo').onclick=()=>bcDeal();setTimeout(()=>{bcSide(BC.side);bcRoad();bcR();bcSideR()},0);
 function renderHist(){$('#hist').innerHTML='<div class="lab" style="background:none;padding:0"><span>Dernières parties</span></div>'+hist.map(h=>`<div><span>${h[0]}</span><b class="${h[1]>0?'w':'l'}">${h[1]>0?'+':''}${fmt(h[1])}</b></div>`).join('');$('#stat').textContent=`· ${stats.n} parties · meilleur gain +${fmt(stats.best)}`}
-function settle(name,stake,pay,quiet){if(pay>0)setBal(pay);log(name,stake,pay);if(quiet&&pay<stake*4)return;if(pay>stake){if(!celebrate(pay-stake))sWin();toast('+'+fmt(pay-stake)+' jetons','w');if(pay>=stake*5)confetti()}else if(pay<stake)sLose()}
+function settle(name,stake,pay,quiet){if(pay>0)setBal(pay);log(name,stake,pay);if(quiet&&pay<stake*4)return;if(pay>stake){const g=r2(pay-stake),x=stake>0?pay/stake:99,fx=winFx(g,x);if(!celebrate(g))celSound();if(!fx)toast('+'+fmt(g)+' jetons','w');if(x>=10)confetti()}else if(pay<stake)sLose()}
 function getBet(){const b=Math.round(parseFloat($('#bet').value)*100)/100;if(!(b>0)){bad('Mise invalide');return 0}if(prefs.limit>0&&b>prefs.limit){bad('Limite de mise : '+fmt(prefs.limit)+' (Paramètres)');return 0}if(lossStop())return 0;if(b>bal){bad(bal<1?'Solde vide — récupère ton cadeau 🎁 (1 000 jetons toutes les heures)':'Solde insuffisant');return 0}return b}
 function bad(t){toast(t);const e=$('#bet');e.classList.remove('shake');void e.offsetWidth;e.classList.add('shake')}
 let mtBetOpen=false;function lockBet(){const l=Object.values(busy).some(Boolean)&&!mtBetOpen;['#bet','#half','#dbl','#max'].forEach(s=>$(s).disabled=l);document.querySelectorAll('.chips button').forEach(b=>b.disabled=l)}
@@ -3241,7 +3253,7 @@ function renderMe(){renderAuth();renderAdmSet();['#accBtn','#accAv','#phPrev'].f
  $('#accSub').textContent='Niveau '+L_(xp)+' · '+fmt(bal)+' jetons';setV('#pName')._=pname;
  $('#pCols').innerHTML=COLS.map(c=>`<button style="--c:${c}" data-c="${c}" class="${c===pcol?'on':''}" aria-label="Couleur"></button>`).join('');
  $('#pStats').innerHTML=[['Solde',fmt(bal)],['Niveau',L_(xp)],['Parties jouées',stats.n],['Plus gros gain','+'+fmt(stats.best)]].map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join('');
- $('#sSound').setAttribute('aria-pressed',!muted);$('#sAmb').setAttribute('aria-pressed',prefs.amb!==false);$('#sVib').setAttribute('aria-pressed',prefs.vib!==false);$('#sVoice').setAttribute('aria-pressed',prefs.voice!==false);$('#sVoiceRow').hidden=!('speechSynthesis' in window);$('#sVibRow').hidden=!('vibrate' in navigator);{const v=Math.round((prefs.vol??.8)*100),a=Math.round((prefs.avol??.5)*100);setV('#sVol')._=v;$('#sVolV').textContent=v+' %';setV('#sAvol')._=a;$('#sAvolV').textContent=a+' %'}$('#sCel').setAttribute('aria-pressed',prefs.cel!==false);$('#sCelSnd').setAttribute('aria-pressed',prefs.celSnd!==false);$('#sCelName').textContent=typeof WSND!=='undefined'&&WSND&&WSND.a?'🎵 Son choisi par les admins':'Jingle du casino';$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sTips').setAttribute('aria-pressed',prefs.tips!==false);setV('#sDlr')._=prefs.dlr||'mix';setV('#sDef')._=prefs.def;setV('#sLim')._=prefs.limit;setV('#sLoss')._=prefs.loss||0;{const L=lossDay();$('#sLossV').textContent=prefs.loss>0?'Aujourd\'hui : '+(L.net<0?'−'+fmt(-L.net):'+'+fmt(L.net))+' / limite −'+fmt(prefs.loss):'0 = aucune · remise à zéro à minuit'}$('#sXmas').setAttribute('aria-pressed',prefs.xmas!==false);setV('#sBreak')._=prefs.brk;
+ $('#sSound').setAttribute('aria-pressed',!muted);$('#sAmb').setAttribute('aria-pressed',prefs.amb!==false);$('#sVib').setAttribute('aria-pressed',prefs.vib!==false);$('#sVoice').setAttribute('aria-pressed',prefs.voice!==false);$('#sVoiceRow').hidden=!('speechSynthesis' in window);$('#sVibRow').hidden=!('vibrate' in navigator);{const v=Math.round((prefs.vol??.8)*100),a=Math.round((prefs.avol??.5)*100);setV('#sVol')._=v;$('#sVolV').textContent=v+' %';setV('#sAvol')._=a;$('#sAvolV').textContent=a+' %'}$('#sCel').setAttribute('aria-pressed',prefs.cel===true);$('#sWinFx').setAttribute('aria-pressed',prefs.cwin!==false);$('#sCelSnd').setAttribute('aria-pressed',prefs.celSnd!==false);$('#sCelName').textContent=typeof WSND!=='undefined'&&WSND&&WSND.a?'🎵 Son choisi par les admins':'Jingle du casino';$('#sFast').setAttribute('aria-pressed',prefs.fast);$('#sTips').setAttribute('aria-pressed',prefs.tips!==false);setV('#sDlr')._=prefs.dlr||'mix';setV('#sDef')._=prefs.def;setV('#sLim')._=prefs.limit;setV('#sLoss')._=prefs.loss||0;{const L=lossDay();$('#sLossV').textContent=prefs.loss>0?'Aujourd\'hui : '+(L.net<0?'−'+fmt(-L.net):'+'+fmt(L.net))+' / limite −'+fmt(prefs.loss):'0 = aucune · remise à zéro à minuit'}$('#sXmas').setAttribute('aria-pressed',prefs.xmas!==false);setV('#sBreak')._=prefs.brk;
  $('#cList').innerHTML=usedCodes.length?usedCodes.map(u=>`<div><span>${esc(u.c)}</span><b style="color:var(--grn)">+${fmt(u.v)}</b></div>`).join(''):'<div><span>Aucun code utilisé</span></div>'}
 $('#accBtn').onclick=()=>{renderMe();openOv('#accOv')};
 function openShop(c){renderMe();openOv('#accOv');$('#accTabs [data-t=shop]').click();if(c){const b=$('#shCat [data-c='+c+']');if(b)b.click()}}
@@ -3341,9 +3353,23 @@ function celJingle(){[[523,0],[659,.12],[784,.24],[1047,.36],[784,.6],[1047,.72]
 const celSndOn=()=>!muted&&prefs.celSnd!==false;
 function celSound(){if(muted)return;if(prefs.celSnd===false)return sWin();if(WSND.a){if(!WSND.a.paused&&Date.now()-celLast<1500)return;celLast=Date.now();clearTimeout(celStop);const a=WSND.a;try{a.currentTime=0;a.volume=Math.min(1,prefs.vol??.8);const p=a.play();if(p&&p.catch)p.catch(()=>celJingle())}catch(e){celJingle()}celStop=setTimeout(()=>{try{a.pause()}catch(e){}},wsDur()*1000+200);return}
  if(Date.now()-celLast<2500)return sWin();celLast=Date.now();celJingle()}
-function celebrate(gain){if(prefs.cel===false)return false;const c=$('#celeb'),T=WSND.a&&celSndOn()?Math.max(3,wsDur()):3.4;$('#celAmt').textContent='+'+fmt(gain)+' jetons';
+function celebrate(gain){if(prefs.cel!==true)return false;const c=$('#celeb'),T=WSND.a&&celSndOn()?Math.max(3,wsDur()):3.4;$('#celAmt').textContent='+'+fmt(gain)+' jetons';
  c.style.setProperty('--co',(T-.45)+'s');c.classList.remove('on');void c.offsetWidth;c.classList.add('on');clearTimeout(celT);celT=setTimeout(()=>c.classList.remove('on'),T*1000);celSound();return true}
-$('#sCel').onclick=()=>{prefs.cel=prefs.cel===false;savePrefs();renderMe();if(prefs.cel)celebrate(100)};
+$('#sCel').onclick=()=>{prefs.cel=prefs.cel!==true;savePrefs();renderMe();if(prefs.cel)celebrate(100)};
+$('#sWinFx').onclick=()=>{prefs.cwin=prefs.cwin===false;savePrefs();renderMe();if(prefs.cwin!==false)winFx(250,6)};
+// Célébration de gain par défaut : plaque dorée + jetons qui rejoignent le solde
+function winFx(g,x){if(prefs.cwin===false)return false;document.querySelectorAll('.wplq').forEach(e=>e.remove());
+ const gm=document.querySelector('.game.on'),R0=(gm||document.body).getBoundingClientRect(),cx=R0.left+R0.width/2;
+ const lv=x>=20?2:x>=5?1:0,pl=document.createElement('div');pl.className='wplq l'+lv;pl.innerHTML=`<small>${['GAGNÉ','BEAU GAIN','GROS GAIN'][lv]}</small><b>+${fmt(g)}</b>`;
+ const hb=($('body>header')||{getBoundingClientRect:()=>({bottom:0})}).getBoundingClientRect().bottom,vis=R0.bottom>hb+150,py=vis?Math.max(hb+8,R0.top+12):innerHeight*.32;pl.style.left=cx+'px';pl.style.top=py+'px';document.body.append(pl);setTimeout(()=>pl.remove(),2100);
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return true;
+ const tgt=$('#balb')||$('#bal');if(!tgt)return true;const T=tgt.getBoundingClientRect(),tx=T.left+T.width*.2,ty=T.top+T.height/2,sx=cx,sy=vis?Math.min(R0.bottom-30,R0.top+R0.height*.55):py+60;
+ const C=['#c62828','#1e56c8','#1f8a4c','#222','#7b2cbf'],n=[3,5,8][lv];
+ for(let i=0;i<n;i++)setTimeout(()=>{const c=document.createElement('i');c.className='wchip';c.style.setProperty('--c',C[(i+lv)%C.length]);document.body.append(c);
+  const ox=sx+(Math.random()-.5)*Math.min(160,R0.width*.3),oy=sy+(Math.random()-.5)*40,mx=(ox+tx)/2+(Math.random()-.5)*60,my=Math.min(oy,ty)-80-Math.random()*60;
+  const a=c.animate([{transform:`translate(${ox}px,${oy}px) scale(.6) rotate(0)`,opacity:0},{transform:`translate(${ox}px,${oy-14}px) scale(1.05)`,opacity:1,offset:.12},{transform:`translate(${mx}px,${my}px) scale(.95) rotate(200deg)`,offset:.55},{transform:`translate(${tx}px,${ty}px) scale(.55) rotate(380deg)`,opacity:.9}],{duration:850+i*25,easing:'cubic-bezier(.45,.05,.55,.95)'});
+  a.onfinish=()=>{c.remove();tone(2600+Math.random()*500,.05,'triangle',.025);tone(1700,.04,'sine',.02);const b=$('#balb');if(b){b.classList.remove('wpul');void b.offsetWidth;b.classList.add('wpul')}}},280+i*85);
+ return true}
 $('#sCelSnd').onclick=()=>{prefs.celSnd=prefs.celSnd===false;savePrefs();renderMe();if(prefs.celSnd){celLast=0;celSound()}else if(WSND.a)try{WSND.a.pause()}catch(e){}};
 // admin : choisir, découper et publier le son (WAV mono 22 kHz, 15 s max)
 let wsBuf=null,wsName='',wsPrev=null;
